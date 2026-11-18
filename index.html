@@ -2025,7 +2025,7 @@ function addPoint(ev) {
   if (n) {
     const lx = pts[n - 3], ly = pts[n - 2];
     // light stabiliser: removes hand / digitiser jitter without noticeable lag
-    const sm = TOOLS[cur.k].eraser || TOOLS[cur.k].strokeEraser ? 0 : 0.3;
+    const sm = TOOLS[cur.k].eraser || TOOLS[cur.k].strokeEraser ? 0 : 0.55;
     x = lx + (x - lx) * (1 - sm); y = ly + (y - ly) * (1 - sm);
     if (Math.hypot(x - lx, y - ly) < 0.6) { cur.raw = [x, y, p]; return; }
     p = pts[n - 1] * 0.45 + p * 0.55;
@@ -2549,7 +2549,7 @@ function setupPad() {
   const add = ev => {
     const x = (ev.clientX - r.left) / r.width * 1000, y = (ev.clientY - r.top) / r.height * 1000, p = pressureOf(ev), a = pad.cur.pts, n = a.length;
     if (!n) { a.push(x, y, p); return; }
-    const sx = a[n - 3] + (x - a[n - 3]) * 0.7, sy = a[n - 2] + (y - a[n - 2]) * 0.7;
+    const sx = a[n - 3] + (x - a[n - 3]) * 0.45, sy = a[n - 2] + (y - a[n - 2]) * 0.45;
     if (Math.hypot(sx - a[n - 3], sy - a[n - 2]) < 0.6) return;
     a.push(sx, sy, a[n - 1] * 0.45 + p * 0.55);
   };
