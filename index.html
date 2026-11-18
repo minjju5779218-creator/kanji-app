@@ -331,6 +331,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
       <button class="chk" id="testBtn"><span class="switch" id="testSw"></span>가리기</button>
       <button class="chk" id="pencilOnlyBtn"><span class="switch" id="pencilOnlySw"></span>펜슬만</button>
       <button class="chk" id="pressBtn">필압 <span class="lvl" id="pressLvl">보통</span></button>
+      <button class="chk" id="stabBtn">손떨림 보정 <span class="lvl" id="stabLvl">보통</span></button>
     </div>
     <div class="tgroup size">
       <span class="dot"><i id="sizeDot"></i></span>
@@ -1615,10 +1616,12 @@ let meta = { w: {}, l: {}, x: {} };            // w: hex -> {n, t}; l: hex -> 1
 const settings = Object.assign({
   tool: "pen", color: "#1d1b18",
   sizes: { pen: 4, pencil: 4, brush: 8, marker: 6, hl: 7, erase: 8, serase: 8 },
-  pencilOnly: true, paper: "grid", addType: "grid", trace: true, grade: "1", filter: "all", onKana: "hira", kunKana: "hira", pressure: 1
+  pencilOnly: true, paper: "grid", addType: "grid", trace: true, grade: "1", filter: "all", onKana: "hira", kunKana: "hira", pressure: 1, stab: 6
 }, lsGet("kj:settings", {}));
 const PRESS_LEVELS = [0.55, 1, 1.7];
 const PRESS_NAMES = ["약하게", "보통", "강하게"];
+const STAB_LEVELS = [0, 3, 6, 10];            // "string" length in paper units (1000 = page width)
+const STAB_NAMES = ["끔", "약하게", "보통", "강하게"];
 function saveSettings() { lsSet("kj:settings", settings); }
 
 const TOOLS = {
@@ -1729,6 +1732,12 @@ function buildToolbar() {
     settings.pressure = PRESS_LEVELS[idx]; saveSettings(); syncToolbar();
     toast("필압 민감도: " + PRESS_NAMES[idx]);
   });
+  $("stabBtn").addEventListener("click", () => {
+    let idx = STAB_LEVELS.indexOf(settings.stab); if (idx < 0) idx = 2;
+    idx = (idx + 1) % STAB_LEVELS.length;
+    settings.stab = STAB_LEVELS[idx]; saveSettings(); syncToolbar();
+    toast("손떨림 보정: " + STAB_NAMES[idx]);
+  });
   $("undoBtn").addEventListener("click", undo);
   $("redoBtn").addEventListener("click", redo);
   $("clearBtn").addEventListener("click", async () => {
@@ -1750,6 +1759,7 @@ function syncToolbar() {
   $("sizeRange").value = settings.sizes[settings.tool] || 4;
   $("pencilOnlySw").classList.toggle("on", settings.pencilOnly);
   { let pi = PRESS_LEVELS.indexOf(settings.pressure); if (pi < 0) pi = 1; $("pressLvl").textContent = PRESS_NAMES[pi]; }
+  { let si = STAB_LEVELS.indexOf(settings.stab); if (si < 0) si = 2; $("stabLvl").textContent = STAB_NAMES[si]; }
   $("traceSw").classList.toggle("on", settings.trace);
   $("testSw").classList.toggle("on", P.test);
   $("undoBtn").disabled = !P.undo.length; $("redoBtn").disabled = !P.redo.length;
@@ -2019,18 +2029,41 @@ function hitStroke(st, x, y, r) {
   for (let k = 1; k < n; k++) if (distSeg(x, y, pts[k * 3 - 3], pts[k * 3 - 2], pts[k * 3], pts[k * 3 + 1]) <= rr) return true;
   return false;
 }
+/* Stabiliser ("pulled string"): the ink point is dragged behind the pen on an invisible string.
+   Wobbles smaller than the string length are ignored completely, and a light extra filter rounds
+   off what is left. It works by distance, not by event count, so it is just as strong on a
+   240 Hz Apple Pencil as on a mouse. */
+function stabilize(st, x, y) {
+  st.rx = x; st.ry = y;
+  const L = settings.stab || 0;
+  if (!L) return [x, y];
+  const dx = x - st.sx, dy = y - st.sy, d = Math.hypot(dx, dy);
+  if (d <= L) return null;
+  const k = (d - L) / d;
+  const tx = st.sx + dx * k, ty = st.sy + dy * k;   // string pulled taut
+  st.sx = st.sx + (tx - st.sx) * 0.6; st.sy = st.sy + (ty - st.sy) * 0.6; // soften
+  return [st.sx, st.sy];
+}
+// at pen-up, finish the line exactly where the pen left the paper
+function catchUp(st) {
+  if (st.rx == null) return;
+  const pts = st.pts, n = pts.length; if (!n) return;
+  const lx = pts[n - 3], ly = pts[n - 2], lp = pts[n - 1], d = Math.hypot(st.rx - lx, st.ry - ly);
+  if (d < 0.6) return;
+  const steps = Math.ceil(d / 2);
+  for (let i = 1; i <= steps; i++) { const u = i / steps, e = u * (2 - u); pts.push(lx + (st.rx - lx) * e, ly + (st.ry - ly) * e, lp); }
+}
 function addPoint(ev) {
   let [x, y] = toLogical(ev); let p = pressureOf(ev);
-  const pts = cur.pts, n = pts.length;
+  const pts = cur.pts, n = pts.length, t0 = TOOLS[cur.k];
   if (n) {
+    if (!(t0.eraser || t0.strokeEraser)) {
+      const q = stabilize(cur, x, y); if (!q) return; x = q[0]; y = q[1];
+    }
     const lx = pts[n - 3], ly = pts[n - 2];
-    // light stabiliser: removes hand / digitiser jitter without noticeable lag
-    const sm = TOOLS[cur.k].eraser || TOOLS[cur.k].strokeEraser ? 0 : 0.55;
-    x = lx + (x - lx) * (1 - sm); y = ly + (y - ly) * (1 - sm);
-    if (Math.hypot(x - lx, y - ly) < 0.6) { cur.raw = [x, y, p]; return; }
+    if (Math.hypot(x - lx, y - ly) < 0.6) return;
     p = pts[n - 1] * 0.45 + p * 0.55;
-  }
-  cur.raw = null;
+  } else { cur.sx = x; cur.sy = y; }
   pts.push(x, y, p);
   const t = TOOLS[cur.k];
   if (t.strokeEraser) {
@@ -2080,7 +2113,7 @@ function endStroke(ev) {
   if (!drawing || ev.pointerId !== drawing.id) return;
   const t = TOOLS[cur.k];
   cur.pred = null;
-  if (cur.raw && !t.eraser && !t.strokeEraser) { const n = cur.pts.length; cur.pts.push(cur.raw[0], cur.raw[1], n ? cur.pts[n - 1] : cur.raw[2]); }
+  if (!t.eraser && !t.strokeEraser) catchUp(cur);
   if (t.strokeEraser) {
     if (drawing.removed) { P.undo.push(drawing.snapshot); P.redo = []; changed(); }
   } else if (cur.pts.length) {
@@ -2548,10 +2581,10 @@ function setupPad() {
   let r = null;
   const add = ev => {
     const x = (ev.clientX - r.left) / r.width * 1000, y = (ev.clientY - r.top) / r.height * 1000, p = pressureOf(ev), a = pad.cur.pts, n = a.length;
-    if (!n) { a.push(x, y, p); return; }
-    const sx = a[n - 3] + (x - a[n - 3]) * 0.45, sy = a[n - 2] + (y - a[n - 2]) * 0.45;
-    if (Math.hypot(sx - a[n - 3], sy - a[n - 2]) < 0.6) return;
-    a.push(sx, sy, a[n - 1] * 0.45 + p * 0.55);
+    if (!n) { a.push(x, y, p); pad.cur.sx = x; pad.cur.sy = y; return; }
+    const q = stabilize(pad.cur, x, y); if (!q) return;
+    if (Math.hypot(q[0] - a[n - 3], q[1] - a[n - 2]) < 0.6) return;
+    a.push(q[0], q[1], a[n - 1] * 0.45 + p * 0.55);
   };
   cv.onpointerdown = ev => {
     if (pad.cur || (ev.pointerType === "touch" && settings.pencilOnly)) return;
@@ -2563,7 +2596,7 @@ function setupPad() {
     const l = ev.getCoalescedEvents ? ev.getCoalescedEvents() : []; (l.length ? l : [ev]).forEach(add);
     if (!pad.q) { pad.q = true; requestAnimationFrame(() => { pad.q = false; draw(); }); }
   };
-  cv.onpointerup = cv.onpointercancel = ev => { if (!pad.cur || ev.pointerId !== pad.cur.id) return; pad.strokes.push(pad.cur); pad.cur = null; draw(); };
+  cv.onpointerup = cv.onpointercancel = ev => { if (!pad.cur || ev.pointerId !== pad.cur.id) return; catchUp(pad.cur); pad.strokes.push(pad.cur); pad.cur = null; draw(); };
   cv.addEventListener("touchstart", e => { if (e.touches[0] && e.touches[0].touchType === "stylus") e.preventDefault(); }, { passive: false });
   $("qUndo").onclick = () => { pad.strokes.pop(); draw(); };
   $("qClear").onclick = () => { pad.strokes = []; draw(); };
