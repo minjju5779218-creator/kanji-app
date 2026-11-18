@@ -351,6 +351,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
         <svg id="paperSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
         <canvas id="mainCv"></canvas>
         <canvas id="liveCv"></canvas>
+        <canvas id="tailCv" style="pointer-events:none"></canvas>
         <div class="loading" id="paperLoading" hidden>불러오는 중…</div>
       </div>
     </div>
@@ -1832,7 +1833,9 @@ function paperSVG() {
 }
 
 /* ================= canvas rendering ================= */
-const mainCv = $("mainCv"), liveCv = $("liveCv"), mctx = mainCv.getContext("2d"), lctx = liveCv.getContext("2d");
+const mainCv = $("mainCv"), liveCv = $("liveCv"), tailCv = $("tailCv"), mctx = mainCv.getContext("2d");
+const lctx = liveCv.getContext("2d", { desynchronized: true }) || liveCv.getContext("2d");
+const tlctx = tailCv.getContext("2d", { desynchronized: true }) || tailCv.getContext("2d");
 const tmpCv = document.createElement("canvas"), tctx = tmpCv.getContext("2d");
 const patternCache = new WeakMap();
 function pencilPattern(ctx, color) {
@@ -1868,14 +1871,62 @@ function drawPath(ctx, st) {
     }
     ctx.stroke(); return;
   }
-  let sx = pts[0], sy = pts[1];
-  for (let k = 1; k < n; k++) {
-    const cx = pts[k * 3], cy = pts[k * 3 + 1];
-    const ex = k < n - 1 ? (cx + pts[k * 3 + 3]) / 2 : cx, ey = k < n - 1 ? (cy + pts[k * 3 + 4]) / 2 : cy;
-    ctx.lineWidth = t.width(st.w, (pts[k * 3 - 1] + pts[k * 3 + 2]) / 2);
-    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(cx, cy, ex, ey); ctx.stroke();
-    sx = ex; sy = ey;
+  const out = [];
+  sampleSegs(st, 1, n - 1, out, pts);
+  fillSamples(ctx, out);
+}
+/* --- smooth variable-width ink (GoodNotes-style) ---
+   The stroke centre line is a chain of quadratic curves through the midpoints of the input points.
+   Each curve is sampled densely; every sample is a disc (radius from pressure) and neighbouring discs
+   are joined by their tangent hull, so the whole stroke is ONE filled shape: no beads, seams or
+   jagged width jumps. Segment k only depends on points k-1..k+1, so live drawing can commit
+   finished segments once and never redraw them. */
+const INK_STEP = 1.1; // sample spacing in paper units (1000 = page width)
+function segGeom(pts, n, k) {
+  const i = k * 3;
+  const sx = k === 1 ? pts[0] : (pts[i - 3] + pts[i]) / 2, sy = k === 1 ? pts[1] : (pts[i - 2] + pts[i + 1]) / 2;
+  const sp = k === 1 ? pts[2] : (pts[i - 1] + pts[i + 2]) / 2;
+  const last = k >= n - 1;
+  const ex = last ? pts[i] : (pts[i] + pts[i + 3]) / 2, ey = last ? pts[i + 1] : (pts[i + 1] + pts[i + 4]) / 2;
+  const ep = last ? pts[i + 2] : (pts[i + 2] + pts[i + 5]) / 2;
+  return [sx, sy, sp, pts[i], pts[i + 1], pts[i + 2], ex, ey, ep];
+}
+// sample segments a..b (inclusive) of stroke st into out as [x, y, r, ...]; first segment also emits its start point
+function sampleSegs(st, a, b, out, pts) {
+  const t = TOOLS[st.k], n = pts.length / 3, w = st.w;
+  if (n === 1) { out.push(pts[0], pts[1], t.width(w, pts[2]) / 2); return; }
+  for (let k = a; k <= b; k++) {
+    const g = segGeom(pts, n, k);
+    if (k === 1 && !out.length) out.push(g[0], g[1], t.width(w, g[2]) / 2);
+    const len = Math.hypot(g[3] - g[0], g[4] - g[1]) + Math.hypot(g[6] - g[3], g[7] - g[4]);
+    const steps = Math.max(1, Math.ceil(len / INK_STEP));
+    for (let j = 1; j <= steps; j++) {
+      const u = j / steps, a0 = (1 - u) * (1 - u), a1 = 2 * u * (1 - u), a2 = u * u;
+      out.push(a0 * g[0] + a1 * g[3] + a2 * g[6], a0 * g[1] + a1 * g[4] + a2 * g[7], t.width(w, a0 * g[2] + a1 * g[5] + a2 * g[8]) / 2);
+    }
   }
+}
+// fill discs + tangent hulls as one path (all sub-paths share the same winding → clean union)
+function fillSamples(ctx, s, from) {
+  const m = s.length / 3; if (!m) return;
+  let i0 = from || 0;
+  ctx.beginPath();
+  for (let i = i0; i < m; i++) {
+    const x = s[i * 3], y = s[i * 3 + 1], r = Math.max(0.15, s[i * 3 + 2]);
+    ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2);
+    if (i > 0) {
+      const px = s[i * 3 - 3], py = s[i * 3 - 2], pr = Math.max(0.15, s[i * 3 - 1]);
+      const dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
+      if (d > 1e-3 && d > Math.abs(r - pr)) {
+        // exact outer tangents of the two discs
+        const ux = dx / d, uy = dy / d, c = (pr - r) / d, h = Math.sqrt(Math.max(0, 1 - c * c));
+        const n1x = c * ux - h * uy, n1y = c * uy + h * ux, n2x = c * ux + h * uy, n2y = c * uy - h * ux;
+        ctx.moveTo(px + n2x * pr, py + n2y * pr); ctx.lineTo(x + n2x * r, y + n2y * r);
+        ctx.lineTo(x + n1x * r, y + n1y * r); ctx.lineTo(px + n1x * pr, py + n1y * pr); ctx.closePath();
+      }
+    }
+  }
+  ctx.fill("nonzero");
 }
 function drawStroke(ctx, st) {
   const t = TOOLS[st.k];
@@ -1894,11 +1945,38 @@ function renderAll() {
   for (const st of P.strokes) drawStroke(mctx, st);
 }
 let liveQueued = false;
-function renderLive() {
+function clearCv(ctx, cv) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
+function inkStyle(ctx, st) {
+  const style = TOOLS[st.k].texture ? pencilPattern(ctx, st.c) : st.c;
+  ctx.fillStyle = style; ctx.strokeStyle = style;
+}
+function renderLive(full) {
   liveQueued = false;
-  lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.clearRect(0, 0, liveCv.width, liveCv.height);
-  if (!cur || TOOLS[cur.k].eraser || TOOLS[cur.k].strokeEraser) return;
-  setT(lctx); drawPath(lctx, cur);
+  if (!cur || TOOLS[cur.k].eraser || TOOLS[cur.k].strokeEraser) { clearCv(lctx, liveCv); clearCv(tlctx, tailCv); if (cur) cur.done = 0; return; }
+  const t = TOOLS[cur.k];
+  if (t.flat) { clearCv(lctx, liveCv); setT(lctx); drawPath(lctx, cur); return; }
+  const pts = cur.pts, n = pts.length / 3;
+  // 1) commit finished segments onto liveCv (drawn once, never cleared mid-stroke)
+  if (full || !cur.done) { clearCv(lctx, liveCv); cur.done = 0; cur.tailS = null; }
+  setT(lctx); inkStyle(lctx, cur);
+  const fin = n - 2; // segments 1..n-2 are final
+  if (n === 1 && !cur.done) { /* dot only lives in the tail until more points arrive */ }
+  else if (fin > cur.done) {
+    const s = cur.tailS ? cur.tailS.slice() : [];
+    const start = s.length / 3;
+    sampleSegs(cur, cur.done + 1, fin, s, pts);
+    fillSamples(lctx, s, start ? start : 0);
+    cur.tailS = s.slice(-3); cur.done = fin;
+  }
+  // 2) provisional tail (last segment + predicted points) on tailCv, redrawn every frame
+  clearCv(tlctx, tailCv); setT(tlctx); inkStyle(tlctx, cur);
+  let tp = pts, tn = n;
+  if (cur.pred && cur.pred.length) { tp = pts.concat(cur.pred); tn = tp.length / 3; }
+  const s = cur.tailS ? cur.tailS.slice() : [];
+  const start = s.length / 3;
+  if (tn === 1) sampleSegs(cur, 1, 0, s, tp);
+  else sampleSegs(cur, Math.max(1, cur.done + 1), tn - 1, s, tp);
+  fillSamples(tlctx, s, start);
 }
 function queueLive() { if (!liveQueued) { liveQueued = true; requestAnimationFrame(renderLive); } }
 
@@ -1912,8 +1990,8 @@ function layout() {
   const px = Math.round(size * dpr);
   if (px !== P.size || dpr !== P.dpr) {
     P.size = px; P.dpr = dpr; P.scale = px / 1000;
-    for (const c of [mainCv, liveCv, tmpCv]) { c.width = px; c.height = px; }
-    renderAll(); renderLive();
+    for (const c of [mainCv, liveCv, tailCv, tmpCv]) { c.width = px; c.height = px; }
+    renderAll(); renderLive(true);
   }
 }
 new ResizeObserver(() => { if (!$("practice").hidden) layout(); }).observe($("stage"));
@@ -1942,13 +2020,17 @@ function hitStroke(st, x, y, r) {
   return false;
 }
 function addPoint(ev) {
-  const [x, y] = toLogical(ev); let p = pressureOf(ev);
+  let [x, y] = toLogical(ev); let p = pressureOf(ev);
   const pts = cur.pts, n = pts.length;
   if (n) {
     const lx = pts[n - 3], ly = pts[n - 2];
-    if (Math.hypot(x - lx, y - ly) < 0.7) return;
-    p = pts[n - 1] * 0.55 + p * 0.45;
+    // light stabiliser: removes hand / digitiser jitter without noticeable lag
+    const sm = TOOLS[cur.k].eraser || TOOLS[cur.k].strokeEraser ? 0 : 0.3;
+    x = lx + (x - lx) * (1 - sm); y = ly + (y - ly) * (1 - sm);
+    if (Math.hypot(x - lx, y - ly) < 0.6) { cur.raw = [x, y, p]; return; }
+    p = pts[n - 1] * 0.45 + p * 0.55;
   }
+  cur.raw = null;
   pts.push(x, y, p);
   const t = TOOLS[cur.k];
   if (t.strokeEraser) {
@@ -1973,19 +2055,32 @@ liveCv.addEventListener("pointerdown", ev => {
   const k = settings.tool, t = TOOLS[k];
   drawing = { id: ev.pointerId, snapshot: P.strokes.slice(), removed: false };
   cur = { k, c: settings.color, w: settings.sizes[k] || 4, pts: [] };
-  liveCv.style.opacity = t.alpha;
-  addPoint(ev); queueLive();
+  liveCv.style.opacity = tailCv.style.opacity = t.alpha;
+  cur.done = 0; cur.tailS = null;
+  addPoint(ev); renderLive(true);
 });
 liveCv.addEventListener("pointermove", ev => {
   if (!drawing || ev.pointerId !== drawing.id) return;
   ev.preventDefault();
   const list = ev.getCoalescedEvents ? ev.getCoalescedEvents() : null;
   if (list && list.length) for (const e of list) addPoint(e); else addPoint(ev);
+  cur.pred = predictPts(ev);
   queueLive();
 });
+// draw slightly ahead of the pen using the browser's prediction (where supported) to hide latency
+function predictPts(ev) {
+  const t = TOOLS[cur.k];
+  if (t.eraser || t.strokeEraser || t.flat || !ev.getPredictedEvents) return null;
+  const pr = ev.getPredictedEvents(); if (!pr || !pr.length) return null;
+  const out = [], n = cur.pts.length; let lp = n ? cur.pts[n - 1] : 0.5;
+  for (const e of pr.slice(0, 2)) { const [x, y] = toLogical(e); out.push(x, y, lp); }
+  return out;
+}
 function endStroke(ev) {
   if (!drawing || ev.pointerId !== drawing.id) return;
   const t = TOOLS[cur.k];
+  cur.pred = null;
+  if (cur.raw && !t.eraser && !t.strokeEraser) { const n = cur.pts.length; cur.pts.push(cur.raw[0], cur.raw[1], n ? cur.pts[n - 1] : cur.raw[2]); }
   if (t.strokeEraser) {
     if (drawing.removed) { P.undo.push(drawing.snapshot); P.redo = []; changed(); }
   } else if (cur.pts.length) {
@@ -2453,8 +2548,10 @@ function setupPad() {
   let r = null;
   const add = ev => {
     const x = (ev.clientX - r.left) / r.width * 1000, y = (ev.clientY - r.top) / r.height * 1000, p = pressureOf(ev), a = pad.cur.pts, n = a.length;
-    if (n && Math.hypot(x - a[n - 3], y - a[n - 2]) < 0.8) return;
-    a.push(x, y, n ? a[n - 1] * 0.55 + p * 0.45 : p);
+    if (!n) { a.push(x, y, p); return; }
+    const sx = a[n - 3] + (x - a[n - 3]) * 0.7, sy = a[n - 2] + (y - a[n - 2]) * 0.7;
+    if (Math.hypot(sx - a[n - 3], sy - a[n - 2]) < 0.6) return;
+    a.push(sx, sy, a[n - 1] * 0.45 + p * 0.55);
   };
   cv.onpointerdown = ev => {
     if (pad.cur || (ev.pointerType === "touch" && settings.pencilOnly)) return;
@@ -2463,7 +2560,8 @@ function setupPad() {
   };
   cv.onpointermove = ev => {
     if (!pad.cur || ev.pointerId !== pad.cur.id) return;
-    const l = ev.getCoalescedEvents ? ev.getCoalescedEvents() : []; (l.length ? l : [ev]).forEach(add); draw();
+    const l = ev.getCoalescedEvents ? ev.getCoalescedEvents() : []; (l.length ? l : [ev]).forEach(add);
+    if (!pad.q) { pad.q = true; requestAnimationFrame(() => { pad.q = false; draw(); }); }
   };
   cv.onpointerup = cv.onpointercancel = ev => { if (!pad.cur || ev.pointerId !== pad.cur.id) return; pad.strokes.push(pad.cur); pad.cur = null; draw(); };
   cv.addEventListener("touchstart", e => { if (e.touches[0] && e.touches[0].touchType === "stylus") e.preventDefault(); }, { passive: false });
