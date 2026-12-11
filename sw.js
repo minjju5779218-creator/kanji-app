@@ -1,6 +1,6 @@
 // 한자 연습장 — offline support
 // When you change index.html, bump VERSION so the iPad picks up the new version.
-const VERSION = "kanji-v5";
+const VERSION = "kanji-v6";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
@@ -31,6 +31,7 @@ self.addEventListener("fetch", (e) => {
   }
 
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes("/write/")) return; // 한자 쓰기 웹앱은 따로
 
   // The page itself: always try the newest version first (so updates show up right away),
   // fall back to the saved copy when offline

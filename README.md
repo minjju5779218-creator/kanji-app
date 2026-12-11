@@ -19,3 +19,6 @@ Safari로 위 주소 열기 → 공유 버튼 → 홈 화면에 추가
 
 ## 나중에 앱을 고쳤을 때
 고친 index.html을 같은 저장소에 다시 올리고, sw.js 안의 `kanji-v1`을 `kanji-v2`처럼 숫자를 올려서 함께 올리면 아이패드에 새 버전이 반영됩니다.
+
+## 한자 쓰기 공부 (write/)
+레벨별 한자 쓰기 웹앱 → https://minjju5779218-creator.github.io/kanji-app/write/
