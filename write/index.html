@@ -654,7 +654,7 @@ function renderBackWord(it){
   const x = keyInfo(it.key), w = x.w; BACK_RDS = [{r: w[1], t: 'kun'}];
   const ks = [...new Set([...w[0]].filter(isK))];
   let h = `<div class="khead"><div class="kbox" style="width:auto;min-width:100px;padding:0 14px;font-size:${w[0].length > 3 ? 34 : 52}px">${esc(w[0])}</div><div style="min-width:0"><div class="kname" style="font-size:${w[2].length > 12 ? 22 : 28}px">${esc(w[2])}</div><div class="kmeta">단어 · N${x.lv}</div></div></div>
-  <div class="card"><div class="lbl">읽는 법</div><button class="rbtn kun" id="br0" onclick="sayBR(0)">${esc(w[1])}</button>${w[3] ? '<div style="font-size:12px;color:var(--mute);margin-top:8px">이 단어의 한국어 뜻은 준비 중이라 영어 뜻으로 보여 드려요</div>' : ''}</div>`;
+  <div class="card"><div class="lbl">읽는 법</div><button class="rbtn kun" id="br0" onclick="sayBR(0)">${esc(w[1])}</button></div>`;
   if (ks.length) h += `<div class="card"><div class="lbl">들어 있는 한자</div><div class="sim">${ks.slice(0, 8).map(c => `<button onclick="peekKanji('${c}')"><b>${esc(c)}</b><small>${esc(D.kanji[c].m)}</small></button>`).join('')}</div></div>`;
   $('backBody').innerHTML = h;
   $('rateBtns').innerHTML = [['다시', 1, 'r1'], ['애매', 2, 'r2'], ['완벽', 3, 'r3']].map(([t, r, cl]) => `<button class="${cl}" onclick="rateCard(${r})">${t}<small>${rateLabel(it.key, r)}</small></button>`).join('');
@@ -666,7 +666,7 @@ function renderVList(){
   const q = $('vlQ').value.trim(); const L = V[VLV] || [];
   const rows = L.map((w, i) => [w, i]).filter(([w]) => !q || w[0].includes(q) || w[1].includes(q) || w[2].includes(q)).slice(0, 400);
   $('vlBody').innerHTML = `<div style="font-size:13px;color:var(--mute);margin-bottom:8px">N${VLV} 단어 ${L.length}개${q ? ` · 검색 결과 ${rows.length}개` : ''}</div>` + rows.map(([w, i]) => { const st = SRS['v:' + VLV + '-' + i];
-    return `<button class="wrow" onclick="speak('${esc(w[1])}')"><div><div class="ww jp" style="font-size:${w[0].length > 5 ? 20 : 28}px">${esc(w[0])}</div><div class="wr">${esc(w[1])}</div></div><div class="wm">${esc(w[2])}${w[3] ? ' <span class="tag t-lav">영어</span>' : ''}${st ? `<div class="wn">${isWrong(st) ? '오답 노트' : '학습함'}</div>` : ''}</div></button>`; }).join('') + (L.length > 400 && !q ? '<div class="empty">검색으로 더 찾아보세요</div>' : '');
+    return `<button class="wrow" onclick="speak('${esc(w[1])}')"><div><div class="ww jp" style="font-size:${w[0].length > 5 ? 20 : 28}px">${esc(w[0])}</div><div class="wr">${esc(w[1])}</div></div><div class="wm">${esc(w[2])}${st ? `<div class="wn">${isWrong(st) ? '오답 노트' : '학습함'}</div>` : ''}</div></button>`; }).join('') + (L.length > 400 && !q ? '<div class="empty">검색으로 더 찾아보세요</div>' : '');
   $('vlBody').scrollTop = 0;
 }
 
