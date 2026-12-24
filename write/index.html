@@ -58,6 +58,40 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .tile{background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px;display:flex;align-items:center;gap:10px;text-align:left}
 .tile .ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
 .tile .t{font-family:Jua;font-size:17px}.tile .s{font-size:12px;color:var(--mute)}
+/* path home */
+.seg{display:flex;margin:12px 0 0;background:var(--track);border-radius:16px;padding:4px;gap:4px}
+.seg button{flex:1;padding:8px 0;border-radius:12px;font-weight:800;font-size:14px;color:#8C6A3C}
+.seg button.on{background:#fff;box-shadow:0 2px 0 rgba(74,59,50,.10)}
+.ucard{position:relative;margin-top:14px;background:#fff;border:2px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--line);padding:16px 18px 18px}
+.btn.bigb{box-shadow:0 5px 0 #C9245B}
+.qrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.qrow button{background:#fff;border:2px solid #F3E2C0;border-radius:16px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--sub)}
+.pathbox{position:relative;margin-top:22px}
+.psec{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px}
+.psec i{flex:1;height:2px;background:#FFD98A}
+.psec span,.nl{font-family:Jua;color:#B8894A;background:#fff;border:2px solid #F3E2C0;box-shadow:0 3px 0 #F3E2C0;border-radius:14px}
+.psec span{font-size:15px;padding:4px 14px}
+.pmore{position:absolute;font-size:12px;font-weight:700;color:var(--mute);background:var(--bg);padding:4px 8px;z-index:2}
+.unode{position:absolute;width:74px;text-align:center;z-index:1}
+.nb{position:relative;width:74px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#FFC21A;box-shadow:0 6px 0 #E0A000}
+.unode.cur .nb{background:var(--pink);box-shadow:0 6px 0 #C9245B}
+.unode.lock .nb{background:#EADFCF;box-shadow:0 6px 0 #D2C3AE}
+.nb:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.ring2{position:absolute;inset:-9px;border-radius:50%;border:5px solid #FFB3CB}
+.nl{display:inline-block;margin-top:9px;padding:3px 12px 5px;font-size:15px;color:var(--ink)}
+.unode.cur .nl{border-color:#FFC2D6;box-shadow:0 3px 0 #FFC2D6}
+.unode.lock .nl{color:#B9A291}
+.ndots{display:flex;gap:3px;justify-content:center;margin-top:3px}.ndots i{width:9px;height:9px;border-radius:5px}
+.prow{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:20px;background:#FBF4E8;border:2px solid #EADFCF;margin-bottom:10px;opacity:.8}
+.prow.on{background:#fff;opacity:1}
+.pic{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-family:Klee;font-size:26px;flex:none}
+.tog{width:50px;height:30px;border-radius:15px;background:#E2D6C6;position:relative;flex:none;transition:background .2s}
+.tog i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.prow.on .tog i{left:23px}
+.ustep{display:flex;gap:6px;margin:4px 0 6px}.ustep i{height:10px;border-radius:5px}
+.mnode{width:46px;height:42px;border-radius:50%;background:#EADFCF;box-shadow:0 4px 0 #D2C3AE;display:flex;align-items:center;justify-content:center}
+.mnode.done{background:#FFC21A;box-shadow:0 4px 0 #E0A000}.mnode.cur{background:var(--pink);box-shadow:0 4px 0 #C9245B}
+.gbar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--pinkL)}
 /* card front */
 .front{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 18px}
 .bigcard{width:min(260px,62vw);aspect-ratio:25/29;background:#fff;border-radius:32px;border:2px solid var(--line);box-shadow:0 10px 0 var(--line);display:flex;align-items:center;justify-content:center;font-family:Klee;font-size:min(150px,36vw);line-height:1}
@@ -211,7 +245,7 @@ canvas.pad{background:#fff;border-radius:24px;border:2px solid var(--line);touch
 <div id="s-stats" class="scr tab"><div class="scroll" id="statsBody" style="padding-top:0"></div></div>
 
 <div id="s-front" class="scr"><div class="top"><button class="ib" onclick="exitSession()" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="frontTags" style="flex:1;display:flex;gap:6px;justify-content:center"></div><div style="width:44px"></div></div>
-  <div style="padding:0 18px"><div class="prog"><i id="frontProg"></i></div></div>
+  <div style="padding:0 18px"><div class="prog"><i id="frontProg"></i></div></div><div id="uStepF" style="padding:4px 18px 0"></div>
   <div class="front" id="frontBody"></div>
   <div class="bottom"><button class="btn dark" onclick="showBack()">정답 보기</button></div></div>
 <div id="s-back" class="scr"><div class="top"><button class="ib" onclick="exitSession()" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div style="flex:1"></div><button class="ib" style="color:var(--pinkD)" onclick="sayAll()" aria-label="발음 듣기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button></div>
@@ -225,7 +259,7 @@ canvas.pad{background:#fff;border-radius:24px;border:2px solid var(--line);touch
 <div id="s-rq" class="scr"><div class="top"><button class="ib" onclick="exitRQ()" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"><i id="rqProg"></i></div><div class="pcount" id="rqCount"></div></div>
   <div class="scroll" id="rqBody"></div><div class="bottom" id="rqBottom"></div></div>
 
-<div id="s-gdetail" class="scr"><div class="top"><button class="ib" onclick="goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="gdTitle"></div></div><div class="scroll" id="gdBody"></div><div class="bottom"><button class="btn" onclick="startGQ()">문제 풀기</button></div></div>
+<div id="s-gdetail" class="scr"><div class="top"><button class="ib" onclick="UNIT?exitUnit():goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="gdTitle"></div></div><div class="scroll" id="gdBody"></div><div class="bottom"><button class="btn" onclick="startGQ()">문제 풀기</button></div></div>
 <div id="s-gq" class="scr"><div class="top"><button class="ib" onclick="openGrammar(GQ.u)" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"><i id="gqProg"></i></div><div class="pcount" id="gqCount"></div></div>
   <div class="scroll" id="gqBody"></div><div class="bottom" id="gqBottom"></div></div>
 
@@ -259,7 +293,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.random() * a.length | 0];
 const isK = c => !!D.kanji[c];
-const ICONS = {"home": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>", "book": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 19V5M8 7h7\"/>", "note": "<path d=\"M5 3h10l4 4v14H5z\"/><path d=\"M9 12l2 2 4-4\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "back": "<path d=\"M15 5l-7 7 7 7\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "spk": "<path d=\"M4 9v6h4l5 4V5L8 9z\"/><path d=\"M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12\"/>", "pen": "<path d=\"M4 20l4-1 11-11-3-3L5 16l-1 4z\"/><path d=\"M14 6l3 3\"/>", "redo": "<path d=\"M3 12a9 9 0 1 0 3-6.7\"/><path d=\"M3 4v5h5\"/>", "cards":"<rect x=\"3\" y=\"6\" width=\"14\" height=\"14\" rx=\"3\"/><path d=\"M7 3h11a3 3 0 0 1 3 3v11\"/>","list":"<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>","chev": "<path d=\"M9 5l7 7-7 7\"/>", "fire": "<path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5\"/>"};
+const ICONS = {"home": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>", "book": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 19V5M8 7h7\"/>", "note": "<path d=\"M5 3h10l4 4v14H5z\"/><path d=\"M9 12l2 2 4-4\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "back": "<path d=\"M15 5l-7 7 7 7\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "spk": "<path d=\"M4 9v6h4l5 4V5L8 9z\"/><path d=\"M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12\"/>", "pen": "<path d=\"M4 20l4-1 11-11-3-3L5 16l-1 4z\"/><path d=\"M14 6l3 3\"/>", "redo": "<path d=\"M3 12a9 9 0 1 0 3-6.7\"/><path d=\"M3 4v5h5\"/>", "cards":"<rect x=\"3\" y=\"6\" width=\"14\" height=\"14\" rx=\"3\"/><path d=\"M7 3h11a3 3 0 0 1 3 3v11\"/>","list":"<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>","chev": "<path d=\"M9 5l7 7-7 7\"/>", "check":"<path d=\"M5 12l5 5 9-10\"/>","lock":"<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>","star":"<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/>","fire": "<path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5\"/>"};
 const ic = (n, s = 24, c = 'currentColor') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 const CHICK = "<svg width=\"WW\" height=\"WW\" viewBox=\"0 0 100 100\" ALT><path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><ellipse cx=\"22\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(20 22 64)\"/><ellipse cx=\"78\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(-20 78 64)\"/><circle cx=\"39\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"61\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"40.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><circle cx=\"62.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M41 90v4M38 94h6M59 90v4M56 94h6\" stroke=\"#FF9F43\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>";
 const chick = (w, label) => CHICK.replace(/WW/g, w).replace('ALT', label ? 'role="img" aria-label="병아리"' : 'aria-hidden="true"');
@@ -509,41 +543,176 @@ function sessionPlan(){
   const due = dueKeys().filter(k => k[0] === 'k').slice(0, 16);
   return {fresh, due, hard: due.filter(k => isWrong(SRS[k])).length};
 }
-function renderHome(){
-  const st = streakInfo(), plan = sessionPlan();
-  const tdone = Object.keys(SRS).filter(k => k[0] === 'k' && SRS[k].last === today()).length;
-  const goal = Math.max(1, tdone + plan.fresh.length + plan.due.length);
-  const pct = Math.min(1, tdone / goal), C = 2 * Math.PI * 70;
-  const face = plan.fresh[0] || (plan.due[0] ? plan.due[0].slice(2) : '✓');
-  const lvks = levelKanji(CURLV); const learned = lvks.filter(c => SRS['k:' + c]).length;
-  const dueAll = dueKeys().length, wrongN = Object.keys(SRS).filter(k => isWrong(SRS[k]) && keyInfo(k)).length;
-  const gl = G[CURLV] || G[5]; const gdone = gl ? gl.filter((u, i) => GST[(G[CURLV] ? CURLV : 5) + '-' + i] === 2).length : 0;
-  $('homeBody').innerHTML = `
-  <div class="hhead" style="padding:20px 2px 4px"><div class="brand">한자 쓰기</div><div class="fire">${ic('fire', 16, '#FF7A1A')}${st.n}</div></div>
-  <div class="chips" style="margin-top:12px">${LVS.map(l => `<button class="chip ${l === CURLV ? 'on' : ''}" onclick="setLv(${l})">N${l}</button>`).join('')}</div>
-  <div class="today">
-    <div style="position:absolute;right:14px;top:12px">${chick(62, true)}</div>
-    <div style="font-size:14px;font-weight:700;color:var(--mute)">오늘의 한자</div>
-    <div class="ring"><svg width="164" height="164" viewBox="0 0 164 164" aria-hidden="true"><circle cx="82" cy="82" r="70" fill="none" stroke="#FFE4A6" stroke-width="14"/><circle cx="82" cy="82" r="70" fill="none" stroke="#FF4F86" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}" transform="rotate(-90 82 82)"/></svg>
-      <div><b>${esc(face)}</b><span style="font-size:13px;color:var(--mute);margin-top:4px">${tdone} / ${goal}</span></div></div>
-    <div class="cnts"><span><b>${plan.fresh.length}</b> 새 한자</span><span><b>${plan.due.length}</b> 복습</span><span><b>${plan.hard}</b> 어려움</span></div>
-    <button class="btn" onclick="startSession()">${plan.fresh.length + plan.due.length ? '한자 학습하기' : '오늘 학습 끝! 더 하기'}</button>
-  </div>
-  <div class="tiles">
-    <button class="tile" onclick="openLevel(CURLV)"><div class="ic" style="background:var(--pinkT)">${ic('pen', 22, '#F03A78')}</div><div><div class="t">쓰기 연습</div><div class="s">레슨별로 직접 쓰기</div></div></button>
-    <button class="tile" onclick="openReview()"><div class="ic" style="background:var(--butter)">${ic('redo', 22, '#A36A00')}</div><div><div class="t">복습</div><div class="s">오늘 ${dueAll}개</div></div></button>
-    <button class="tile" onclick="goTab('gram')"><div class="ic" style="background:var(--sky)">${ic('book', 22, '#1F6FA8')}</div><div><div class="t">문법</div><div class="s">${gl ? `N${G[CURLV] ? CURLV : 5} · ${gdone}/${gl.length} 완료` : '준비 중'}</div></div></button>
-    <button class="tile" onclick="startWordSession()"><div class="ic" style="background:var(--mint)">${ic('cards', 22, '#1E7A57')}</div><div><div class="t">단어 학습</div><div class="s">N${CURLV} · ${vLearned(CURLV)}/${(V[CURLV] || []).length}</div></div></button>
-    <button class="tile" onclick="openVList()"><div class="ic" style="background:#FFCFA0">${ic('list', 22, '#A4460C')}</div><div><div class="t">단어 목록</div><div class="s">찾아보기 · 듣기</div></div></button>
-    <button class="tile" onclick="goTab('wrong')"><div class="ic" style="background:var(--lav)">${ic('note', 22, '#5B3FA8')}</div><div><div class="t">오답 노트</div><div class="s">틀린 것 ${wrongN}개</div></div></button>
-  </div>
-  <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px;padding:14px 16px">
-    <div style="font-size:13px;font-weight:700;color:var(--mute);flex:none">N${CURLV} 진도</div>
-    <div class="prog" style="height:10px"><i style="width:${learned / lvks.length * 100}%"></i></div>
-    <div style="font-size:13px;font-weight:700">${learned} / ${lvks.length}</div>
-  </div>`;
+const ILL=["<ellipse cx=\"50\" cy=\"58\" rx=\"30\" ry=\"36\" fill=\"#FFF8EA\" stroke=\"#F2D9A8\" stroke-width=\"2.5\"/><circle cx=\"38\" cy=\"40\" r=\"4\" fill=\"#FFE1A8\"/><circle cx=\"63\" cy=\"72\" r=\"5\" fill=\"#FFE1A8\"/><circle cx=\"60\" cy=\"36\" r=\"2.5\" fill=\"#FFE1A8\"/><circle cx=\"41\" cy=\"60\" r=\"3\" fill=\"#4A3B32\"/><circle cx=\"59\" cy=\"60\" r=\"3\" fill=\"#4A3B32\"/><path d=\"M47 67q3 3 6 0\" stroke=\"#4A3B32\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"33\" cy=\"67\" rx=\"4.5\" ry=\"2.6\" fill=\"#FF8DAD\"/><ellipse cx=\"67\" cy=\"67\" rx=\"4.5\" ry=\"2.6\" fill=\"#FF8DAD\"/>", "<path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><circle cx=\"39\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"61\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"40.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><circle cx=\"62.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M16 66l8-6 7 7 8-7 7 7 8-7 8 7 7-7 8 7 7-6v14c0 14-15 22-34 22S16 94 16 80z\" fill=\"#FFF8EA\" stroke=\"#F2D9A8\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M44 20l-4-6M56 20l4-6M50 17v-7\" stroke=\"#FFB800\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>", "<path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><ellipse cx=\"22\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(20 22 64)\"/><ellipse cx=\"78\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(-20 78 64)\"/><path d=\"M36 55q3-5 6 0M58 55q3-5 6 0\" stroke=\"#4A3B32\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M41 90v4M38 94h6M59 90v4M56 94h6\" stroke=\"#FF9F43\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M53 24c0-8 0-12 0-14\" stroke=\"#4CB050\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M53 14c-9-1-13-7-12-11c8 0 12 5 12 11zM53 12c7-2 11-8 10-12c-7 1-10 6-10 12z\" fill=\"#6CCB5F\"/>", "<path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><ellipse cx=\"22\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(20 22 64)\"/><ellipse cx=\"78\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(-20 78 64)\"/><circle cx=\"39\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"61\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"40.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><circle cx=\"62.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M41 90v4M38 94h6M59 90v4M56 94h6\" stroke=\"#FF9F43\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><ellipse cx=\"72\" cy=\"28\" rx=\"5\" ry=\"8\" fill=\"#FF8DAD\" transform=\"rotate(0 72 36)\"/><ellipse cx=\"72\" cy=\"28\" rx=\"5\" ry=\"8\" fill=\"#FF8DAD\" transform=\"rotate(72 72 36)\"/><ellipse cx=\"72\" cy=\"28\" rx=\"5\" ry=\"8\" fill=\"#FF8DAD\" transform=\"rotate(144 72 36)\"/><ellipse cx=\"72\" cy=\"28\" rx=\"5\" ry=\"8\" fill=\"#FF8DAD\" transform=\"rotate(216 72 36)\"/><ellipse cx=\"72\" cy=\"28\" rx=\"5\" ry=\"8\" fill=\"#FF8DAD\" transform=\"rotate(288 72 36)\"/><circle cx=\"72\" cy=\"36\" r=\"4.5\" fill=\"#FFD43B\"/>", "<path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><path d=\"M36 55q3-5 6 0M58 55q3-5 6 0\" stroke=\"#4A3B32\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M41 90v4M38 94h6M59 90v4M56 94h6\" stroke=\"#FF9F43\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M24 74l26 6 26-6v14l-26 6-26-6z\" fill=\"#5BB8F0\" stroke=\"#2E8BD0\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M50 80v14\" stroke=\"#2E8BD0\" stroke-width=\"2\"/><path d=\"M30 80l14 3M30 85l14 3M56 83l14-3M56 88l14-3\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"31\" y=\"78\" font-size=\"0\">本</text>", "<path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><ellipse cx=\"22\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(20 22 64)\"/><ellipse cx=\"78\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(-20 78 64)\"/><circle cx=\"39\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"61\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"40.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><circle cx=\"62.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M41 90v4M38 94h6M59 90v4M56 94h6\" stroke=\"#FF9F43\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M24 26l26-10 26 10-26 10z\" fill=\"#4A3B32\"/><path d=\"M36 30v8c8 4 20 4 28 0v-8\" fill=\"#5C4A3E\"/><path d=\"M74 27v12\" stroke=\"#FFD43B\" stroke-width=\"2.2\"/><circle cx=\"74\" cy=\"41\" r=\"3\" fill=\"#FFD43B\"/>", "<g transform=\"translate(-6 8) scale(.86)\"><path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><ellipse cx=\"22\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(20 22 64)\"/><ellipse cx=\"78\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(-20 78 64)\"/><circle cx=\"39\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"61\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"40.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><circle cx=\"62.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M41 90v4M38 94h6M59 90v4M56 94h6\" stroke=\"#FF9F43\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g><g transform=\"translate(52 40) scale(.52)\"><path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><ellipse cx=\"22\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(20 22 64)\"/><ellipse cx=\"78\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(-20 78 64)\"/><path d=\"M36 55q3-5 6 0M58 55q3-5 6 0\" stroke=\"#4A3B32\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M41 90v4M38 94h6M59 90v4M56 94h6\" stroke=\"#FF9F43\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g>", "<path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><ellipse cx=\"22\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(20 22 64)\"/><ellipse cx=\"78\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(-20 78 64)\"/><path d=\"M36 55q3-5 6 0M58 55q3-5 6 0\" stroke=\"#4A3B32\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M41 90v4M38 94h6M59 90v4M56 94h6\" stroke=\"#FF9F43\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M16 13l2.6999999999999997 6.3 6.3 0.9-4.95 4.5 1.3499999999999999 6.75-5.3999999999999995-3.42-5.3999999999999995 3.42 1.3499999999999999-6.75-4.95-4.5 6.3-0.9z\" fill=\"#FFD43B\" stroke=\"#F2B930\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path d=\"M84 11l2.1 4.8999999999999995 4.8999999999999995 0.7000000000000001-3.8500000000000005 3.5 1.05 5.25-4.2-2.66-4.2 2.66 1.05-5.25-3.8500000000000005-3.5 4.8999999999999995-0.7000000000000001z\" fill=\"#FFE66D\" stroke=\"#F2B930\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path d=\"M88 41l1.5 3.5 3.5 0.5-2.75 2.5 0.75 3.75-3.0-1.9-3.0 1.9 0.75-3.75-2.75-2.5 3.5-0.5z\" fill=\"#FFD43B\" stroke=\"#F2B930\" stroke-width=\"1\" stroke-linejoin=\"round\"/>", "<g transform=\"translate(0 -8)\"><path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><ellipse cx=\"22\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(20 22 64)\"/><ellipse cx=\"78\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(-20 78 64)\"/><path d=\"M36 55q3-5 6 0M58 55q3-5 6 0\" stroke=\"#4A3B32\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/></g><path d=\"M14 88c-8 0-8-12 1-12 1-8 13-10 17-3 3-6 14-6 17 1 4-5 15-4 16 3 9-1 11 11 2 11z\" fill=\"#fff\" stroke=\"#BDE3FF\" stroke-width=\"2.5\"/>", "<path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><ellipse cx=\"22\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(20 22 64)\"/><ellipse cx=\"78\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(-20 78 64)\"/><circle cx=\"39\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"61\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"40.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><circle cx=\"62.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M41 90v4M38 94h6M59 90v4M56 94h6\" stroke=\"#FF9F43\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M30 30l4-16 9 9 7-12 7 12 9-9 4 16z\" fill=\"#FFD43B\" stroke=\"#E0A800\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"22\" r=\"2.6\" fill=\"#FF4F86\"/><circle cx=\"38\" cy=\"25\" r=\"2\" fill=\"#5BB8F0\"/><circle cx=\"62\" cy=\"25\" r=\"2\" fill=\"#6CCB5F\"/>", "<path d=\"M8 70a42 42 0 0 1 84 0\" stroke=\"#FF6B8B\" stroke-width=\"5\" fill=\"none\"/><path d=\"M13 70a37 37 0 0 1 74 0\" stroke=\"#FFB347\" stroke-width=\"5\" fill=\"none\"/><path d=\"M18 70a32 32 0 0 1 64 0\" stroke=\"#FFE066\" stroke-width=\"5\" fill=\"none\"/><path d=\"M23 70a27 27 0 0 1 54 0\" stroke=\"#7ED957\" stroke-width=\"5\" fill=\"none\"/><path d=\"M28 70a22 22 0 0 1 44 0\" stroke=\"#5BB8F0\" stroke-width=\"5\" fill=\"none\"/><g transform=\"translate(20 30) scale(.6)\"><path d=\"M45 26c1-8 7-10 8-3c3-6 10-4 7 3\" fill=\"#FFCC1A\" stroke=\"#F2B930\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"31\" fill=\"#FFCC1A\"/><ellipse cx=\"50\" cy=\"66\" rx=\"22\" ry=\"17\" fill=\"#FFE066\"/><ellipse cx=\"22\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(20 22 64)\"/><ellipse cx=\"78\" cy=\"64\" rx=\"7\" ry=\"10\" fill=\"#FFB800\" transform=\"rotate(-20 78 64)\"/><circle cx=\"39\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"61\" cy=\"54\" r=\"4\" fill=\"#4A3B32\"/><circle cx=\"40.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><circle cx=\"62.3\" cy=\"52.6\" r=\"1.3\" fill=\"#fff\"/><path d=\"M45 61h10l-5 6z\" fill=\"#FF9F43\" stroke=\"#F08A2A\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><ellipse cx=\"70\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#FF8DAD\"/><path d=\"M41 90v4M38 94h6M59 90v4M56 94h6\" stroke=\"#FF9F43\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M30 30l4-16 9 9 7-12 7 12 9-9 4 16z\" fill=\"#FFD43B\" stroke=\"#E0A800\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"22\" r=\"2.6\" fill=\"#FF4F86\"/><circle cx=\"38\" cy=\"25\" r=\"2\" fill=\"#5BB8F0\"/><circle cx=\"62\" cy=\"25\" r=\"2\" fill=\"#6CCB5F\"/></g>"];const ILLBG=["#FFF4DC", "#FFEFC2", "#DFF6D8", "#FFE3EC", "#DDF0FF", "#EDE5FF", "#FFE9C9", "#FFF1B8", "#D9F0FF", "#FFE6A8", "#FFE0F0"];
+/* ---------- units (단계 길) ---------- */
+const illSvg = (st, w, label) => `<svg width="${w}" height="${w}" viewBox="0 0 100 100" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${ILL[Math.min(st, ILL.length - 1)]}</svg>`;
+const PARTN = {k: '한자', v: '단어', g: '문법', r: '복습'};
+const PARTC = {k: ['#E0356E', '#FFD6E2'], v: ['#16855A', '#C8F2DF'], g: ['#1A6BB0', '#CFE9FF'], r: ['#A36A00', '#FFE9B0']};
+const range = (a, b) => { const r = []; for (let i = a; i < b; i++) r.push(i); return r; };
+const UNITS = {};
+function unitsOf(lv){
+  if (UNITS[lv]) return UNITS[lv];
+  const ks = levelKanji(lv), nv = (V[lv] || []).length, ng = (G[lv] || []).length;
+  const n = Math.max(Math.ceil(nv / 10), Math.ceil(ks.length / 4), ng, 1);
+  const a = (len, u) => Math.floor(u * len / n);
+  const out = [];
+  for (let u = 0; u < n; u++) out.push({lv, u, k: ks.slice(a(ks.length, u), a(ks.length, u + 1)), v: range(a(nv, u), a(nv, u + 1)), g: range(a(ng, u), a(ng, u + 1))});
+  return (UNITS[lv] = out);
 }
-function setLv(l){ CURLV = l; ls.set('kw_lv', l); renderHome(); }
+let UP = ls.get('kw_up', {}), HM = ls.get('kw_hm', 'all'), PATHALL = false, UNIT = null, USEL = null;
+const upKey = (U, p) => `${U.lv}-${U.u}-${p}`;
+const itemKey = (U, p, x) => p === 'k' ? 'k:' + x : (p === 'v' ? 'v:' : 'g:') + U.lv + '-' + x;
+const partsOf = U => ['k', 'v', 'g'].filter(p => U[p].length);
+function partDone(U, p){
+  if (!U[p].length) return true;
+  if (UP[upKey(U, p)]) return true;
+  return U[p].every(x => { const key = itemKey(U, p, x); return p === 'g' ? GST[key.slice(2)] === 2 : !!SRS[key]; });
+}
+const unitDone = (U, m) => m === 'all' ? partsOf(U).every(p => partDone(U, p)) : partDone(U, m);
+function curUnit(lv, m){ const us = unitsOf(lv); for (let i = 0; i < us.length; i++) if (!unitDone(us[i], m)) return i; return us.length; }
+const reviewKeys = () => dueKeys().filter(k => k[0] !== 'g' && keyInfo(k)).slice(0, 15);
+function partFace(U, p){
+  if (p === 'k') return U.k.join('');
+  if (p === 'v') return V[U.lv][U.v[0]][0];
+  return keyInfo('g:' + U.lv + '-' + U.g[0]).face;
+}
+function partSub(U, p){
+  if (p === 'k') return U.k.map(c => `${c} ${hun(D.kanji[c].m)}`).join(' · ');
+  if (p === 'v') return U.v.slice(0, 4).map(i => V[U.lv][i][0]).join(', ') + (U.v.length > 4 ? ' …' : '');
+  return U.g.map(i => G[U.lv][i].t).join(', ');
+}
+function setHM(m){ HM = m; ls.set('kw_hm', m); PATHALL = false; renderHome(); }
+
+function renderHome(){
+  const st = streakInfo(), lv = CURLV, us = unitsOf(lv), n = us.length, m = HM, cur = curUnit(lv, m);
+  const due = reviewKeys().length, wrongN = Object.keys(SRS).filter(k => isWrong(SRS[k]) && keyInfo(k)).length;
+  let h = `<div class="hhead" style="padding:20px 2px 4px"><div class="brand">한자 쓰기</div><div style="display:flex;gap:8px"><div class="fire">${ic('fire', 16, '#FF7A1A')}${st.n}</div><button class="fire" style="color:var(--pinkD)" onclick="openLvSheet()">N${lv}</button></div></div>
+  <div class="seg">${['all', 'k', 'v', 'g'].map(k => `<button class="${k === m ? 'on' : ''}" style="${k === m ? `color:${k === 'all' ? 'var(--pinkD)' : PARTC[k][0]}` : ''}" onclick="setHM('${k}')">${k === 'all' ? '전체' : PARTN[k]}</button>`).join('')}</div>`;
+  // today card
+  if (cur >= n) {
+    const nx = LVS[LVS.indexOf(lv) + 1];
+    h += `<div class="ucard" style="text-align:center">${illSvg(9, 110, '왕관 쓴 병아리')}<div class="hd" style="font-size:26px">N${lv}${m === 'all' ? '' : ' ' + PARTN[m]} 다 끝냈어요!</div>${nx ? `<div style="margin-top:14px"><button class="btn" onclick="setLv(${nx})">N${nx} 시작하기</button></div>` : ''}</div>`;
+  } else if (m === 'all') {
+    const U = us[cur];
+    h += `<div class="ucard"><div style="position:absolute;right:12px;top:-14px">${chick(70, true)}</div>
+      <div style="font-size:13px;font-weight:800;color:var(--mute)">오늘의 공부</div><div class="hd" style="font-size:28px;margin-top:2px">N${lv} · ${cur + 1}단계</div>
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">${partsOf(U).map(p => `<span class="tag" style="color:${PARTC[p][0]};background:${PARTC[p][1]}">${PARTN[p]} ${U[p].length}${partDone(U, p) ? ' ✓' : ''}</span>`).join('')}${due ? `<span class="tag t-but">복습 ${due}</span>` : ''}</div>
+      <div style="margin-top:14px"><button class="btn bigb" onclick="openUnitSheet(${cur})">공부하기</button></div></div>`;
+  } else {
+    const U = us[cur], c = PARTC[m];
+    h += `<div class="ucard" style="border-color:${c[1]};box-shadow:0 6px 0 ${c[1]};display:flex;align-items:center;gap:14px">
+      <div class="${m === 'v' ? '' : 'jp'}" style="width:76px;height:76px;border-radius:20px;background:${c[1]};color:${c[0]};display:flex;align-items:center;justify-content:center;font-family:Klee;font-size:${Math.max(16, Math.min(48, Math.floor(130 / partFace(U, m).length)))}px;flex:none;line-height:1">${esc(partFace(U, m))}</div>
+      <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:800;color:var(--mute)">${PARTN[m]} · ${cur + 1}단계</div><div style="font-size:15px;font-weight:700;margin:2px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(partSub(U, m))}</div>
+      <button class="btn" style="height:46px;font-size:17px;background:${c[0]}" onclick="startUnit(${cur},['${m}'])">${PARTN[m]} 공부</button></div></div>`;
+  }
+  h += `<div class="qrow"><button onclick="openReview()">${ic('redo', 18, '#A36A00')}<span>복습 ${dueKeys().filter(keyInfo).length}</span></button><button onclick="goTab('wrong')">${ic('note', 18, '#5B3FA8')}<span>오답 ${wrongN}</span></button><button onclick="openVList()">${ic('list', 18, '#16855A')}<span>단어 목록</span></button><button onclick="openLevel(CURLV)">${ic('pen', 18, '#E0356E')}<span>쓰기 연습</span></button></div>`;
+  // path
+  const a = PATHALL ? 0 : Math.max(0, Math.min(cur, n) - 5), b = Math.min(n, Math.max(cur, 0) + 14);
+  const W = Math.max(300, ($('homeBody').clientWidth || 360) - 36), cx = W / 2, DX = [0, -70, 0, 70], STEP = 112, TOP = 54;
+  const pts = []; let nodes = '';
+  for (let u = a; u < b; u++) {
+    const U = us[u], j = u - a, x = cx + DX[u % 4], y = TOP + j * STEP;
+    pts.push([x, y + 34]);
+    const done = unitDone(U, m), isCur = u === cur;
+    const kind = isCur ? 'cur' : done ? 'done' : 'lock';
+    const inner = kind === 'done' ? ic('check', 34, '#fff') : kind === 'cur' ? ic('star', 32, '#fff') : ic('lock', 26, '#B9A58E');
+    const dots = m === 'all' ? `<div class="ndots">${partsOf(U).map(p => `<i style="background:${partDone(U, p) ? PARTC[p][0] : '#E9DCCB'}"></i>`).join('')}</div>` : '';
+    nodes += `<div class="unode ${kind}" style="left:${x - 37}px;top:${y}px" ${isCur ? 'id="curNode"' : ''}><button class="nb" onclick="tapUnit(${u})" aria-label="${u + 1}단계">${isCur ? '<span class="ring2"></span>' : ''}${inner}</button><div class="nl"><div>N${lv}-${u + 1}</div>${dots}</div></div>`;
+    if (isCur) nodes += `<div style="position:absolute;left:${x + (DX[u % 4] > 0 ? -112 : 52)}px;top:${y + 6}px">${chick(56)}</div>`;
+    else if (m === 'all' && !done && partsOf(U).some(p => partDone(U, p))) nodes += `<div style="position:absolute;left:${x + (DX[u % 4] > 0 ? -150 : 48)}px;top:${y + 22}px"><span class="tag" style="color:${PARTC.k[0]};background:${PARTC.k[1]}">${partsOf(U).filter(p => partDone(U, p)).map(p => PARTN[p]).join('·')} 미리 봄 ✓</span></div>`;
+  }
+  const d = pts.map((p, i) => i ? ` C ${pts[i - 1][0]} ${(pts[i - 1][1] + p[1]) / 2}, ${p[0]} ${(pts[i - 1][1] + p[1]) / 2}, ${p[0]} ${p[1]}` : `M${p[0]} ${p[1]}`).join('');
+  const H = TOP + (b - a) * STEP + 20;
+  h += `<div class="pathbox" style="height:${H + (b < n ? 40 : 0)}px">
+    <div class="psec"><i></i><span>N${lv}${m === 'all' ? '' : ' ' + PARTN[m]} · 1~${n}단계</span><i></i></div>
+    ${a > 0 ? `<button class="pmore" style="top:-2px;right:0" onclick="PATHALL=true;renderHome()">처음부터 보기</button>` : ''}
+    <svg width="${W}" height="${H}" style="position:absolute;left:0;top:0" aria-hidden="true"><path d="${d}" stroke="#FFD98A" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="1 20"/></svg>${nodes}
+    ${b < n ? `<div style="position:absolute;left:0;right:0;top:${H}px;text-align:center;font-size:13px;color:var(--mute);font-weight:700">… ${n}단계까지 이어져요</div>` : ''}</div>`;
+  $('homeBody').innerHTML = h;
+  const cn = $('curNode'); if (cn && cur - a > 1) setTimeout(() => { $('homeBody').scrollTop = cn.offsetTop + cn.parentNode.offsetTop - 240; }, 0);
+}
+function setLv(l){ CURLV = l; ls.set('kw_lv', l); PATHALL = false; closeSheet(); renderHome(); $('homeBody').scrollTop = 0; }
+function openLvSheet(){
+  $('sheetTitle').textContent = '레벨 고르기';
+  $('sheetBody').innerHTML = LVS.map(l => { const n = unitsOf(l).length, c = Math.min(curUnit(l, 'all'), n);
+    return `<button class="li" onclick="setLv(${l})" style="${l === CURLV ? 'border-color:var(--pink)' : ''}"><div class="kk hd" style="font-family:Jua;font-size:24px;${l === CURLV ? 'background:var(--pinkT);color:var(--pinkD)' : ''}">N${l}</div><div class="bd"><div class="t1">${c} / ${n}단계</div><div class="gbar" style="margin-top:6px"><i style="width:${c / n * 100}%"></i></div></div></button>`; }).join('');
+  $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
+}
+function tapUnit(u){
+  const cur = curUnit(CURLV, HM), U = unitsOf(CURLV)[u];
+  if (u > cur && !unitDone(U, HM) && !UNLOCK) { toast('앞 단계를 먼저 끝내면 열려요 🔒'); vib(40); return; }
+  if (HM === 'all') openUnitSheet(u); else startUnit(u, [HM]);
+}
+function openUnitSheet(u){
+  const U = unitsOf(CURLV)[u], due = reviewKeys().length;
+  USEL = {u, on: {}}; partsOf(U).forEach(p => USEL.on[p] = !partDone(U, p)); if (due) USEL.on.r = true;
+  renderUnitSheet();
+  $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
+}
+function renderUnitSheet(){
+  const U = unitsOf(CURLV)[USEL.u], due = reviewKeys().length;
+  const ps = [...partsOf(U), ...(due ? ['r'] : [])];
+  $('sheetTitle').innerHTML = `N${CURLV} · ${USEL.u + 1}단계`;
+  const row = p => { const on = USEL.on[p], c = PARTC[p], done = p !== 'r' && partDone(U, p), n = p === 'r' ? due : U[p].length;
+    const icon = p === 'k' ? U.k[0] : p === 'v' ? 'あ' : p === 'g' ? '〜' : '↻';
+    return `<button class="prow ${on ? 'on' : ''}" style="border-color:${on ? c[0] : '#EADFCF'}" onclick="USEL.on.${p}=!USEL.on.${p};renderUnitSheet()">
+      <div class="pic" style="background:${c[1]};color:${c[0]}">${esc(icon)}</div>
+      <div style="flex:1;min-width:0;text-align:left"><div style="font-weight:800;font-size:16px">${PARTN[p]} ${n}개</div><div style="font-size:12.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p === 'r' ? '잊어버릴 때쯤 다시 보는 카드' : esc(partSub(U, p))}</div>${done ? '<div style="margin-top:6px"><span class="tag t-but">이미 공부했어요</span></div>' : ''}</div>
+      <span class="tog" style="${on ? `background:${c[0]}` : ''}"><i></i></span></button>`; };
+  const sel = ps.filter(p => USEL.on[p]);
+  const skipped = partsOf(U).filter(p => partDone(U, p) && !USEL.on[p]);
+  $('sheetBody').innerHTML = `<div style="display:flex;align-items:center;gap:10px;margin:-4px 0 12px">${chick(48, true)}<div style="font-size:14px;color:var(--mute);font-weight:700">켜 둔 것만 차례로 공부해요</div></div>${ps.map(row).join('')}
+    ${skipped.length ? `<div style="font-size:13px;color:var(--mute);font-weight:600;margin:4px 2px 0;line-height:1.5">${skipped.map(p => PARTN[p]).join('·')}는 이미 봐서 꺼 뒀어요. 켜면 다시 볼 수 있어요.</div>` : ''}
+    <div style="margin-top:16px"><button class="btn bigb ${sel.length ? '' : 'off'}" onclick="${sel.length ? `closeSheet();startUnit(${USEL.u},${JSON.stringify(sel).replace(/"/g, "'")})` : ''}">${sel.length ? '시작하기 · ' + sel.map(p => PARTN[p]).join(' → ') : '켜진 게 없어요'}</button></div>`;
+}
+function startUnit(u, parts){
+  UNIT = {lv: CURLV, u, parts, pi: 0, mode: HM, t0: Date.now()};
+  unitRun();
+}
+function unitStep(){
+  if (!UNIT) return '';
+  return `<div class="ustep">${UNIT.parts.map((p, i) => `<i style="flex:${i === UNIT.pi ? 2 : 1};background:${i < UNIT.pi ? PARTC[p][0] : i === UNIT.pi ? PARTC[p][1] : '#F1E4CF'}"></i>`).join('')}</div>`;
+}
+function unitRun(){
+  const U = unitsOf(UNIT.lv)[UNIT.u], p = UNIT.parts[UNIT.pi];
+  if (!p) return unitComplete();
+  const base = {i: 0, res: {}, t0: Date.now(), unit: true};
+  if (p === 'k') { SES = Object.assign(base, {q: U.k.map(c => ({c, isNew: !SRS['k:' + c]}))}); SES.total = SES.q.length; return nextCard(); }
+  if (p === 'v') { SES = Object.assign(base, {mode: 'v', q: U.v.map(i => ({c: V[U.lv][i][0], key: 'v:' + U.lv + '-' + i, lv: U.lv, isNew: !SRS['v:' + U.lv + '-' + i]}))}); return nextCard(); }
+  if (p === 'r') {
+    const ks = reviewKeys(); if (!ks.length) { UNIT.pi++; return unitRun(); }
+    SES = Object.assign(base, {mode: 'v', q: ks.map(k => { const x = keyInfo(k); return k[0] === 'k' ? {c: x.face, isNew: false} : {c: x.face, key: k, lv: x.lv, isNew: false}; })});
+    return nextCard();
+  }
+  if (p === 'g') { UNIT.gi = 0; GLV = U.lv; return openGrammar(U.g[0]); }
+}
+function unitPartEnd(res){
+  const U = unitsOf(UNIT.lv)[UNIT.u], p = UNIT.parts[UNIT.pi];
+  if (p !== 'r') { UP[upKey(U, p)] = 1; ls.set('kw_up', UP); }
+  UNIT.pi++;
+  if (UNIT.pi >= UNIT.parts.length) return unitComplete();
+  const nx = UNIT.parts[UNIT.pi], cnt = p === 'r' ? (res ? res.n : 0) : U[p].length;
+  const vals = res ? Object.values(res.r) : [];
+  $('sdoneBody').innerHTML = unitStep() + `<div class="done-c">${illSvg(Math.min(10, Math.floor(streakInfo().n / 10)), 150, '병아리')}<div class="done-t">${PARTN[p]} ${cnt}개 끝!</div><div class="done-s">이제 ${UNIT.parts.slice(UNIT.pi).map(q => PARTN[q]).join(', ')}만 하면<br>이 단계가 끝나요</div></div>
+    ${vals.length ? `<div class="sbox" style="margin-top:20px"><div><b style="color:var(--mintD)">${vals.filter(v => v === 3).length}</b><small>완벽</small></div><div><b style="color:#A36A00">${vals.filter(v => v === 2).length}</b><small>애매</small></div><div><b style="color:var(--pinkD)">${vals.filter(v => v === 1).length}</b><small>다시</small></div></div>` : ''}`;
+  $('sdoneBottom').innerHTML = `<button class="btn" style="background:${PARTC[nx][0]}" onclick="unitRun()">${PARTN[nx]}으로 ▶</button><button class="btn ghost" onclick="exitSession()">오늘은 여기까지</button>`;
+  show('s-sdone'); beep(true);
+}
+function unitComplete(){
+  const lv = UNIT.lv, u = UNIT.u, m = UNIT.mode, us = unitsOf(lv), U = us[u];
+  markStudy(); const st = streakInfo().n;
+  const done = unitDone(U, m), nx = curUnit(lv, m);
+  const mini = [u - 2, u - 1, u, u + 1, u + 2].filter(i => i >= 0 && i < us.length).map(i => { const d = unitDone(us[i], m), c = i === nx;
+    return `<div class="mnode ${c ? 'cur' : d ? 'done' : ''}">${c ? ic('star', 20, '#fff') : d ? ic('check', 20, '#fff') : ic('lock', 16, '#B9A58E')}</div>`; }).join('');
+  const nU = us[nx];
+  const nxInfo = nU && m === 'all' ? partsOf(nU).filter(p => partDone(nU, p)) : [];
+  $('sdoneBody').innerHTML = `<div class="done-c" style="padding-top:30px">${illSvg(Math.min(10, Math.floor(st / 10)), 170, '병아리')}<div class="done-t" style="font-size:32px">N${lv} · ${u + 1}단계 ${done ? '완료!' : '공부 끝!'}</div><div class="done-s">오늘의 공부를 했어요 🔥 ${st}일째</div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:24px">${mini}</div>
+    ${nU ? `<div style="font-size:13px;color:var(--mute);margin-top:12px;font-weight:700">다음은 N${lv} · ${nx + 1}단계${nxInfo.length ? ` — ${nxInfo.map(p => PARTN[p]).join('·')}는 이미 공부했어요` : ''}</div>` : ''}</div>`;
+  $('sdoneBottom').innerHTML = (nU ? `<button class="btn" onclick="UNIT=null;CURLV=${lv};${m === 'all' ? `goTab('home');openUnitSheet(${nx})` : `startUnit(${nx},['${m}'])`}">한 단계 더 하기</button>` : '') + `<button class="btn ghost" onclick="UNIT=null;goTab('home')">홈으로</button>`;
+  UNIT = null; show('s-sdone'); beep(true);
+}
+function exitUnit(){ UNIT = null; SES = null; goTab('home'); }
 
 /* ---------- study session (card flow) ---------- */
 let SES = null;
@@ -560,8 +729,9 @@ function nextCard(){
   if (SES.i >= SES.q.length) return sessionDone();
   const it = SES.q[SES.i];
   $('frontProg').style.width = (SES.i / SES.q.length * 100) + '%';
+  $('uStepF').innerHTML = UNIT ? unitStep() : '';
   const ckey = it.key || ('k:' + it.c);
-  $('frontTags').innerHTML = `<span class="tag t-pink">N${it.lv || KLV[it.c]}</span><span class="tag ${it.isNew ? 't-but' : keyTag(ckey)[1]}">${it.isNew ? (it.key ? '새 단어' : '새 한자') : keyTag(ckey)[0]}</span>`;
+  $('frontTags').innerHTML = `${UNIT ? `<span class="tag" style="color:${PARTC[UNIT.parts[UNIT.pi]][0]};background:${PARTC[UNIT.parts[UNIT.pi]][1]}">${UNIT.u + 1}단계 · ${PARTN[UNIT.parts[UNIT.pi]]} ${SES.i + 1}/${SES.q.length}</span>` : ''}<span class="tag t-pink">N${it.lv || KLV[it.c]}</span><span class="tag ${it.isNew ? 't-but' : keyTag(ckey)[1]}">${it.isNew ? (it.key ? '새 단어' : '새 한자') : keyTag(ckey)[0]}</span>`;
   $('frontBody').innerHTML = `<div class="bigcard pop" style="${it.key ? `font-size:${Math.min(64, Math.floor(230 / Math.max(1, it.c.length)))}px;aspect-ratio:auto;height:200px;padding:0 12px;width:auto;min-width:min(260px,70vw)` : ''}">${esc(it.c)}</div><div class="bubble">${chick(52, true)}<div>뜻과 읽는 법을<br><b style="color:var(--ink)">먼저 머릿속으로 떠올려 보세요</b></div></div>`;
   show('s-front');
 }
@@ -626,6 +796,7 @@ function writeStep(c){
 }
 let WPAD = null;
 function sessionDone(){
+  if (SES && SES.unit && UNIT) { const r = SES.res, n = Object.keys(r).length; SES = null; return unitPartEnd({r, n}); }
   const ks = Object.keys(SES.res), mins = Math.max(1, Math.round((Date.now() - SES.t0) / 60000));
   const fresh = SES.q.filter(x => x.isNew).length, wmode = SES.mode === 'v', perfect = ks.filter(c => SES.res[c] === 3).length;
   const again = ks.filter(c => SES.res[c] === 1);
@@ -637,7 +808,7 @@ function sessionDone(){
   show('s-sdone'); beep(true);
 }
 function rewriteWrong(cs){ RQ = {qs: cs.map(c => ({key: 'k:' + c, type: 'write'})), i: 0, ok: 0, back: 'home'}; show('s-rq'); rqNext(); }
-function exitSession(){ if (ordTok) { ordTok.stop = true; ordTok = null; } SES = null; goTab('home'); }
+function exitSession(){ if (ordTok) { ordTok.stop = true; ordTok = null; } SES = null; UNIT = null; goTab('home'); }
 
 /* ---------- words ---------- */
 const vLearned = lv => (V[lv] || []).filter((_, i) => SRS['v:' + lv + '-' + i]).length;
@@ -827,6 +998,7 @@ function gqDone(){
   const nx = GQ.u + 1 < G[GLV].length;
   $('gqBottom').innerHTML = (nx ? `<button class="btn" onclick="openGrammar(${GQ.u + 1})">다음 문법 ▶</button>` : '') + `<button class="btn ghost" onclick="goTab('gram')">문법 목록</button>`;
   $('gqProg').style.width = '100%'; GQ.bad = false; beep(true);
+  if (UNIT && UNIT.parts[UNIT.pi] === 'g') $('gqBottom').innerHTML = '<button class="btn" onclick="unitPartEnd(null)">계속 ▶</button>';
 }
 
 let curLv = 5;
@@ -1065,7 +1237,7 @@ function exitLesson(){ stopSpeak(true); playing = false; if (animTok) { animTok.
 window.onBack = function(){
   if (!$('sheet').classList.contains('hide')) { closeSheet(); return 'in'; }
   if (SCREEN === 's-home') return 'out';
-  if (['s-gram', 's-wrong', 's-stats', 's-review', 'level', 's-gdetail', 's-vlist'].includes(SCREEN)) { if (SCREEN === 's-gdetail') goTab('gram'); else goTab('home'); return 'in'; }
+  if (['s-gram', 's-wrong', 's-stats', 's-review', 'level', 's-gdetail', 's-vlist'].includes(SCREEN)) { if (SCREEN === 's-gdetail') { if (UNIT) exitUnit(); else goTab('gram'); } else goTab('home'); return 'in'; }
   if (SCREEN === 's-gq') { openGrammar(GQ.u); return 'in'; }
   if (SCREEN === 's-rq') { exitRQ(); return 'in'; }
   if (['s-front', 's-back', 's-write', 's-sdone'].includes(SCREEN)) { exitSession(); return 'in'; }
