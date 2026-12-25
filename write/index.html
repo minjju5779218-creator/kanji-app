@@ -547,6 +547,7 @@ const ILL=["<ellipse cx=\"50\" cy=\"58\" rx=\"30\" ry=\"36\" fill=\"#FFF8EA\" st
 /* ---------- units (단계 길) ---------- */
 const illSvg = (st, w, label) => `<svg width="${w}" height="${w}" viewBox="0 0 100 100" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${ILL[Math.min(st, ILL.length - 1)]}</svg>`;
 const PARTN = {k: '한자', v: '단어', g: '문법', r: '복습'};
+const josa = (w, withB, noB) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; const b = c >= 0 && c < 11172 ? c % 28 : 0; return w + (b && !(withB === '으로' && b === 8) ? withB : noB); };
 const PARTC = {k: ['#E0356E', '#FFD6E2'], v: ['#16855A', '#C8F2DF'], g: ['#1A6BB0', '#CFE9FF'], r: ['#A36A00', '#FFE9B0']};
 const range = (a, b) => { const r = []; for (let i = a; i < b; i++) r.push(i); return r; };
 const UNITS = {};
@@ -661,7 +662,7 @@ function renderUnitSheet(){
   const sel = ps.filter(p => USEL.on[p]);
   const skipped = partsOf(U).filter(p => partDone(U, p) && !USEL.on[p]);
   $('sheetBody').innerHTML = `<div style="display:flex;align-items:center;gap:10px;margin:-4px 0 12px">${chick(48, true)}<div style="font-size:14px;color:var(--mute);font-weight:700">켜 둔 것만 차례로 공부해요</div></div>${ps.map(row).join('')}
-    ${skipped.length ? `<div style="font-size:13px;color:var(--mute);font-weight:600;margin:4px 2px 0;line-height:1.5">${skipped.map(p => PARTN[p]).join('·')}는 이미 봐서 꺼 뒀어요. 켜면 다시 볼 수 있어요.</div>` : ''}
+    ${skipped.length ? `<div style="font-size:13px;color:var(--mute);font-weight:600;margin:4px 2px 0;line-height:1.5">${josa(skipped.map(p => PARTN[p]).join('·'), '은', '는')} 이미 봐서 꺼 뒀어요. 켜면 다시 볼 수 있어요.</div>` : ''}
     <div style="margin-top:16px"><button class="btn bigb ${sel.length ? '' : 'off'}" onclick="${sel.length ? `closeSheet();startUnit(${USEL.u},${JSON.stringify(sel).replace(/"/g, "'")})` : ''}">${sel.length ? '시작하기 · ' + sel.map(p => PARTN[p]).join(' → ') : '켜진 게 없어요'}</button></div>`;
 }
 function startUnit(u, parts){
@@ -694,7 +695,7 @@ function unitPartEnd(res){
   const vals = res ? Object.values(res.r) : [];
   $('sdoneBody').innerHTML = unitStep() + `<div class="done-c">${illSvg(Math.min(10, Math.floor(streakInfo().n / 10)), 150, '병아리')}<div class="done-t">${PARTN[p]} ${cnt}개 끝!</div><div class="done-s">이제 ${UNIT.parts.slice(UNIT.pi).map(q => PARTN[q]).join(', ')}만 하면<br>이 단계가 끝나요</div></div>
     ${vals.length ? `<div class="sbox" style="margin-top:20px"><div><b style="color:var(--mintD)">${vals.filter(v => v === 3).length}</b><small>완벽</small></div><div><b style="color:#A36A00">${vals.filter(v => v === 2).length}</b><small>애매</small></div><div><b style="color:var(--pinkD)">${vals.filter(v => v === 1).length}</b><small>다시</small></div></div>` : ''}`;
-  $('sdoneBottom').innerHTML = `<button class="btn" style="background:${PARTC[nx][0]}" onclick="unitRun()">${PARTN[nx]}으로 ▶</button><button class="btn ghost" onclick="exitSession()">오늘은 여기까지</button>`;
+  $('sdoneBottom').innerHTML = `<button class="btn" style="background:${PARTC[nx][0]}" onclick="unitRun()">${josa(PARTN[nx], '으로', '로')} ▶</button><button class="btn ghost" onclick="exitSession()">오늘은 여기까지</button>`;
   show('s-sdone'); beep(true);
 }
 function unitComplete(){
@@ -707,7 +708,7 @@ function unitComplete(){
   const nxInfo = nU && m === 'all' ? partsOf(nU).filter(p => partDone(nU, p)) : [];
   $('sdoneBody').innerHTML = `<div class="done-c" style="padding-top:30px">${illSvg(Math.min(10, Math.floor(st / 10)), 170, '병아리')}<div class="done-t" style="font-size:32px">N${lv} · ${u + 1}단계 ${done ? '완료!' : '공부 끝!'}</div><div class="done-s">오늘의 공부를 했어요 🔥 ${st}일째</div>
     <div style="display:flex;gap:10px;justify-content:center;margin-top:24px">${mini}</div>
-    ${nU ? `<div style="font-size:13px;color:var(--mute);margin-top:12px;font-weight:700">다음은 N${lv} · ${nx + 1}단계${nxInfo.length ? ` — ${nxInfo.map(p => PARTN[p]).join('·')}는 이미 공부했어요` : ''}</div>` : ''}</div>`;
+    ${nU ? `<div style="font-size:13px;color:var(--mute);margin-top:12px;font-weight:700">다음은 N${lv} · ${nx + 1}단계${nxInfo.length ? ` — ${josa(nxInfo.map(p => PARTN[p]).join('·'), '은', '는')} 이미 공부했어요` : ''}</div>` : ''}</div>`;
   $('sdoneBottom').innerHTML = (nU ? `<button class="btn" onclick="UNIT=null;CURLV=${lv};${m === 'all' ? `goTab('home');openUnitSheet(${nx})` : `startUnit(${nx},['${m}'])`}">한 단계 더 하기</button>` : '') + `<button class="btn ghost" onclick="UNIT=null;goTab('home')">홈으로</button>`;
   UNIT = null; show('s-sdone'); beep(true);
 }
