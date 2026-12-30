@@ -329,6 +329,7 @@ html,body{background:var(--bg)}
 .lesson.lock .lis,.lesson.lock .lt{color:var(--mute)}
 .circle .chk{background:var(--ink)}
 .lss.go{background:var(--ink);font-family:inherit;font-weight:800;font-size:13px}
+.v3mini.c{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:12px 8px}.v3mini.c b{font-size:15px}
 
 /* ===== 서예 테마 ===== */
 @font-face{font-family:Sumi;src:url(fonts/yuji.woff2) format("woff2");font-display:swap}
@@ -1393,7 +1394,7 @@ function renderGram(){
   <div class="v3lbl" style="margin:22px 2px 8px">펼쳐 보기</div>
   <div class="v3card">${[['k', '한자장', '음독 · 훈독 · 뜻 · 획순', `${lkK} / ${kN}`, '#E5484D'], ['v', '단어장', '읽기 · 뜻 · 나온 단계', `${lkV} / ${vN}`, '#1F9D6B'], ['g', '문법장', '설명 · 예문', `${lkG} / ${gN}`, '#2F6FD6']].map(([k, t, d, n, c], i) => `<button class="v3li" onclick="openBook('${k}')"><i style="background:${c}"></i><span><b>${t}</b><small>${d}</small></span><em>${n}</em><span class="v3chev">›</span></button>`).join('')}</div>
   <div class="v3lbl" style="margin:22px 2px 8px">따로 연습</div>
-  <div style="display:flex;gap:8px"><button class="v3mini" onclick="openLevel(${lv})"><b>쓰기 연습</b><small>한자 쓰기</small></button><button class="v3mini" onclick="startVocabQuiz()"><b>단어장 퀴즈</b><small>${lkV ? '배운 단어 ' + lkV : 'N' + lv + ' 단어 ' + vN}</small></button></div>`;
+  <div style="display:flex;gap:8px"><button class="v3mini c" onclick="openLevel(${lv})"><b>한자 쓰기 연습</b></button><button class="v3mini c" onclick="startVocabQuiz()"><b>단어 퀴즈</b></button></div>`;
 }
 function startRandom(){
   const lv = RLV || CURLV, pool = RSCOPE === 'learned' ? learnedKeys(lv) : levelKeys(lv);
@@ -1827,7 +1828,7 @@ const VQN = 20;
 startVocabQuiz = function(){ openVQ(RLV || CURLV); };
 function openVQ(lv, scrollTo){
   VQLV = lv; const L = V[lv] || [], n = Math.ceil(L.length / VQN);
-  $('vqTitle').textContent = `단어장 퀴즈 · N${lv}`;
+  $('vqTitle').textContent = `단어 퀴즈 · N${lv}`;
   let first = null;
   $('vqList').innerHTML = Array.from({length: n}, (_, g) => {
     const ws = L.slice(g * VQN, g * VQN + VQN), dn = VQD[lv + '-' + g];
@@ -1873,11 +1874,29 @@ buildPDF = function(){
 };
 makePDF = function(){
   const r = buildPDF(); if (!r) { toast('준비 중이에요'); return; }
+  const big = r.html.length > 2e6; if (big) toast('페이지가 많아서 PDF 준비에 시간이 조금 걸려요');
+  if (window.AndroidTTS && AndroidTTS.printBegin) { setTimeout(() => { AndroidTTS.printBegin(); const N = 400000; for (let i = 0; i < r.html.length; i += N) AndroidTTS.printAppend(r.html.slice(i, i + N)); AndroidTTS.printEnd(r.land, r.name); }, 50); return; }
   if (window.AndroidTTS && AndroidTTS.printHtml) { AndroidTTS.printHtml(r.html, r.land, r.name); return; }
   const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
   f.contentDocument.open(); f.contentDocument.write(r.html.replace('<head>', `<head><base href="${location.href.replace(/[^/]*$/, '')}">`)); f.contentDocument.close();
   const go = () => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 3000); };
   const fd = f.contentDocument.fonts; if (fd && fd.ready) { fd.load('20px Sumi', '本').catch(() => {}); Promise.race([fd.ready, new Promise(res => setTimeout(res, 2500))]).then(() => setTimeout(go, 200)); } else setTimeout(go, 1200);
+};
+
+/* 학습지 용량 줄이기: 획순 그림은 한 번만 넣고 재사용 */
+let SDEF = null;
+strokeSvg = function(c, upto, px){
+  const ps = (D.kanji[c] || {}).p || [], cp = c.codePointAt(0).toString(36);
+  if (SDEF && !SDEF.has(c)) SDEF.set(c, ps.map((p, i) => `<path id="s${cp}_${i}" d="${p}"/>`).join(''));
+  const n = upto == null ? ps.length : Math.min(upto, ps.length);
+  let h = ''; for (let i = 0; i < n; i++) h += `<use href="#s${cp}_${i}"${upto != null && i !== n - 1 ? ' stroke="#A8A8AC"' : ''}/>`;
+  return `<svg width="${px}" height="${px}" viewBox="0 0 109 109"><g fill="none" stroke="#1C1C1E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${h}</g></svg>`;
+};
+const _buildPDF1 = buildPDF;
+buildPDF = function(){
+  SDEF = new Map(); const r = _buildPDF1(); const defs = SDEF; SDEF = null; if (!r) return r;
+  if (defs.size) r.html = r.html.replace('<body>', `<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${[...defs.values()].join('')}</defs></svg>`);
+  return r;
 };
 
 if (!ls.get('kw_reset231', false)) { SRS = {}; GST = {}; DONE = {}; UNLOCK = false; ['kw_srs', 'kw_gram', 'kw_done'].forEach(k => ls.set(k, {})); ls.set('kw_unlock', false); ls.set('kw_reset231', true); }
