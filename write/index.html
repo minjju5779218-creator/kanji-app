@@ -329,6 +329,57 @@ html,body{background:var(--bg)}
 .lesson.lock .lis,.lesson.lock .lt{color:var(--mute)}
 .circle .chk{background:var(--ink)}
 .lss.go{background:var(--ink);font-family:inherit;font-weight:800;font-size:13px}
+
+/* ===== 서예 테마 ===== */
+@font-face{font-family:Sumi;src:url(fonts/yuji.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SumiKo;src:url(fonts/nbrush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Batang;src:url(fonts/batang.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Batang;font-weight:700 900;src:url(fonts/batang-b.woff2) format("woff2");font-display:swap}
+html.sumi{--bg:#F3EDE0;--card:#FBF8F1;--line:#DDD3C2;--ink:#1A1714;--sub:#5E554B;--mute:#6B6157;--pink:#1A1714;--pinkL:#1A1714;--pinkT:#EDE5D5;--pinkD:#B5322A;--butter:#EDE5D5;--cream:#EDE5D5;--track:#E3DACA;--mint:#E8EFE2;--mintD:#2E6B3F;--rose:#F6E3DF;--roseD:#B5322A;--ok:#2E6B3F;--bad:#B5322A}
+html.sumi body{font-family:Batang,Klee,serif;background:var(--bg) radial-gradient(circle at 15% 8%,rgba(120,90,50,.05),transparent 45%) fixed}
+html.sumi .scr{background:transparent}
+html.sumi .jp{font-family:Klee,Sumi,serif}
+html.sumi .hd,html.sumi .ttl,html.sumi .btn,html.sumi .chip,html.sumi .opt,html.sumi .done-t,html.sumi .sbox b,html.sumi .fbx b,html.sumi .pcount{font-family:Batang,Klee,serif!important}
+/* 붓글씨: 큰 한자 · 제목 */
+html.sumi .bigcard,html.sumi .qbox,html.sumi .kbox,html.sumi .v3today .jp,html.sumi .v3rb b,html.sumi .v3kbox div,html.sumi .circle,html.sumi .kk,html.sumi .v3bk .f,html.sumi .v3wr b.jp,html.sumi .kr .c{font-family:Sumi,Klee,serif!important;font-weight:400!important}
+html.sumi .v3brand,html.sumi .v3dt,html.sumi .v3it,html.sumi .kname,html.sumi .lt{font-family:SumiKo,Batang,serif!important;font-weight:400!important}
+html.sumi .v3brand{font-size:32px;letter-spacing:0}html.sumi .v3dt{font-size:30px}html.sumi .v3it{font-size:34px}html.sumi .kname{font-size:36px}html.sumi .lt{font-size:24px}
+/* 바탕 · 카드 */
+html.sumi .v3today,html.sumi .v3card,html.sumi .v3mock,html.sumi .v3mini,html.sumi .v3stat,html.sumi .v3kbox,html.sumi .v3o,html.sumi .v3ins,html.sumi .v3cb,html.sumi .card,html.sumi .li,html.sumi .opt,html.sumi .qbox,html.sumi .kbox,html.sumi .bigcard,html.sumi .gscene,html.sumi .gpat,html.sumi .v3lv,html.sumi .v3ico,html.sumi .v3lvs button,html.sumi .v3seg button,html.sumi .v3opt button,html.sumi .btn.ghost,html.sumi .v3row.cur,html.sumi .padwrap,html.sumi .v3in,html.sumi .sheet,html.sumi .wchip,html.sumi .rbtn{background:var(--card)!important;border-color:var(--line)!important}
+html.sumi .v3today,html.sumi .v3card,html.sumi .v3mock,html.sumi .v3mini,html.sumi .v3stat,html.sumi .v3o,html.sumi .card,html.sumi .li,html.sumi .opt,html.sumi .qbox,html.sumi .kbox,html.sumi .bigcard,html.sumi .v3kbox,html.sumi .gpat,html.sumi .v3ins,html.sumi .padwrap{border-radius:3px!important;box-shadow:none!important}
+html.sumi .btn,html.sumi .v3qs,html.sumi .v3allb,html.sumi .v3lvs button,html.sumi .v3seg button,html.sumi .v3opt button,html.sumi .chip,html.sumi .wchip,html.sumi .v3lv{border-radius:3px!important}
+html.sumi .btn{letter-spacing:2px;font-weight:700}
+html.sumi .v3lvs button.on,html.sumi .v3seg button.on,html.sumi .v3opt button.on,html.sumi .chip.on{background:var(--ink)!important;color:#F3EDE0!important;border-color:var(--ink)!important}
+html.sumi .v3today{border-top:2px solid var(--ink)!important}
+html.sumi .bigcard,html.sumi .qbox{border:1.5px solid var(--ink)!important;background-image:linear-gradient(#E4DACA,#E4DACA),linear-gradient(#E4DACA,#E4DACA)!important;background-size:1px 100%,100% 1px!important;background-position:center!important;background-repeat:no-repeat!important}
+html.sumi .v3quiz{background:var(--ink);border-radius:3px}
+html.sumi .v3qs{background:#F3EDE0;color:var(--ink)}
+html.sumi #nav{background:#EFE7D8;border-top:1px solid var(--line)}html.sumi #nav button{color:#8A7F72}html.sumi #nav button.on{color:var(--ink)}
+/* 길(타임라인) */
+html.sumi .v3tl:before{background:var(--line)}
+html.sumi .v3dot,html.sumi .v3dia,html.sumi .v3flag{background:transparent;border:1.5px dashed #B9AC97}
+html.sumi .v3row.done .v3dot,html.sumi .v3row.done .v3dia,html.sumi .v3row.done .v3flag{background:var(--ink);border:1.5px solid var(--ink)}
+html.sumi .v3row.cur{border-color:#B5322A!important}html.sumi .v3row.cur .v3dot{background:var(--card);border:2.5px solid #B5322A}
+html.sumi .v3row.lock b,html.sumi .v3row.lock .v3rl{color:#9A8F80}
+html.sumi .v3wl .jp i{color:#B5322A}
+/* 낙관(붉은 도장) 포인트 */
+html.sumi .v3ck,html.sumi .v3fi{background:#B5322A;border-radius:4px;transform:rotate(-4deg)}
+html.sumi .v3badge{background:#B5322A}
+html.sumi .prog,html.sumi .v3bar,html.sumi .gbar,html.sumi .v3lp div{background:#E3DACA}
+html.sumi .tag,html.sumi .t-pink,html.sumi .t-but,html.sumi .t-sky,html.sumi .t-lav,html.sumi .t-mint{background:transparent!important;border:1px solid #B5322A;color:#B5322A!important;border-radius:2px}
+/* 정답 · 오답 */
+html.sumi .opt.right,html.sumi .v3o.right{background:#E8EFE2!important;border-color:#2E6B3F!important;color:#2E6B3F}
+html.sumi .opt.wrong,html.sumi .v3o.wrong{background:#F6E3DF!important;border-color:#B5322A!important;color:#B5322A;text-decoration:line-through}
+html.sumi .fbx{border-radius:2px}html.sumi .fbx.ok{background:#E8EFE2;color:#2E6B3F}html.sumi .fbx.bad{background:#F6E3DF;color:#B5322A}
+html.sumi .v3o.sel{border-color:var(--ink)!important}
+/* 쓰기 연습 */
+html.sumi .circle{background:#EDE5D5;color:var(--ink);border-radius:4px}
+html.sumi .circle .chk{background:#B5322A;border-color:var(--bg)}
+html.sumi .lss.go{background:var(--ink);border-radius:2px}
+html.sumi .v3jl{background:#B5322A;color:#F3EDE0;border-radius:3px}
+.v3reset{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;padding:14px 16px;text-align:left}.v3reset b{display:block;font-size:15px}.v3reset small{font-size:12.5px;color:var(--mute)}
+html.sumi .qp,html.sumi .qm,html.sumi .v3qk{font-family:Batang,Klee,serif!important}
+html.sumi .btn.bad{background:#B5322A}html.sumi .btn.ok{background:var(--ink)}
 </style>
 </head>
 <body>
@@ -369,6 +420,7 @@ html,body{background:var(--bg)}
 
 <div id="s-print" class="scr tab"><div class="scroll" id="printBody" style="padding-top:0"></div><div class="bottom" id="printBottom"></div></div>
 <div id="s-book" class="scr"><div class="top"><button class="ib" onclick="goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="bkTitle"></div></div><div class="v3seg" id="bkSeg"></div><div style="padding:0 18px 8px"><input id="bkQ" class="v3in" placeholder="검색" oninput="BK.q=this.value;renderBook()"></div><div class="scroll" id="bkBody"></div></div>
+<div id="s-vq" class="scr"><div class="top"><button class="ib" onclick="goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="vqTitle"></div><button class="v3allb" onclick="startVQAll()">전체 연습하기</button></div><div class="scroll" id="vqList"></div><div class="bottom"><button class="btn" onclick="startVQLearned()">배운 단어 퀴즈</button></div></div>
 <div id="s-mock" class="scr"><div class="top" id="mkTop"></div><div class="scroll" id="mkBody"></div><div class="bottom" id="mkBottom"></div></div>
 <nav id="nav"><button data-t="home" onclick="goTab('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button><button data-t="gram" onclick="goTab('gram')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>공부방</button><button data-t="wrong" onclick="goTab('wrong')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12l2 2 4-4"/></svg>오답</button><button data-t="stats" onclick="goTab('stats')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>기록</button><button data-t="print" onclick="goTab('print')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>학습지</button></nav>
 
@@ -622,7 +674,7 @@ function animateOrder(cv, ch){
 
 
 /* ---------- navigation ---------- */
-const ALL = ['s-print','s-book','s-mock','s-vlist','s-home','s-gram','s-wrong','s-stats','s-front','s-back','s-write','s-sdone','s-review','s-rq','s-gdetail','s-gq','level','intro','quiz','done'];
+const ALL = ['s-vq','s-print','s-book','s-mock','s-vlist','s-home','s-gram','s-wrong','s-stats','s-front','s-back','s-write','s-sdone','s-review','s-rq','s-gdetail','s-gq','level','intro','quiz','done'];
 let SCREEN = 's-home', TAB = 'home';
 function show(id){ ALL.forEach(s => $(s).classList.toggle('hide', s !== id)); SCREEN = id; $('nav').classList.toggle('hide', !$(id).classList.contains('tab')); stopSpeak(true); }
 function goTab(t){
@@ -1164,7 +1216,7 @@ function exitLesson(){ stopSpeak(true); playing = false; if (animTok) { animTok.
 window.onBack = function(){
   if (!$('sheet').classList.contains('hide')) { closeSheet(); return 'in'; }
   if (SCREEN === 's-home') return 'out';
-  if (SCREEN === 's-book') { goTab('gram'); return 'in'; }
+  if (SCREEN === 's-book' || SCREEN === 's-vq') { goTab('gram'); return 'in'; }
   if (SCREEN === 's-mock') { if (MK && MK.wrong) { MK = null; goTab('home'); } else mockExit(); return 'in'; }
   if (SCREEN === 's-print') { goTab('home'); return 'in'; }
   if (['s-gram', 's-wrong', 's-stats', 's-review', 'level', 's-gdetail', 's-vlist'].includes(SCREEN)) { if (SCREEN === 's-gdetail') { if (UNIT) exitUnit(); else goTab('gram'); } else goTab('home'); return 'in'; }
@@ -1707,8 +1759,6 @@ renderHome = function(){
   const due = dueKeys().filter(keyInfo).length, w3 = wrong3Keys().length;
   const top = $('homeBody').querySelector('.v3top > div:last-child');
   if (top) top.insertAdjacentHTML('afterbegin', `<button class="v3ico" onclick="openReview()" aria-label="오늘 복습 ${due}장">${ic('redo', 19, 'currentColor')}${due ? `<span class="v3badge">${due > 99 ? '99+' : due}</span>` : ''}</button>`);
-  let f = $('wrongFab'); if (f) f.remove();
-  if (w3) $('s-home').insertAdjacentHTML('beforeend', `<button id="wrongFab" class="v3fab" onclick="startWrong3()" aria-label="오답 다시 풀기 ${w3}문제"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 13l2 2 4-4"/></svg>오답 다시 풀기 · ${w3}</button>`);
 };
 function startWrong3(){ const ks = shuffle(wrong3Keys()).slice(0, 40); if (!ks.length) return; startRQ(ks, 'home'); }
 
@@ -1734,6 +1784,101 @@ const _answer0 = answer;
 answer = function(key, ok){ if (RQ && RQ.nosrs && !SRS[key]) { markStudy(); return 1; } return _answer0(key, ok); };
 const _exitRQ0 = exitRQ;
 exitRQ = function(){ if (RQ && RQ.back === 'level') { RQ = null; openLevel(curLv); return; } return _exitRQ0(); };
+
+/* ================= v3.3 : 테마(심플/서예), 초기화, 단어장 퀴즈 화면 ================= */
+let THEME = ls.get('kw_theme', 'simple');
+function applyTheme(){
+  document.documentElement.classList.toggle('sumi', THEME === 'sumi');
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEME === 'sumi' ? '#F3EDE0' : '#F7F7F5';
+  try { window.AndroidTTS && AndroidTTS.setTheme && AndroidTTS.setTheme(THEME); } catch(e){}
+}
+function setTheme(t){ THEME = t; ls.set('kw_theme', t); applyTheme(); renderStats(); }
+applyTheme();
+
+/* 기록 탭: 설정(테마 · 초기화) */
+const _renderStats0 = renderStats;
+renderStats = function(){
+  _renderStats0();
+  $('statsBody').insertAdjacentHTML('beforeend', `<div class="v3lbl" style="margin:22px 2px 8px">설정</div>
+  <div class="v3card" style="padding:14px 16px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:15px">테마</b>
+    <div class="v3opt">${[['simple', '심플'], ['sumi', '서예']].map(([k, n]) => `<button class="${THEME === k ? 'on' : ''}" onclick="setTheme('${k}')">${n}</button>`).join('')}</div></div>
+    <div style="font-size:12px;color:var(--mute);margin-top:6px">앱 화면 · 학습지 PDF · 홈 위젯에 같이 적용돼요</div></div>
+  <button class="v3card v3reset" onclick="openReset()"><span><b>공부 기록 초기화</b><small>처음부터 다시 시작해요</small></span><span class="v3chev">›</span></button><div style="height:20px"></div>`);
+};
+function openReset(step){
+  $('sheetTitle').textContent = '공부 기록 초기화';
+  if (!step) $('sheetBody').innerHTML = `<div style="font-size:14px;color:var(--mute);line-height:1.7;margin-bottom:14px">무엇을 초기화할지 골라 주세요. 되돌릴 수 없어요.</div>
+    <button class="li" onclick="openReset('study')"><div class="bd"><div class="t1">진도만 초기화</div><div style="font-size:12.5px;color:var(--mute);margin-top:3px">단계 · 복습 카드 · 오답 · 문법 · 쓰기 연습 기록을 지워요. 연속 공부 일수는 남아요</div></div></button>
+    <button class="li" onclick="openReset('all')"><div class="bd"><div class="t1">전부 초기화</div><div style="font-size:12.5px;color:var(--mute);margin-top:3px">진도와 연속 공부 일수 · 달력까지 모두 지워요</div></div></button>`;
+  else $('sheetBody').innerHTML = `<div style="font-size:15px;line-height:1.7;margin-bottom:16px"><b>${step === 'all' ? '전부' : '진도만'} 초기화</b>할까요?<br><span style="font-size:13px;color:var(--mute)">지운 기록은 되돌릴 수 없어요.</span></div>
+    <button class="btn" style="background:#E5484D" onclick="doReset('${step}')">초기화하기</button><div style="height:8px"></div><button class="btn ghost" onclick="openReset()">취소</button>`;
+  $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
+}
+function doReset(step){
+  SRS = {}; GST = {}; DONE = {}; NP = {}; VQD = {};
+  ['kw_srs', 'kw_gram', 'kw_done', 'kw_np', 'kw_vqd'].forEach(k => ls.set(k, {}));
+  if (step === 'all') { DAYS = {}; ls.set('kw_days', {}); try { window.AndroidTTS && AndroidTTS.saveDays && AndroidTTS.saveDays('{}'); } catch(e){} }
+  closeSheet(); toast(step === 'all' ? '전부 초기화했어요' : '진도를 초기화했어요'); renderStats();
+}
+
+/* 단어장 퀴즈: 쓰기 연습처럼 묶음 목록 + 전체 연습하기 */
+let VQD = ls.get('kw_vqd', {}), VQLV = 5;
+const VQN = 20;
+startVocabQuiz = function(){ openVQ(RLV || CURLV); };
+function openVQ(lv, scrollTo){
+  VQLV = lv; const L = V[lv] || [], n = Math.ceil(L.length / VQN);
+  $('vqTitle').textContent = `단어장 퀴즈 · N${lv}`;
+  let first = null;
+  $('vqList').innerHTML = Array.from({length: n}, (_, g) => {
+    const ws = L.slice(g * VQN, g * VQN + VQN), dn = VQD[lv + '-' + g];
+    if (!dn && first == null) first = g;
+    return `<button class="lesson" id="VQ_${g}" onclick="startVQ(${g})"><div class="circle jp w">${esc(ws[0][0].slice(0, 2))}${dn ? '<span class="chk">✓</span>' : ''}</div>
+      <div style="min-width:0"><div class="lt">단어 ${g + 1} <span style="font-size:13px;color:var(--mute);font-weight:600">· ${g * VQN + 1}~${g * VQN + ws.length}</span></div><div class="lis jp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(ws.slice(0, 6).map(w => w[0]).join(', '))}</div><div class="lss">${dn ? '완료 ✓' : '<span class="lss go">시작하기</span>'}</div></div></button>`;
+  }).join('');
+  show('s-vq');
+  const tg = scrollTo != null ? scrollTo : first; if (tg) setTimeout(() => { const el = $('VQ_' + tg); el && el.scrollIntoView({block: 'center'}); }, 30);
+}
+function vqQs(keys){ return shuffle(keys.flatMap(k => [{key: k, type: 'w2m'}, {key: k, type: 'w2r'}])); }
+function startVQ(g){
+  const lv = VQLV, L = V[lv] || [], ks = L.slice(g * VQN, g * VQN + VQN).map((_, i) => 'v:' + lv + '-' + (g * VQN + i));
+  RQ = {qs: vqQs(ks), i: 0, ok: 0, back: 'vq', nosrs: true, vq: lv + '-' + g, vqg: g}; show('s-rq'); rqNext();
+}
+function startVQAll(){
+  const lv = VQLV, ks = shuffle((V[lv] || []).map((_, i) => 'v:' + lv + '-' + i));
+  RQ = {qs: ks.map(k => ({key: k, type: pick(['w2m', 'w2r'])})), i: 0, ok: 0, back: 'vq', nosrs: true}; show('s-rq'); rqNext();
+}
+function startVQLearned(){
+  const lv = VQLV, ks = learnedKeys(lv).filter(k => k[0] === 'v');
+  if (!ks.length) { toast('아직 배운 단어가 없어요'); return; }
+  RQ = {qs: vqQs(shuffle(ks).slice(0, 30)), i: 0, ok: 0, back: 'vq'}; show('s-rq'); rqNext();
+}
+const _rqDone1 = rqDone;
+rqDone = function(){ if (RQ && RQ.vq) { VQD[RQ.vq] = 1; ls.set('kw_vqd', VQD); } return _rqDone1(); };
+const _exitRQ1 = exitRQ;
+exitRQ = function(){ if (RQ && RQ.back === 'vq') { const g = RQ.vqg; RQ = null; openVQ(VQLV, g); return; } return _exitRQ1(); };
+
+/* 학습지 PDF: 서예 테마 */
+const SUMI_PCSS = `@font-face{font-family:Sumi;src:url(fonts/yuji.woff2) format("woff2")}@font-face{font-family:SumiKo;src:url(fonts/nbrush.woff2) format("woff2")}@font-face{font-family:Batang;src:url(fonts/batang.woff2) format("woff2")}@font-face{font-family:Batang;font-weight:700;src:url(fonts/batang-b.woff2) format("woff2")}
+body{font-family:Batang,Klee,serif;color:#1A1714;background:#FAF6EC}.pg{background:#FAF6EC}
+.hd{border-bottom:.7mm solid #1A1714;box-shadow:0 .9mm 0 -.6mm #1A1714;padding-bottom:2mm;margin-bottom:2mm;align-items:flex-end}.hd>div:first-of-type{flex:1}.hd small{color:#6B6157;letter-spacing:.6mm}.hd b{font-family:SumiKo,Sumi,serif;font-weight:400;font-size:22pt;line-height:1}.hd .nm,.pn{color:#6B6157}
+.seal{width:11mm;height:11mm;background:#B5322A;color:#FAF6EC;font-family:Sumi,serif;font-style:normal;font-size:10pt;line-height:4.6mm;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:.8mm;margin-right:3mm;flex:none}
+.bx{border-color:#BFB29C;border-radius:0}.bx:before,.bx:after{border-color:#E4DACA}.bx span{color:#D4C8B4;font-family:Sumi,serif}
+.kr,.wr,.gp{border-color:#E1D8C7}.kr .bg .c{font-family:Sumi,serif;font-size:34pt}.kr .bg .m,.kr .rd,.wr .w small,.gp h3 small,.gx .k{color:#6B6157}
+.wr .w b{font-family:Sumi,serif;font-weight:400;font-size:15pt}.gp h3{font-family:Batang,Klee,serif}.gx .ln{border-color:#CFC3AD}.mi{border-color:#1A1714}.mp{background:#F1EADB}`;
+const _buildPDF0 = buildPDF;
+buildPDF = function(){
+  const r = _buildPDF0(); if (!r || THEME !== 'sumi') return r;
+  r.html = r.html.replace('</style>', SUMI_PCSS.replace(/#1C1C1E/g, '#1A1714') + '</style>').replace(/<div class="hd"><div><small>/g, '<div class="hd"><i class="seal">漢<br>字</i><div><small>').replace(/stroke="#1C1C1E"/g, 'stroke="#1A1714"').replace(/stroke="#A8A8AC"/g, 'stroke="#BFB29C"');
+  return r;
+};
+makePDF = function(){
+  const r = buildPDF(); if (!r) { toast('준비 중이에요'); return; }
+  if (window.AndroidTTS && AndroidTTS.printHtml) { AndroidTTS.printHtml(r.html, r.land, r.name); return; }
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(r.html.replace('<head>', `<head><base href="${location.href.replace(/[^/]*$/, '')}">`)); f.contentDocument.close();
+  const go = () => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 3000); };
+  const fd = f.contentDocument.fonts; if (fd && fd.ready) { fd.load('20px Sumi', '本').catch(() => {}); Promise.race([fd.ready, new Promise(res => setTimeout(res, 2500))]).then(() => setTimeout(go, 200)); } else setTimeout(go, 1200);
+};
 
 if (!ls.get('kw_reset231', false)) { SRS = {}; GST = {}; DONE = {}; UNLOCK = false; ['kw_srs', 'kw_gram', 'kw_done'].forEach(k => ls.set(k, {})); ls.set('kw_unlock', false); ls.set('kw_reset231', true); }
 goTab('home');
