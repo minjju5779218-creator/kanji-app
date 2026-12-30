@@ -319,6 +319,16 @@ html,body{background:var(--bg)}
 .gbar{height:6px;background:#EFEFEC;border-radius:3px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--ink)}
 .row2{display:flex;gap:10px}.row2 .btn{flex:1}
 .v3in{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 14px;font:inherit;font-size:14px;user-select:text;-webkit-user-select:text}
+.v3ico{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.v3badge{position:absolute;top:-4px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#E5484D;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.v3fab{position:absolute;right:16px;bottom:calc(var(--navh,72px) + 16px);z-index:5;height:50px;padding:0 18px 0 14px;border-radius:25px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.v3allb{margin-left:auto;height:36px;padding:0 14px;border-radius:18px;background:var(--ink);color:#fff;font-size:13px;font-weight:800;flex:none}
+.btn.ok{background:var(--ink)}
+.circle,.lesson.lock .circle{background:#ECECE8;color:var(--ink)}
+.lesson.lock .circle{background:#ECECE8;color:var(--ink)}
+.lesson.lock .lis,.lesson.lock .lt{color:var(--mute)}
+.circle .chk{background:var(--ink)}
+.lss.go{background:var(--ink);font-family:inherit;font-weight:800;font-size:13px}
 </style>
 </head>
 <body>
@@ -335,7 +345,7 @@ html,body{background:var(--bg)}
   <div class="bottom"><button class="btn dark" onclick="showBack()">정답 보기</button></div></div>
 <div id="s-back" class="scr"><div class="top"><button class="ib" onclick="exitSession()" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div style="flex:1"></div><button class="ib" style="color:var(--pinkD)" onclick="sayAll()" aria-label="발음 듣기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button></div>
   <div class="scroll" id="backBody"></div>
-  <div class="ratebar"><p>얼마나 잘 기억했나요?</p><div class="rate" id="rateBtns"></div></div></div>
+  <div class="bottom"><button class="btn" onclick="rateCard(0)">다음</button></div><div id="rateBtns" hidden></div></div>
 <div id="s-write" class="scr"><div class="top"><button class="ib" onclick="exitSession()" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"><i id="writeProg"></i></div><div style="width:8px"></div></div>
   <div class="scroll" id="writeBody"></div><div class="bottom" id="writeBottom"></div></div>
 <div id="s-sdone" class="scr"><div class="scroll" id="sdoneBody"></div><div class="bottom" id="sdoneBottom"></div></div>
@@ -344,7 +354,7 @@ html,body{background:var(--bg)}
 <div id="s-rq" class="scr"><div class="top"><button class="ib" onclick="exitRQ()" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"><i id="rqProg"></i></div><div class="pcount" id="rqCount"></div></div>
   <div class="scroll" id="rqBody"></div><div class="bottom" id="rqBottom"></div></div>
 
-<div id="s-gdetail" class="scr"><div class="top"><button class="ib" onclick="UNIT?exitUnit():goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="gdTitle"></div></div><div class="scroll" id="gdBody"></div><div class="bottom"><button class="btn" onclick="startGQ()">문제 풀기</button></div></div>
+<div id="s-gdetail" class="scr"><div class="top"><button class="ib" onclick="UNIT?exitUnit():goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="gdTitle"></div></div><div class="scroll" id="gdBody"></div><div class="bottom" id="gdBottom"><button class="btn" onclick="startGQ()">문제 풀기</button></div></div>
 <div id="s-gq" class="scr"><div class="top"><button class="ib" onclick="openGrammar(GQ.u)" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"><i id="gqProg"></i></div><div class="pcount" id="gqCount"></div></div>
   <div class="scroll" id="gqBody"></div><div class="bottom" id="gqBottom"></div></div>
 
@@ -352,7 +362,7 @@ html,body{background:var(--bg)}
   <div style="padding:0 18px 10px"><div class="chips" id="vlChips" style="margin-bottom:10px"></div><input id="vlQ" placeholder="단어·읽기·뜻 검색" oninput="renderVList()" style="width:100%;height:46px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font-size:16px;background:#fff;color:var(--ink);outline:none"></div>
   <div class="scroll" id="vlBody"></div></div>
 <div id="level" class="scr"><div class="top"><button class="ib" onclick="goTab('home')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="lvTitle"></div></div><div class="scroll" id="lessonList"></div>
-  <div class="bottom"><button class="btn" style="background:var(--skyD)" onclick="startReview()">배운 한자 쓰기 복습</button></div></div>
+  <div class="bottom"><button class="btn" onclick="startReview()">배운 한자 쓰기 복습</button></div></div>
 <div id="intro" class="scr"><div class="top"><button class="ib" onclick="exitLesson()" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dots" id="introDots"></div><div style="width:44px"></div></div><div class="scroll" id="introBody"></div><div class="bottom" id="introBottom"></div></div>
 <div id="quiz" class="scr"><div class="top"><button class="ib" onclick="exitLesson()" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"><i id="progBar"></i></div><div style="width:8px"></div></div><div class="scroll" id="quizBody"></div><div class="bottom" id="quizBottom"></div></div>
 <div id="done" class="scr"><div class="scroll" id="doneBody"></div><div class="bottom" id="doneBottom"></div></div>
@@ -360,7 +370,7 @@ html,body{background:var(--bg)}
 <div id="s-print" class="scr tab"><div class="scroll" id="printBody" style="padding-top:0"></div><div class="bottom" id="printBottom"></div></div>
 <div id="s-book" class="scr"><div class="top"><button class="ib" onclick="goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="bkTitle"></div></div><div class="v3seg" id="bkSeg"></div><div style="padding:0 18px 8px"><input id="bkQ" class="v3in" placeholder="검색" oninput="BK.q=this.value;renderBook()"></div><div class="scroll" id="bkBody"></div></div>
 <div id="s-mock" class="scr"><div class="top" id="mkTop"></div><div class="scroll" id="mkBody"></div><div class="bottom" id="mkBottom"></div></div>
-<nav id="nav"><button data-t="home" onclick="goTab('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button><button data-t="gram" onclick="goTab('gram')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>공부방</button><button data-t="print" onclick="goTab('print')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>학습지</button><button data-t="wrong" onclick="goTab('wrong')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12l2 2 4-4"/></svg>오답</button><button data-t="stats" onclick="goTab('stats')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>기록</button></nav>
+<nav id="nav"><button data-t="home" onclick="goTab('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button><button data-t="gram" onclick="goTab('gram')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>공부방</button><button data-t="wrong" onclick="goTab('wrong')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12l2 2 4-4"/></svg>오답</button><button data-t="stats" onclick="goTab('stats')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>기록</button><button data-t="print" onclick="goTab('print')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>학습지</button></nav>
 
 <div id="sheetDim" class="dim hide" onclick="closeSheet()"></div>
 <div id="sheet" class="sheet hide"><div class="top"><div class="ttl" id="sheetTitle" style="padding-left:8px"></div><button class="ib" onclick="closeSheet()" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scroll" id="sheetBody"></div></div>
@@ -405,7 +415,7 @@ function markStudy(){
   try { window.AndroidTTS && AndroidTTS.saveDays && AndroidTTS.saveDays(JSON.stringify(DAYS)); } catch(e){}
 }
 function streakInfo(){ const d = new Date(); const t = !!DAYS[dkey(d)]; if (!t) d.setDate(d.getDate() - 1); let n = 0; while (DAYS[dkey(d)] && n < 10000) { n++; d.setDate(d.getDate() - 1); } return {n, today: t}; }
-const isOpen = l => UNLOCK || l.idx === 0 || DONE[l.id] || DONE[D.levels.find(L => L.lv === l.lv).lessons[l.idx - 1].id];
+const isOpen = l => true || l.idx === 0 || DONE[l.id] || DONE[D.levels.find(L => L.lv === l.lv).lessons[l.idx - 1].id];
 
 /* ---------- spaced repetition ---------- */
 const INT = [0, 1, 3, 7, 14, 30, 60, 120];
@@ -1295,7 +1305,7 @@ function openCheck(i){
   const lv = CURLV, x = PATH[lv][i];
   $('sdoneBody').innerHTML = `<div class="v3info"><div class="v3fi">${ic('flag', 26, '#fff')}</div><div class="v3it">중간 복습</div><div class="v3is">${x.a}~${x.b}단계에서 배운 것 전체</div>
    <div class="v3stat" style="margin-top:22px"><div><b>${stageKeys(lv, x.a, x.b).filter(k => k[0] === 'k').length}</b><small>한자</small></div><div><b>${stageKeys(lv, x.a, x.b).filter(k => k[0] === 'v').length}</b><small>단어</small></div><div><b>${stageKeys(lv, x.a, x.b).filter(k => k[0] === 'g').length}</b><small>문법</small></div></div>
-   <div class="v3rules"><div>· 섞어서 <b>20문제</b></div><div>· <b>16개 이상</b> 맞히면 통과, 다음 단계가 열려요</div><div>· 틀린 건 오답 노트에 모여요</div></div></div>`;
+   <div class="v3rules"><div>· 랜덤 <b>20문제</b></div><div>· <b>16개 이상</b> 맞히면 통과, 다음 단계가 열려요</div><div>· 틀린 건 오답 노트에 모여요</div></div></div>`;
   $('sdoneBottom').innerHTML = `<button class="btn" onclick="startNodeQuiz(${i},20)">시작하기</button><button class="btn ghost" onclick="goTab('home')">돌아가기</button>`;
   show('s-sdone');
 }
@@ -1322,7 +1332,7 @@ function renderGram(){
   const sets = (MOCK[lv] || []).length;
   $('gramBody').innerHTML = `<div class="v3top"><div class="v3brand">공부방</div></div>
   <div class="v3lvs">${LVS.map(l => `<button class="${l === lv ? 'on' : ''}" onclick="RLV=${l};renderGram()">N${l}</button>`).join('')}</div>
-  <div class="v3quiz"><div style="font-size:12px;font-weight:700;opacity:.7">랜덤 퀴즈 · N${lv}</div><div style="font-size:19px;font-weight:800;margin-top:4px">한자 · 단어 · 문법 섞어서</div>
+  <div class="v3quiz"><div style="font-size:12px;font-weight:700;opacity:.7">랜덤 퀴즈 · N${lv}</div><div style="font-size:19px;font-weight:800;margin-top:4px">한자 · 단어 · 문법 랜덤</div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:8px">
       <div class="v3seg2">${[['learned', '배운 것만'], ['all', `N${lv} 전체`]].map(([k, t]) => `<button class="${RSCOPE === k ? 'on' : ''}" onclick="RSCOPE='${k}';renderGram()">${t}</button>`).join('')}</div>
       <div class="v3step"><button onclick="RN=Math.max(10,RN-10);renderGram()" aria-label="10문제 줄이기">${ic('minus', 18, '#fff')}</button><b>${RN}문제</b><button onclick="RN=Math.min(200,RN+10);renderGram()" aria-label="10문제 늘리기">${ic('plus', 18, '#fff')}</button></div></div>
@@ -1331,7 +1341,7 @@ function renderGram(){
   <div class="v3lbl" style="margin:22px 2px 8px">펼쳐 보기</div>
   <div class="v3card">${[['k', '한자장', '음독 · 훈독 · 뜻 · 획순', `${lkK} / ${kN}`, '#E5484D'], ['v', '단어장', '읽기 · 뜻 · 나온 단계', `${lkV} / ${vN}`, '#1F9D6B'], ['g', '문법장', '설명 · 예문', `${lkG} / ${gN}`, '#2F6FD6']].map(([k, t, d, n, c], i) => `<button class="v3li" onclick="openBook('${k}')"><i style="background:${c}"></i><span><b>${t}</b><small>${d}</small></span><em>${n}</em><span class="v3chev">›</span></button>`).join('')}</div>
   <div class="v3lbl" style="margin:22px 2px 8px">따로 연습</div>
-  <div style="display:flex;gap:8px"><button class="v3mini" onclick="openLevel(${lv})"><b>쓰기 연습</b><small>한자 쓰기</small></button><button class="v3mini" onclick="openReview()"><b>오늘 복습</b><small>3일·7일 뒤 카드 ${dueKeys().filter(keyInfo).length}</small></button></div>`;
+  <div style="display:flex;gap:8px"><button class="v3mini" onclick="openLevel(${lv})"><b>쓰기 연습</b><small>한자 쓰기</small></button><button class="v3mini" onclick="startVocabQuiz()"><b>단어장 퀴즈</b><small>${lkV ? '배운 단어 ' + lkV : 'N' + lv + ' 단어 ' + vN}</small></button></div>`;
 }
 function startRandom(){
   const lv = RLV || CURLV, pool = RSCOPE === 'learned' ? learnedKeys(lv) : levelKeys(lv);
@@ -1630,6 +1640,100 @@ function makePDF(){
   f.contentDocument.open(); f.contentDocument.write(r.html.replace('<head>', `<head><base href="${location.href.replace(/[^/]*$/, '')}">`)); f.contentDocument.close();
   setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 3000); }, 700);
 }
+
+/* ================= v3.2 : 설명 → 랜덤 문제, 오답 3일, 홈 아이콘 ================= */
+PARTN.q = '랜덤 문제';
+/* 카드 뒷면: 평가 대신 '다음' */
+const _rate0 = rate;
+rate = function(key, r){ if (r === 0) { const s = touch(key); s.last = today(); saveSRS(); markStudy(); return; } return _rate0(key, r); };
+const _rateCard0 = rateCard;
+rateCard = function(r){ const it = SES && SES.q[SES.i]; _rateCard0(r); if (it && r === 0 && SES) SES.res[it.c] = 3; };
+
+/* 단계: 한자 설명 → 단어 설명 → 문법 설명 → 랜덤 문제 */
+startStage = function(i){
+  const lv = CURLV, x = PATH[lv][i];
+  const parts = [...(x.k.length ? ['k'] : []), ...(x.v.length ? ['v'] : []), ...(x.g.length ? ['g'] : []), 'q'];
+  UNIT = {lv, node: i, parts, pi: 0, gi: 0};
+  unitRun();
+};
+function stageQuizQs(lv, x){
+  const qs = [], kt = ['k2m', 'k2r', 'm2k', 'write'];
+  x.k.forEach(c => shuffle(kt).slice(0, 2).forEach(t => qs.push({key: 'k:' + c, type: t})));
+  x.v.forEach(v => qs.push({key: 'v:' + v, type: pick(['w2m', 'w2r'])}));
+  x.g.forEach(g => { qs.push({key: 'g:' + lv + '-' + g, type: 'gram'}); qs.push({key: 'g:' + lv + '-' + g, type: 'gram'}); });
+  if (x.n > 1) shuffle(stageKeys(lv, Math.max(1, x.n - 2), x.n - 1)).slice(0, 6).forEach(k => qs.push({key: k, type: k[0] === 'k' ? pick(kt) : k[0] === 'v' ? pick(['w2m', 'w2r']) : 'gram'}));
+  return shuffle(qs.filter(q => keyInfo(q.key)));
+}
+unitRun = function(){
+  const lv = UNIT.lv, x = PATH[lv][UNIT.node], p = UNIT.parts[UNIT.pi];
+  if (!p) return unitComplete();
+  const base = {i: 0, res: {}, t0: Date.now(), unit: true};
+  if (p === 'k') { SES = Object.assign(base, {q: x.k.map(c => ({c, isNew: !SRS['k:' + c]}))}); SES.total = SES.q.length; return nextCard(); }
+  if (p === 'v') { SES = Object.assign(base, {mode: 'v', q: x.v.map(v => { const [l, j] = v.split('-').map(Number); return {c: V[l][j][0], key: 'v:' + v, lv: l, isNew: !SRS['v:' + v]}; })}); return nextCard(); }
+  if (p === 'g') { GLV = lv; return openGrammar(x.g[UNIT.gi]); }
+  if (p === 'q') { const qs = stageQuizQs(lv, x); if (!qs.length) { UNIT.pi++; return unitRun(); } RQ = {qs, i: 0, ok: 0, back: 'home', unit: true}; show('s-rq'); rqNext(); return; }
+};
+function unitGramNext(){
+  const x = PATH[UNIT.lv][UNIT.node], k = gkey(UNIT.lv, x.g[UNIT.gi]);
+  const key = 'g:' + k; const s = touch(key); s.last = today(); saveSRS(); markStudy();
+  unitPartEnd(null);
+}
+const _openGrammar0 = openGrammar;
+openGrammar = function(i){
+  _openGrammar0(i);
+  const b = $('gdBottom'); if (!b) return;
+  if (UNIT && UNIT.parts && UNIT.parts[UNIT.pi] === 'g') { const x = PATH[UNIT.lv][UNIT.node]; $('gdTitle').textContent = `문법 설명 ${UNIT.gi + 1}/${x.g.length}`; b.innerHTML = `<button class="btn" onclick="unitGramNext()">다음</button>`; }
+  else b.innerHTML = `<button class="btn" onclick="startGQ()">문제 풀기</button>`;
+};
+unitPartEnd = function(res){
+  const lv = UNIT.lv, x = PATH[lv][UNIT.node], p = UNIT.parts[UNIT.pi];
+  if (p === 'g' && UNIT.gi + 1 < x.g.length) { UNIT.gi++; return unitRun(); }
+  UNIT.pi++;
+  if (UNIT.pi >= UNIT.parts.length) return unitComplete();
+  const nx = UNIT.parts[UNIT.pi];
+  if (nx !== 'q') return unitRun();
+  $('sdoneBody').innerHTML = unitStep() + `<div class="v3done"><div class="v3ck">${ic('check', 34, '#fff')}</div><div class="v3dt">설명 끝</div><div class="v3ds">이제 배운 한자 · 단어 · 문법이<br>랜덤으로 문제로 나와요</div></div>`;
+  $('sdoneBottom').innerHTML = `<button class="btn" onclick="unitRun()">문제 풀기</button><button class="btn ghost" onclick="exitSession()">오늘은 여기까지</button>`;
+  show('s-sdone'); beep(true);
+};
+const _unitComplete0 = unitComplete;
+unitComplete = function(){ const x = PATH[UNIT.lv][UNIT.node]; x.g.forEach(g => { GST[gkey(UNIT.lv, g)] = 2; }); ls.set('kw_gram', GST); return _unitComplete0(); };
+
+/* 홈: 오늘 복습 아이콘 + 오답 다시 풀기(3일 간격) */
+const wrong3Keys = () => Object.keys(SRS).filter(k => isWrong(SRS[k]) && keyInfo(k) && daysSince(SRS[k].last) >= 3);
+const _renderHome0 = renderHome;
+renderHome = function(){
+  _renderHome0();
+  const due = dueKeys().filter(keyInfo).length, w3 = wrong3Keys().length;
+  const top = $('homeBody').querySelector('.v3top > div:last-child');
+  if (top) top.insertAdjacentHTML('afterbegin', `<button class="v3ico" onclick="openReview()" aria-label="오늘 복습 ${due}장">${ic('redo', 19, 'currentColor')}${due ? `<span class="v3badge">${due > 99 ? '99+' : due}</span>` : ''}</button>`);
+  let f = $('wrongFab'); if (f) f.remove();
+  if (w3) $('s-home').insertAdjacentHTML('beforeend', `<button id="wrongFab" class="v3fab" onclick="startWrong3()" aria-label="오답 다시 풀기 ${w3}문제"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 13l2 2 4-4"/></svg>오답 다시 풀기 · ${w3}</button>`);
+};
+function startWrong3(){ const ks = shuffle(wrong3Keys()).slice(0, 40); if (!ks.length) return; startRQ(ks, 'home'); }
+
+/* 공부방: 단어장 퀴즈 */
+function startVocabQuiz(){
+  const lv = RLV || CURLV; let pool = learnedKeys(lv).filter(k => k[0] === 'v');
+  if (!pool.length) pool = (V[lv] || []).map((_, i) => 'v:' + lv + '-' + i);
+  if (!pool.length) { toast('단어가 없어요'); return; }
+  const ks = []; while (ks.length < RN) ks.push(...shuffle(pool)); startRQ(ks.slice(0, RN), 'gram');
+}
+
+/* 쓰기 연습: 전체 연습하기 */
+const _openLevel0 = openLevel;
+openLevel = function(lv, s){
+  _openLevel0(lv, s);
+  const t = document.querySelector('#level .top'); if (t && !$('lvAll')) t.insertAdjacentHTML('beforeend', `<button id="lvAll" class="v3allb" onclick="startWriteAll()">전체 연습하기</button>`);
+};
+function startWriteAll(){
+  const cs = shuffle(levelPool(curLv));
+  RQ = {qs: cs.map(c => ({key: 'k:' + c, type: 'write'})), i: 0, ok: 0, back: 'level', nosrs: true}; show('s-rq'); rqNext();
+}
+const _answer0 = answer;
+answer = function(key, ok){ if (RQ && RQ.nosrs && !SRS[key]) { markStudy(); return 1; } return _answer0(key, ok); };
+const _exitRQ0 = exitRQ;
+exitRQ = function(){ if (RQ && RQ.back === 'level') { RQ = null; openLevel(curLv); return; } return _exitRQ0(); };
 
 if (!ls.get('kw_reset231', false)) { SRS = {}; GST = {}; DONE = {}; UNLOCK = false; ['kw_srs', 'kw_gram', 'kw_done'].forEach(k => ls.set(k, {})); ls.set('kw_unlock', false); ls.set('kw_reset231', true); }
 goTab('home');
