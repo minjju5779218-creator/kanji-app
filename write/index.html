@@ -349,6 +349,14 @@ html,body{background:var(--bg)}
 .rdW{display:flex;align-items:center;gap:6px;padding:12px 10px 12px 14px;margin-bottom:8px}
 html.sumi .rdCi,html.sumi .rdHi{background:#B5322A;border-radius:4px}html.sumi #rdTabs button{background:var(--card);border-radius:3px}html.sumi #rdTabs button.on{background:var(--ink);color:#F3EDE0}html.sumi .rdTa{background:var(--card);border-radius:3px}html.sumi .rdS span.hl{background:#F2D7A6}html.sumi .rdLv{background:#B5322A;border-radius:2px}html.sumi .rdText{font-family:Klee,Sumi,serif}
 .rdCredit{font-size:11px;color:var(--mute);line-height:1.6;margin-top:24px;text-align:center}
+#rdTabs button{font-size:12.5px;padding:0 4px}
+.rdOut{display:none;margin-top:10px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:15px;line-height:1.7;white-space:pre-wrap}.rdOut.on{display:block}
+.rdPdfBtn{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:14px 16px;cursor:pointer}.rdPdfBtn b{display:block;font-size:15px}.rdPdfBtn small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.rdRow{flex-direction:row!important;align-items:center;padding:0 6px 0 0!important}.rdRow>button:first-child{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;background:none;border:none;text-align:left}.rdRow span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rdLog{display:flex;gap:6px;padding:12px 6px 12px 14px;margin-bottom:8px}.rdLogS{font-size:16px;line-height:1.6}.rdLogT{font-size:14.5px;line-height:1.6;margin-top:4px;color:var(--sub)}.rdLogM{font-size:11.5px;color:var(--mute);margin-top:6px}
+.rdPg{display:flex;align-items:center;gap:6px;margin-bottom:12px}.rdPgN{flex:1;display:flex;flex-direction:column;align-items:center;background:none;border:none;font-size:14px;color:var(--ink)}.rdPgN small{font-size:11.5px;color:var(--mute);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rdNext svg{transform:rotate(180deg)}.rdPg .ib:disabled{opacity:.3}
+html.sumi .rdOut{background:var(--card);border-radius:3px}
+.rdLog{display:block!important;padding:12px 8px 6px 14px}.rdLogF{display:flex;align-items:center;justify-content:space-between;margin-top:2px}.rdLogF .rdLogM{margin-top:0}.rdLogF .ib{width:38px;height:38px}
 
 /* ===== 서예 테마 ===== */
 @font-face{font-family:Sumi;src:url(fonts/yuji.woff2) format("woff2");font-display:swap}
@@ -1920,8 +1928,7 @@ buildPDF = function(){
 };
 
 /* ================= v3.4 : 원서 읽기 (사진 → 글자 인식 → 단어 뜻 · 문장 해석) ================= */
-const IS_APP = !!(window.AndroidTTS && AndroidTTS.pickImage);
-let RDP = null, OCR = null, RTXT = '', RMODE = 'v', RSEL = null, RTR = {}, RTRN = 0, RVIEW = 'read';
+let RDP = null, OCR = null, RTXT = '', RMODE = 'v', RSEL = null, RTR = {}, RTRN = 0, RVIEW = 'home';
 let BOOKW = ls.get('kw_bookw', []), READS = ls.get('kw_reads', []);
 function loadRD(){
   if (window.RD) return Promise.resolve();
@@ -2002,16 +2009,28 @@ function lookupAt(text, i){
 }
 
 /* ---- 화면 ---- */
-function openReader(){ show('s-reader'); RVIEW = OCR || RTXT ? 'read' : 'home'; renderReader(); loadRD().catch(() => toast('사전을 불러오지 못했어요')); }
+let RSRC = {kind: 'text'}, TRLOG = ls.get('kw_trlog', []), PDFJSP = null;
+const CAN_TR = !!(window.AndroidTTS && AndroidTTS.translate);
+function openReader(){ show('s-reader'); if (!RVIEW || RVIEW === 'read' && !RTXT && !RSRC.doc) RVIEW = 'home'; renderReader(); loadRD().catch(() => toast('사전을 불러오지 못했어요')); }
+function rdTabsHtml(){ return [['home', '읽기'], ['read', '읽는 중'], ['log', `해석 기록 ${TRLOG.length}`], ['words', `단어장 ${BOOKW.length}`]].map(([k, n]) => `<button class="${RVIEW === k ? 'on' : ''}" onclick="RVIEW='${k}';renderReader()"${k === 'read' && !RTXT && !RSRC.doc ? ' disabled' : ''}>${n}</button>`).join(''); }
 function renderReader(){
-  const b = $('readerBody');
-  $('rdTabs').innerHTML = [['home', '새로 읽기'], ['read', '읽는 중'], ['words', `단어장 ${BOOKW.length}`]].map(([k, n]) => `<button class="${RVIEW === k ? 'on' : ''}" onclick="RVIEW='${k}';renderReader()"${k === 'read' && !RTXT ? ' disabled' : ''}>${n}</button>`).join('');
+  const b = $('readerBody'); $('rdTabs').innerHTML = rdTabsHtml();
   if (RVIEW === 'home') {
-    b.innerHTML = `<div class="rdHero"><div class="rdHi">${ic('book', 30, 'currentColor')}</div><div class="rdHt">원서 사진을 넣으면<br>한자 · 단어 뜻과 문장 해석을 보여줘요</div><div class="rdHs">세로쓰기 · 가로쓰기 모두 돼요. 페이지를 반듯하게, 밝은 곳에서 찍으면 잘 읽어요.</div></div>
-    ${IS_APP ? `<div style="display:flex;gap:8px"><button class="btn" onclick="rdPick('camera')">사진 찍기</button><button class="btn ghost" onclick="rdPick('gallery')">사진 고르기</button></div>` : `<div class="rdNote">사진 인식은 앱에서만 돼요. 웹에서는 글을 붙여 넣어 읽을 수 있어요.</div>`}
-    <div class="v3lbl" style="margin:22px 2px 8px">글 붙여넣기</div>
-    <textarea id="rdPaste" class="rdTa jp" placeholder="일본어 문장을 붙여 넣으세요"></textarea><button class="btn ghost" style="margin-top:8px" onclick="rdUsePaste()">이 글 읽기</button>
-    ${READS.length ? `<div class="v3lbl" style="margin:22px 2px 8px">최근 읽은 글</div>${READS.map((r, i) => `<button class="v3card rdRecent" onclick="rdOpenRecent(${i})"><span class="jp">${esc(r.t.slice(0, 60))}</span><small>${r.d}</small></button>`).join('')}` : ''}<div class="rdCredit">사전 자료: JMdict(EDRDG), 위키낱말사전 · 위키낱말사전 영어판(kaikki.org), FrequencyWords 등 — CC BY-SA 4.0 (Langle 사전 데이터 가공본). 일부 뜻은 AI가 작성했어요.</div><div style="height:20px"></div>`;
+    b.innerHTML = `<div class="v3lbl" style="margin:4px 2px 8px">문장 입력</div>
+    <textarea id="rdIn" class="rdTa jp" placeholder="해석할 일본어 문장을 입력하거나 붙여 넣으세요"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" onclick="rdInTr()">해석하기</button><button class="btn ghost" onclick="rdUsePaste()">단어 뜻 보기</button></div>
+    <div id="rdInOut" class="rdOut"></div>
+    ${CAN_TR ? '' : '<div class="rdNote">문장 해석은 앱에서만 돼요. 웹에서는 단어 뜻만 볼 수 있어요.</div>'}
+    <div class="v3lbl" style="margin:22px 2px 8px">PDF 열기</div>
+    <label class="v3card rdPdfBtn"><input type="file" accept="application/pdf,.pdf" onchange="rdOpenPdf(this.files[0]);this.value=''" hidden><span class="rdCi">${ic('book', 22, 'currentColor')}</span><span style="flex:1"><b>PDF 파일 고르기</b><small>글자가 들어 있는 PDF는 바로 읽고, 스캔한 PDF는 글자 인식으로 읽어요</small></span><span class="v3chev">›</span></label>
+    ${RSRC.doc ? `<button class="v3card rdRecent" onclick="RVIEW='read';renderReader()"><span>이어 읽기 · ${esc(RSRC.name)}</span><small>${RSRC.page} / ${RSRC.pages}쪽</small></button>` : ''}
+    ${READS.length ? `<div class="v3lbl" style="margin:22px 2px 8px">최근 읽은 글</div>${READS.map((r, i) => `<div class="v3card rdRecent rdRow"><button onclick="rdOpenRecent(${i})"><span class="jp">${esc(r.t.slice(0, 60))}</span><small>${r.d}${r.src ? ' · ' + esc(r.src) : ''}</small></button><button class="ib" aria-label="지우기" onclick="rdDelRecent(${i})">${ic('x', 16, 'currentColor')}</button></div>`).join('')}` : ''}
+    <div class="rdCredit">사전 자료: JMdict(EDRDG), 위키낱말사전 · 위키낱말사전 영어판(kaikki.org), FrequencyWords 등 — CC BY-SA 4.0 (Langle 사전 데이터 가공본). 일부 뜻은 AI가 작성했어요. PDF 읽기: PDF.js(Apache 2.0).</div><div style="height:20px"></div>`;
+    return;
+  }
+  if (RVIEW === 'log') {
+    b.innerHTML = TRLOG.length ? `<div style="display:flex;justify-content:space-between;align-items:center;margin:2px 2px 10px"><span style="font-size:13px;color:var(--mute)">해석할 때마다 여기에 쌓여요</span><button class="rdLink" onclick="rdLogClear()">전체 삭제</button></div>` + TRLOG.map((x, i) => `<div class="v3card rdLog"><div class="jp rdLogS">${esc(x.s)}</div><div class="rdLogT">${esc(x.t)}</div><div class="rdLogF"><span class="rdLogM">${x.d}${x.src ? ' · ' + esc(x.src) : ''}</span><div style="display:flex"><button class="ib" aria-label="소리 듣기" onclick="speak(TRLOG[${i}].s)">${ic('spk', 17, 'currentColor')}</button><button class="ib" aria-label="단어 뜻 보기" onclick="rdLogOpen(${i})">${ic('book', 17, 'currentColor')}</button><button class="ib" aria-label="지우기" onclick="rdLogDel(${i})">${ic('x', 17, 'currentColor')}</button></div></div></div>`).join('') + '<div style="height:20px"></div>'
+      : `<div class="rdNote" style="margin-top:30px">아직 해석한 문장이 없어요.<br>문장을 입력하거나 PDF에서 '해석'을 누르면 여기에 쌓여요.</div>`;
     return;
   }
   if (RVIEW === 'words') {
@@ -2021,20 +2040,27 @@ function renderReader(){
   }
   // 읽는 중
   let h = '';
-  if (OCR) h += `<div class="rdImgWrap"><div class="rdImg" id="rdImg"><img src="${OCR.img}" alt="찍은 페이지" draggable="false">${RSEL ? `<i class="rdSel" style="left:${RSEL[0] * 100}%;top:${RSEL[1] * 100}%;width:${(RSEL[2] - RSEL[0]) * 100}%;height:${(RSEL[3] - RSEL[1]) * 100}%"></i>` : ''}</div>
-    <div class="rdBar"><div class="v3opt">${[['v', '세로쓰기'], ['h', '가로쓰기']].map(([k, n]) => `<button class="${RMODE === k ? 'on' : ''}" onclick="rdMode('${k}')">${n}</button>`).join('')}</div><span style="font-size:12px;color:var(--mute)">${RSEL ? '<button class="rdLink" onclick="rdSelClear()">영역 해제</button>' : '사진을 끌어서 읽을 부분만 고를 수 있어요'}</span></div></div>`;
+  if (RSRC.doc) h += `<div class="rdPg"><button class="ib" aria-label="이전 쪽" onclick="rdGo(-1)"${RSRC.page <= 1 ? ' disabled' : ''}>${ic('back', 20, 'currentColor')}</button><button class="rdPgN" onclick="rdJump()"><span><b>${RSRC.page}</b> / ${RSRC.pages}쪽</span><small>${esc(RSRC.name)}</small></button><button class="ib rdNext" aria-label="다음 쪽" onclick="rdGo(1)"${RSRC.page >= RSRC.pages ? ' disabled' : ''}>${ic('back', 20, 'currentColor')}</button></div>`;
+  if (RSRC.scan && !OCR) {
+    h += `<div class="rdImg"><img src="${RSRC.scan}" alt="PDF ${RSRC.page}쪽"></div><div class="rdNote">이 쪽은 글자가 아니라 그림으로 들어 있어요.</div>${window.AndroidTTS && AndroidTTS.ocrImage ? `<button class="btn" onclick="rdScanOcr()">글자 인식하기</button>` : '<div class="rdNote">스캔한 PDF의 글자 인식은 앱에서만 돼요.</div>'}`;
+    b.innerHTML = h; return;
+  }
+  if (OCR) h += `<div class="rdImgWrap"><div class="rdImg" id="rdImg"><img src="${OCR.img}" alt="인식한 쪽" draggable="false">${RSEL ? `<i class="rdSel" style="left:${RSEL[0] * 100}%;top:${RSEL[1] * 100}%;width:${(RSEL[2] - RSEL[0]) * 100}%;height:${(RSEL[3] - RSEL[1]) * 100}%"></i>` : ''}</div>
+    <div class="rdBar"><div class="v3opt">${[['v', '세로쓰기'], ['h', '가로쓰기']].map(([k, n]) => `<button class="${RMODE === k ? 'on' : ''}" onclick="rdMode('${k}')">${n}</button>`).join('')}</div><span style="font-size:12px;color:var(--mute)">${RSEL ? '<button class="rdLink" onclick="rdSelClear()">영역 해제</button>' : '끌어서 읽을 부분만 고를 수 있어요'}</span></div></div>`;
+  if (!RTXT.trim()) { b.innerHTML = h + `<div class="rdNote">이 쪽에는 글자가 없어요.</div>`; return; }
   const ss = rdSentences(RTXT);
-  h += `<div class="rdTools"><button class="chip" onclick="rdEdit()">글자 고치기</button><button class="chip" onclick="rdTrAll()">전체 해석</button><button class="chip" onclick="speak(RTXT.slice(0,400))">읽어 주기</button></div>`;
-  h += `<div class="rdText jp" id="rdText">${ss.map((s, k) => `<div class="rdS"><p>${[...s.t].map((c, j) => `<span data-i="${s.o + j}">${c === '\n' ? '<br>' : esc(c)}</span>`).join('')}</p><div class="rdSb"><button onclick="rdTr(${k})" id="rdTb${k}">해석</button><button onclick="speak(${JSON.stringify(s.t).replace(/"/g, '&quot;')})">듣기</button></div><div class="rdTr" id="rdT${k}">${RTR[s.t] ? esc(RTR[s.t]) : ''}</div></div>`).join('')}</div><div style="height:30px"></div>`;
+  h += `<div class="rdTools"><button class="chip" onclick="rdEdit()">글자 고치기</button>${CAN_TR ? '<button class="chip" onclick="rdTrAll()">전체 해석</button>' : ''}<button class="chip" onclick="speak(RTXT.slice(0,400))">읽어 주기</button></div>`;
+  h += `<div class="rdText jp" id="rdText">${ss.map((s, k) => `<div class="rdS"><p>${[...s.t].map((c, j) => `<span data-i="${s.o + j}">${c === '\n' ? '<br>' : esc(c)}</span>`).join('')}</p><div class="rdSb">${CAN_TR ? `<button onclick="rdTr(${k})">해석</button>` : ''}<button onclick="speak(${JSON.stringify(s.t).replace(/"/g, '&quot;')})">듣기</button></div><div class="rdTr" id="rdT${k}">${RTR[s.t] ? esc(RTR[s.t]) : ''}</div></div>`).join('')}</div><div style="height:30px"></div>`;
   b.innerHTML = h;
   if (OCR) rdBindSel();
 }
-function rdSentences(t){ const out = []; let o = 0; const re = /[^。！？!?\n]*[。！？!?」』]*\n?|\n/g; let m; while ((m = re.exec(t)) && m[0]) { const s = m[0]; if (s.trim()) out.push({t: s, o: m.index}); if (re.lastIndex >= t.length) break; } return out.length ? out : [{t, o: 0}]; }
+function rdSentences(t){ const out = []; const re = /[^。！？!?\n]*[。！？!?」』）]*\n?|\n/g; let m; while ((m = re.exec(t)) && m[0]) { if (m[0].trim()) out.push({t: m[0], o: m.index}); if (re.lastIndex >= t.length) break; } return out.length ? out : [{t, o: 0}]; }
+function rdSrcLabel(){ return RSRC.doc ? `${RSRC.name} ${RSRC.page}쪽` : ''; }
 
 /* 단어 누르기 */
 document.addEventListener('click', e => {
   const sp = e.target.closest && e.target.closest('#rdText span[data-i]'); if (!sp) return;
-  const i = +sp.dataset.i; if (!window.RD) { loadRD().then(() => rdShowWord(i)); toast('사전을 불러오는 중이에요'); return; }
+  const i = +sp.dataset.i; if (!window.RD) { toast('사전을 불러오는 중이에요'); loadRD().then(() => rdShowWord(i)); return; }
   rdShowWord(i);
 });
 function rdShowWord(i){
@@ -2043,14 +2069,14 @@ function rdShowWord(i){
   for (let k = i; k < i + Math.max(1, r.best); k++) { const s = document.querySelector(`#rdText span[data-i="${k}"]`); s && s.classList.add('hl'); }
   const AV = avmap(), sent = (rdSentences(RTXT).find(s => i >= s.o && i < s.o + s.t.length) || {}).t || '';
   let h = r.res.map(x => {
-    const w = RD.w[x.j], av = AV[w[0]] || AV[w[5] && w[5].split('・')[0]];
+    const w = RD.w[x.j], av = AV[w[0]];
     return `<div class="rdE"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b class="jp" style="font-size:24px">${esc(w[0])}</b><span class="jp" style="color:var(--mute)">${esc(w[1])}</span>${av ? `<span class="rdLv">N${av.lv}</span>` : ''}${x.inf ? `<span style="font-size:12px;color:var(--mute)">← ${esc(RTXT.substr(i, x.L))}</span>` : ''}</div>
       <div style="font-size:15px;margin-top:4px;line-height:1.55">${esc(av ? av.m : w[3])}</div>${av && av.m !== w[3] ? `<div style="font-size:12.5px;color:var(--mute);margin-top:2px">${esc(w[3].slice(0, 80))}</div>` : ''}
       <div style="display:flex;gap:8px;margin-top:10px"><button class="chip" onclick="rdAddW(${x.j},${JSON.stringify(sent.trim()).replace(/"/g, '&quot;')})">단어장에 넣기</button><button class="chip" onclick="speak('${esc((w[1] || w[0]).split('・')[0])}')">소리</button></div></div>`;
   }).join('');
   if (!h) h = `<div class="rdNote">사전에서 찾지 못했어요.</div>`;
   const ks = [...new Set([...RTXT.substr(i, Math.max(1, r.best))].filter(c => D.kanji[c]))];
-  if (ks.length) h += `<div class="v3lbl" style="margin:14px 0 6px">한자</div>` + ks.map(c => { const k = D.kanji[c]; return `<button class="li" onclick="closeSheet();openKanjiInfo&&openKanjiInfo('${c}')"><div class="rdK jp">${c}</div><div class="bd"><div class="t1">${esc(k.m)}</div><div class="jp" style="font-size:12.5px;color:var(--mute)">${esc([...(k.on || []), ...(k.kun || [])].join('、'))}</div></div></button>`; }).join('');
+  if (ks.length) h += `<div class="v3lbl" style="margin:14px 0 6px">한자</div>` + ks.map(c => { const k = D.kanji[c]; return `<button class="li" onclick="closeSheet();openKanjiInfo('${c}')"><div class="rdK jp">${c}</div><div class="bd"><div class="t1">${esc(k.m)}</div><div class="jp" style="font-size:12.5px;color:var(--mute)">${esc([...(k.on || []), ...(k.kun || [])].join('、'))}</div></div></button>`; }).join('');
   $('sheetTitle').textContent = r.best ? RTXT.substr(i, r.best) : ch; $('sheetBody').innerHTML = h;
   $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
 }
@@ -2058,43 +2084,107 @@ function rdAddW(j, s){
   const w = RD.w[j], av = avmap()[w[0]];
   if (BOOKW.some(x => x.w === w[0])) { toast('이미 단어장에 있어요'); return; }
   BOOKW.unshift({w: w[0], r: w[1].split('・')[0], m: av ? av.m : w[3].split(' / ').slice(0, 2).join(' / '), s: s.slice(0, 80), lv: av ? av.lv : 0, d: today()}); ls.set('kw_bookw', BOOKW);
-  if (av) { const key = 'v:' + av.lv + '-' + av.i; touch(key); saveSRS(); }
-  toast(av ? '단어장에 넣었어요 · 복습에도 나와요' : '단어장에 넣었어요'); renderReaderTabs();
+  if (av) { touch('v:' + av.lv + '-' + av.i); saveSRS(); }
+  toast(av ? '단어장에 넣었어요 · 복습에도 나와요' : '단어장에 넣었어요'); $('rdTabs').innerHTML = rdTabsHtml();
 }
-function renderReaderTabs(){ const t = $('rdTabs'); if (t) t.lastChild.textContent = `단어장 ${BOOKW.length}`; }
 function rdDelW(i){ BOOKW.splice(i, 1); ls.set('kw_bookw', BOOKW); renderReader(); }
 
-/* 해석 */
+/* 해석 + 기록 */
+const RTRCB = {};
+window.trDone = function(id, ok, text){ const cb = RTRCB[id]; delete RTRCB[id]; if (cb) cb(ok, text); };
+window.trStatus = function(msg){ toast(msg); };
+function trText(s, src){
+  return new Promise(res => {
+    s = s.trim(); if (!s) return res(null);
+    if (!CAN_TR) { toast('문장 해석은 앱에서만 돼요'); return res(null); }
+    const id = ++RTRN; RTRCB[id] = (ok, t) => {
+      if (!ok) { toast(t || '해석하지 못했어요'); return res(null); }
+      TRLOG = TRLOG.filter(x => x.s !== s); TRLOG.unshift({s, t, d: today(), src: src || ''}); TRLOG = TRLOG.slice(0, 500); ls.set('kw_trlog', TRLOG);
+      const tb = $('rdTabs'); if (tb) tb.innerHTML = rdTabsHtml(); res(t);
+    };
+    AndroidTTS.translate(String(id), s.replace(/\n/g, ''));
+  });
+}
 function rdTr(k){
   const s = rdSentences(RTXT)[k]; if (!s) return; const box = $('rdT' + k);
   if (RTR[s.t]) { box.textContent = RTR[s.t]; return; }
-  if (!(window.AndroidTTS && AndroidTTS.translate)) { box.textContent = '문장 해석은 앱에서만 돼요'; return; }
-  box.textContent = '해석하는 중…'; const id = ++RTRN; RTRCB[id] = t => { RTR[s.t] = t; const b2 = $('rdT' + k); if (b2) b2.textContent = t; };
-  AndroidTTS.translate(String(id), s.t.replace(/\n/g, ''));
+  box.textContent = '해석하는 중…';
+  trText(s.t, rdSrcLabel()).then(t => { const b2 = $('rdT' + k); if (t) RTR[s.t] = t; if (b2) b2.textContent = t || ''; });
 }
-const RTRCB = {};
-window.trDone = function(id, ok, text){ const cb = RTRCB[id]; delete RTRCB[id]; if (!cb) return; if (ok) cb(text); else { cb(''); toast(text || '해석하지 못했어요'); } };
-window.trStatus = function(msg){ toast(msg); };
-function rdTrAll(){ rdSentences(RTXT).forEach((_, k) => rdTr(k)); }
-
-/* 글자 고치기 · 붙여넣기 · 최근 */
-function rdEdit(){
-  $('sheetTitle').textContent = '글자 고치기';
-  $('sheetBody').innerHTML = `<textarea id="rdEditTa" class="rdTa jp" style="min-height:220px">${esc(RTXT)}</textarea><div style="height:8px"></div><button class="btn" onclick="RTXT=$('rdEditTa').value;rdSaveRecent();closeSheet();renderReader()">저장</button>`;
+async function rdTrAll(){ const ss = rdSentences(RTXT); for (let k = 0; k < ss.length; k++) { if (!RTR[ss[k].t]) { const b = $('rdT' + k); if (b) b.textContent = '해석하는 중…'; const t = await trText(ss[k].t, rdSrcLabel()); if (t) RTR[ss[k].t] = t; const b2 = $('rdT' + k); if (b2) b2.textContent = t || ''; } } }
+function rdInTr(){
+  const v = ($('rdIn').value || '').trim(); if (!v) { toast('문장을 입력해 주세요'); return; }
+  const o = $('rdInOut'); o.textContent = '해석하는 중…'; o.classList.add('on');
+  trText(v, '직접 입력').then(t => { o.textContent = t || ''; if (!t) o.classList.remove('on'); });
+}
+function rdLogDel(i){ TRLOG.splice(i, 1); ls.set('kw_trlog', TRLOG); renderReader(); }
+function rdLogClear(){
+  $('sheetTitle').textContent = '해석 기록 전체 삭제';
+  $('sheetBody').innerHTML = `<div style="font-size:15px;line-height:1.7;margin-bottom:16px">해석 기록 ${TRLOG.length}개를 모두 지울까요?</div><button class="btn" style="background:#E5484D" onclick="TRLOG=[];ls.set('kw_trlog',TRLOG);closeSheet();renderReader()">전체 삭제</button><div style="height:8px"></div><button class="btn ghost" onclick="closeSheet()">취소</button>`;
   $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
 }
-function rdUsePaste(){ const t = ($('rdPaste').value || '').trim(); if (!t) { toast('글을 붙여 넣어 주세요'); return; } OCR = null; RSEL = null; RTXT = t; rdSaveRecent(); RVIEW = 'read'; renderReader(); }
-function rdSaveRecent(){ if (!RTXT.trim()) return; READS = READS.filter(r => r.t !== RTXT); READS.unshift({t: RTXT.slice(0, 3000), d: today()}); READS = READS.slice(0, 15); ls.set('kw_reads', READS); }
-function rdOpenRecent(i){ OCR = null; RSEL = null; RTXT = READS[i].t; RVIEW = 'read'; renderReader(); }
+function rdLogOpen(i){ const x = TRLOG[i]; OCR = null; RSEL = null; RSRC = {kind: 'text'}; RTXT = x.s; RTR = {[x.s]: x.t}; RVIEW = 'read'; renderReader(); }
 
-/* ---- 사진 · 글자 인식 ---- */
-function rdPick(src){ toast(src === 'camera' ? '카메라를 여는 중이에요' : '사진을 고르세요'); AndroidTTS.pickImage(src); }
-window.ocrStart = function(){ show('s-reader'); RVIEW = 'read'; $('readerBody').innerHTML = `<div class="rdNote" style="margin-top:60px">글자를 읽는 중이에요…</div>`; };
+/* 글자 고치기 · 입력 · 최근 */
+function rdEdit(){
+  $('sheetTitle').textContent = '글자 고치기';
+  $('sheetBody').innerHTML = `<textarea id="rdEditTa" class="rdTa jp" style="min-height:220px">${esc(RTXT)}</textarea><div style="height:8px"></div><button class="btn" onclick="RTXT=$('rdEditTa').value;RTR={};rdSaveRecent();closeSheet();renderReader()">저장</button>`;
+  $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
+}
+function rdUsePaste(){ const t = ($('rdIn').value || '').trim(); if (!t) { toast('문장을 입력해 주세요'); return; } OCR = null; RSEL = null; RSRC = {kind: 'text'}; RTXT = t; RTR = {}; rdSaveRecent(); RVIEW = 'read'; renderReader(); }
+function rdSaveRecent(){ if (!RTXT.trim()) return; READS = READS.filter(r => r.t !== RTXT); READS.unshift({t: RTXT.slice(0, 3000), d: today(), src: rdSrcLabel()}); READS = READS.slice(0, 15); ls.set('kw_reads', READS); }
+function rdOpenRecent(i){ OCR = null; RSEL = null; RSRC = {kind: 'text'}; RTXT = READS[i].t; RTR = {}; RVIEW = 'read'; renderReader(); }
+function rdDelRecent(i){ READS.splice(i, 1); ls.set('kw_reads', READS); renderReader(); }
+
+/* ---- PDF ---- */
+function loadPdfjs(){
+  if (window.pdfjsLib) return Promise.resolve();
+  if (PDFJSP) return PDFJSP;
+  const add = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  PDFJSP = add('pdfjs/pdf.worker.min.js').then(() => add('pdfjs/pdf.min.js')).catch(e => { PDFJSP = null; throw e; });
+  return PDFJSP;
+}
+async function rdOpenPdf(f){
+  if (!f) return; toast('PDF를 여는 중이에요');
+  try {
+    await loadPdfjs();
+    const data = new Uint8Array(await f.arrayBuffer());
+    const doc = await pdfjsLib.getDocument({data, cMapUrl: 'pdfjs/cmaps/', cMapPacked: true, isEvalSupported: false, useSystemFonts: true}).promise;
+    const last = (ls.get('kw_pdfpos', {}))[f.name + ':' + doc.numPages] || 1;
+    RSRC = {kind: 'pdf', doc, name: f.name.replace(/\.pdf$/i, ''), fname: f.name, page: Math.min(last, doc.numPages), pages: doc.numPages};
+    RVIEW = 'read'; await rdPdfPage(RSRC.page);
+  } catch (e) { toast('PDF를 열지 못했어요'); console.log(e); }
+}
+async function rdPdfPage(n){
+  const d = RSRC.doc; if (!d) return; n = Math.max(1, Math.min(RSRC.pages, n)); RSRC.page = n; RSRC.scan = null; OCR = null; RSEL = null; RTR = {};
+  const pos = ls.get('kw_pdfpos', {}); pos[RSRC.fname + ':' + RSRC.pages] = n; ls.set('kw_pdfpos', pos);
+  $('readerBody').innerHTML = `<div class="rdNote" style="margin-top:40px">${n}쪽을 읽는 중이에요…</div>`;
+  const pg = await d.getPage(n), tc = await pg.getTextContent();
+  let t = tc.items.map(it => (it.str || '') + (it.hasEOL ? '\n' : '')).join('');
+  t = t.replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n(?![　「『（\n])/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  RTXT = t;
+  if (t.replace(/\s/g, '').length < 4) {
+    const vp = pg.getViewport({scale: 1}), sc = Math.min(2.5, 1800 / Math.max(vp.width, vp.height)), v2 = pg.getViewport({scale: sc});
+    const cv = document.createElement('canvas'); cv.width = v2.width; cv.height = v2.height;
+    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+    await pg.render({canvasContext: cx, viewport: v2}).promise; RSRC.scan = cv.toDataURL('image/jpeg', 0.85); RTXT = '';
+  } else rdSaveRecent();
+  renderReader(); const sc = $('readerBody'); if (sc) sc.scrollTop = 0;
+}
+function rdGo(d){ rdPdfPage(RSRC.page + d); }
+function rdJump(){
+  $('sheetTitle').textContent = '쪽 이동';
+  $('sheetBody').innerHTML = `<input id="rdJ" class="v3in" type="number" inputmode="numeric" min="1" max="${RSRC.pages}" value="${RSRC.page}" style="width:100%;box-sizing:border-box;height:52px;font-size:20px;text-align:center;border:1px solid var(--line);border-radius:12px"><div style="height:10px"></div><button class="btn" onclick="closeSheet();rdPdfPage(+$('rdJ').value||1)">이동 (1~${RSRC.pages}쪽)</button>`;
+  $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
+}
+function rdScanOcr(){ if (!RSRC.scan) return; $('readerBody').innerHTML = `<div class="rdNote" style="margin-top:60px">글자를 읽는 중이에요…</div>`; AndroidTTS.ocrImage(RSRC.scan); }
+window.ocrStart = function(){};
 window.ocrDone = function(res){
-  if (!res || res.err) { toast(res && res.err ? res.err : '글자를 읽지 못했어요'); RVIEW = 'home'; renderReader(); return; }
-  OCR = res; RSEL = null; RMODE = rdGuessMode(res); RTXT = rdAssemble(); rdSaveRecent(); RTR = {}; RVIEW = 'read'; renderReader();
-  if (!RTXT.trim()) toast('글자를 찾지 못했어요. 더 가까이, 반듯하게 찍어 보세요');
+  if (!res || res.err) { toast(res && res.err ? res.err : '글자를 읽지 못했어요'); renderReader(); return; }
+  OCR = res; RSEL = null; RMODE = rdGuessMode(res); RTXT = rdAssemble(); RTR = {}; rdSaveRecent(); RVIEW = 'read'; renderReader();
+  if (!RTXT.trim()) toast('글자를 찾지 못했어요');
 };
+
 function rdSyms(){
   const S = []; OCR.blocks.forEach(b => b.lines.forEach(l => (l.s && l.s.length ? l.s : [[l.t, ...l.b]]).forEach(s => S.push({c: s[0], l: s[1], t: s[2], r: s[3], b: s[4], cx: (s[1] + s[3]) / 2, cy: (s[2] + s[4]) / 2, w: s[3] - s[1], h: s[4] - s[2]}))));
   let out = S;
@@ -2142,7 +2232,7 @@ const _renderGram2 = renderGram;
 renderGram = function(){
   _renderGram2();
   const mini = $('gramBody').querySelector('.v3mini.c'); if (!mini) return;
-  mini.parentElement.insertAdjacentHTML('beforebegin', `<button class="v3card rdCard" onclick="openReader()"><span class="rdCi">${ic('book', 22, 'currentColor')}</span><span style="flex:1;text-align:left"><b>원서 읽기</b><small>사진을 넣으면 한자 · 단어 뜻과 해석을 보여줘요</small></span><span class="v3chev">›</span></button>`);
+  mini.parentElement.insertAdjacentHTML('beforebegin', `<button class="v3card rdCard" onclick="openReader()"><span class="rdCi">${ic('book', 22, 'currentColor')}</span><span style="flex:1;text-align:left"><b>원서 읽기 · 해석</b><small>PDF나 문장을 넣으면 단어 뜻과 해석을 보여줘요</small></span><span class="v3chev">›</span></button>`);
 };
 
 if (!ls.get('kw_reset231', false)) { SRS = {}; GST = {}; DONE = {}; UNLOCK = false; ['kw_srs', 'kw_gram', 'kw_done'].forEach(k => ls.set(k, {})); ls.set('kw_unlock', false); ls.set('kw_reset231', true); }
