@@ -373,6 +373,8 @@ html.sumi .rdOut{background:var(--card);border-radius:3px}
 .rdAud{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px;margin-bottom:12px}.rdAudT{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;margin-bottom:6px}.rdAudT span{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rdAud audio{width:100%;height:40px}
 #nav button{font-size:10.5px}
 html.sumi .libT,html.sumi .rdAud{background:var(--card);border-radius:3px}html.sumi .libT b{background:#EDE5D5;border-radius:3px}html.sumi .libC{border-radius:2px;background:#EDE5D5}html.sumi .libA{background:#B5322A;border-radius:2px}html.sumi .libLv{font-family:SumiKo,Batang,serif;font-weight:400;font-size:24px}
+.libS{position:absolute;left:6px;top:6px;font-style:normal;font-size:10px;font-weight:800;background:var(--ink);color:#fff;border-radius:6px;padding:2px 5px}
+html.sumi .libS{background:#B5322A;border-radius:2px}
 
 /* ===== 서예 테마 ===== */
 @font-face{font-family:Sumi;src:url(fonts/yuji.woff2) format("woff2");font-display:swap}
@@ -2284,9 +2286,7 @@ function renderLib(){
   if (LIBBUSY) h += `<div class="v3card libBusy"><b>${esc(LIBBUSY.msg)}</b><div class="v3bar" style="margin-top:10px"><i style="width:${LIBBUSY.pct || 0}%"></i></div></div>`;
   h += `<div class="libHead"><span class="v3lbl" style="margin:0">내 책장 ${BOOKS.length ? '· ' + BOOKS.length + '권' : ''}</span>${HAS_LIB ? `<button class="v3allb" onclick="libImport()">책 가져오기</button>` : ''}</div>`;
   if (!HAS_LIB) h += `<div class="rdNote">책장은 앱에서만 쓸 수 있어요. 웹에서는 'PDF 열기'로 읽어 주세요.</div>`;
-  else if (!BOOKS.length) h += `<div class="v3card libEmpty"><b>책장이 비어 있어요</b>
-    <ol><li>구글 드라이브 앱에서 원서 zip 파일(또는 PDF)을 폰에 <b>다운로드</b>해요.</li><li>위의 <b>책 가져오기</b>를 누르고 그 파일을 골라요.</li><li>zip은 앱 안으로 풀어서 레벨별로 책장에 꽂아 둬요. PDF와 음원(mp3)을 같이 찾아요.</li></ol>
-    <small>압축 파일 크기만큼 폰에 빈 공간이 더 필요해요. 다 가져오면 다운로드한 zip은 지워도 돼요.</small></div>`;
+  else if (!BOOKS.length) h += `<div class="rdNote" style="text-align:left;padding:4px 2px">폰에 있는 PDF · mp3 · zip을 골라서 앱 안에 저장해 둘 수도 있어요.</div>`;
   else {
     const g = {}; BOOKS.forEach((b, i) => (g[b.lv] = g[b.lv] || []).push(i));
     Object.keys(g).forEach(lv => {
@@ -2323,8 +2323,8 @@ function libDelGo(i){
   const bp = ls.get('kw_bookpos', {}), cv = ls.get('kw_covers', {}); delete bp[b.key]; delete cv[b.key]; ls.set('kw_bookpos', bp); ls.set('kw_covers', cv);
   closeSheet(); toast('지웠어요'); renderLib();
 }
-async function openBook(i, start){
-  const b = BOOKS[i]; show('s-reader'); RVIEW = 'read'; $('rdTabs').innerHTML = rdTabsHtml(); $('readerBody').innerHTML = `<div class="rdNote" style="margin-top:60px">책을 여는 중이에요…</div>`;
+function openBook(i, start){ return openBookObj(BOOKS[i], start); }
+async function openBookObj(b, start){ show('s-reader'); RVIEW = 'read'; $('rdTabs').innerHTML = rdTabsHtml(); $('readerBody').innerHTML = `<div class="rdNote" style="margin-top:60px">책을 여는 중이에요…</div>`;
   loadRD().catch(() => {});
   try {
     await loadPdfjs();
@@ -2339,15 +2339,98 @@ async function openBook(i, start){
 /* 음원 */
 function rdAudioBar(){
   const a = RSRC.audio, i = Math.min(AUD.i || 0, a.length - 1);
-  return `<div class="rdAud"><div class="rdAudT"><span>${ic('spk', 16, 'currentColor')} ${esc(a[i].name)}</span>${a.length > 1 ? `<button class="rdLink" onclick="rdAudList()">${i + 1} / ${a.length} 트랙</button>` : ''}</div><audio id="rdAudio" controls preload="none" src="${a[i].url}" onended="rdAudNext()"></audio></div>`;
+  return `<div class="rdAud"><div class="rdAudT"><span>${ic('spk', 16, 'currentColor')} ${esc(a[i].name)}</span>${a.length > 1 ? `<button class="rdLink" onclick="rdAudList()">${i + 1} / ${a.length} 트랙</button>` : ''}</div>${a[i].url ? `<audio id="rdAudio" controls preload="none" src="${a[i].url}" onended="rdAudNext()"></audio>` : `<audio id="rdAudio" controls preload="none" onended="rdAudNext()" hidden></audio><button class="btn ghost" id="rdAudGet" onclick="rdAudPick(${i})">음원 받아서 듣기</button>`}</div>`;
 }
 function rdAudList(){
   $('sheetTitle').textContent = '음원';
   $('sheetBody').innerHTML = RSRC.audio.map((a, i) => `<button class="li" onclick="rdAudPick(${i})"><div class="bd"><div class="t1">${i === AUD.i ? '▶ ' : ''}${esc(a.name)}</div></div></button>`).join('');
   $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
 }
-function rdAudPick(i){ AUD.i = i; closeSheet(); const el = $('rdAudio'); if (el) { el.src = RSRC.audio[i].url; el.play().catch(() => {}); const t = document.querySelector('.rdAudT span'); if (t) t.innerHTML = ic('spk', 16, 'currentColor') + ' ' + esc(RSRC.audio[i].name); const n = document.querySelector('.rdAudT .rdLink'); if (n) n.textContent = `${i + 1} / ${RSRC.audio.length} 트랙`; } }
+function rdAudPick(i){
+  const tr = RSRC.audio[i];
+  if (!tr.url && tr.rz != null) { closeSheet(); const g = $('rdAudGet'); if (g) g.textContent = '음원 받는 중…'; toast('음원을 받는 중이에요');
+    rzFetch(tr.rz, pct => { const g2 = $('rdAudGet'); if (g2) g2.textContent = `음원 받는 중 ${pct}%`; }).then(path => { tr.url = 'file://' + path.split('/').map(encodeURIComponent).join('/').replace(/^file:\/\/%2F/, 'file:///'); const el = $('rdAudio'); if (el) { el.hidden = false; } const g3 = $('rdAudGet'); if (g3) g3.remove(); rdAudPick(i); }).catch(m => { toast(m); const g4 = $('rdAudGet'); if (g4) g4.textContent = '음원 받아서 듣기'; }); return; }
+  AUD.i = i; closeSheet(); const el = $('rdAudio'); if (el) { el.src = RSRC.audio[i].url; el.play().catch(() => {}); const t = document.querySelector('.rdAudT span'); if (t) t.innerHTML = ic('spk', 16, 'currentColor') + ' ' + esc(RSRC.audio[i].name); const n = document.querySelector('.rdAudT .rdLink'); if (n) n.textContent = `${i + 1} / ${RSRC.audio.length} 트랙`; } }
 function rdAudNext(){ if (AUD.i + 1 < RSRC.audio.length) rdAudPick(AUD.i + 1); }
+
+/* ================= v3.7 : 구글 드라이브 zip 원서를 한 권씩 바로 보기 ================= */
+const HAS_RZ = !!(window.AndroidTTS && AndroidTTS.rzList);
+let DRV = ls.get('kw_drive', {}), DRVL = ls.get('kw_drivelist', null), DRVB = [], RZN = 0, DRVBUSY = false;
+const RZCB = {};
+window.rzListDone = function(req, ok, data){ const cb = RZCB[req]; delete RZCB[req]; cb && cb(ok, data); };
+window.rzFetchDone = function(req, ok, data){ const cb = RZCB[req]; delete RZCB[req]; cb && cb(ok, data); };
+window.rzProgress = function(req, pct){ const cb = RZCB['p' + req]; cb && cb(pct); };
+function driveId(s){ s = (s || '').trim(); const m = s.match(/\/d\/([A-Za-z0-9_-]{20,})/) || s.match(/[?&]id=([A-Za-z0-9_-]{20,})/) || s.match(/^([A-Za-z0-9_-]{20,})$/); return m ? m[1] : ''; }
+function rzFetch(i, onp){ return new Promise((res, rej) => { const r = String(++RZN); RZCB[r] = (ok, d) => { delete RZCB['p' + r]; ok ? res(d) : rej(d); }; if (onp) RZCB['p' + r] = onp; AndroidTTS.rzFetch(r, DRV.id, DRV.key || '', i); }); }
+function driveLoad(){
+  if (!DRV.id) return; DRVBUSY = true; renderLib();
+  const r = String(++RZN); RZCB[r] = (ok, d) => { DRVBUSY = false; if (ok) { DRVL = d; ls.set('kw_drivelist', DRVL); toast('목록을 불러왔어요'); } else toast(d); renderLib(); };
+  AndroidTTS.rzList(r, DRV.id, DRV.key || '');
+}
+function driveConnect(){
+  const id = driveId($('drvLink').value); if (!id) { toast('드라이브 공유 링크를 넣어 주세요'); return; }
+  DRV = {id, key: DRV.key || ''}; ls.set('kw_drive', DRV); DRVL = null; ls.set('kw_drivelist', null); driveLoad();
+}
+function driveBooks(){
+  DRVB = []; if (!DRVL) return;
+  const dir = p => p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';
+  const pdfs = DRVL.filter(f => /\.pdf$/i.test(f.n) && !/(^|\/)(__MACOSX|\._)/.test(f.n)), auds = DRVL.filter(f => /\.(mp3|m4a|wav|ogg|aac)$/i.test(f.n) && !/(^|\/)(__MACOSX|\._)/.test(f.n));
+  pdfs.forEach(f => {
+    const d = dir(f.n), name = f.n.split('/').pop().replace(/\.pdf$/i, ''), same = pdfs.filter(x => dir(x.n) === d).length;
+    let au = auds.filter(a => dir(a.n) === d || dir(a.n).startsWith(d + '/'));
+    if (same > 1) { const k = name.slice(0, 6); au = au.filter(a => a.n.split('/').pop().startsWith(k)); }
+    au.sort((a, b) => a.n.localeCompare(b.n, 'ja', {numeric: true}));
+    const m = f.n.match(LVRE), segs = f.n.split('/');
+    DRVB.push({key: 'rz:' + DRV.id + ':' + f.i, i: f.i, title: name, lv: m ? 'Level ' + m[2] : (segs.length > 2 ? segs[segs.length - 3] : segs.length > 1 ? segs[0] : '원서'), size: f.s, cached: f.c,
+      audio: au.map(a => ({name: a.n.split('/').pop().replace(/\.[^.]+$/, ''), url: null, rz: a.i}))});
+  });
+  DRVB.sort((a, b) => a.lv.localeCompare(b.lv, 'ja', {numeric: true}) || a.title.localeCompare(b.title, 'ja', {numeric: true}));
+}
+function driveHtml(){
+  if (!HAS_RZ) return '';
+  if (!DRV.id) return `<div class="libHead"><span class="v3lbl" style="margin:0">구글 드라이브 원서</span></div><div class="v3card libEmpty"><b>드라이브에 있는 원서 zip을 한 권씩 바로 봐요</b>
+    <div style="font-size:13px;color:var(--mute);margin:6px 0 10px">zip 전체를 받지 않고, 고른 책만 그때그때 받아서 열어요.</div>
+    <input id="drvLink" class="v3in" placeholder="드라이브 공유 링크 붙여넣기"><div style="height:8px"></div><button class="btn" onclick="driveConnect()">연결하기</button>
+    <small style="display:block;margin-top:10px">드라이브에서 그 파일의 공유를 <b>'링크가 있는 모든 사용자(뷰어)'</b>로 바꿔야 열려요. 링크를 아는 사람만 볼 수 있어요.</small></div>`;
+  driveBooks();
+  const bp = ls.get('kw_bookpos', {}), cov = ls.get('kw_covers', {});
+  let h = `<div class="libHead"><span class="v3lbl" style="margin:0">구글 드라이브 원서${DRVB.length ? ' · ' + DRVB.length + '권' : ''}</span><span style="display:flex;gap:6px"><button class="chip" onclick="driveLoad()">${DRVBUSY ? '불러오는 중…' : '새로고침'}</button><button class="chip" onclick="driveMenu()">설정</button></span></div>`;
+  if (DRVBUSY && !DRVL) return h + `<div class="rdNote">목록을 불러오는 중이에요…</div>`;
+  if (!DRVL) return h + `<div class="rdNote">목록을 아직 못 불러왔어요. 새로고침을 눌러 주세요.</div>`;
+  if (!DRVB.length) return h + `<div class="rdNote">zip 안에 PDF가 없어요.</div>`;
+  const g = {}; DRVB.forEach((b, i) => (g[b.lv] = g[b.lv] || []).push(i));
+  Object.keys(g).forEach(lv => {
+    h += `<div class="libLv">${esc(lv)} <small>${g[lv].length}권</small></div><div class="libGrid">` + g[lv].map(i => {
+      const b = DRVB[i], p = bp[b.key], c = cov[b.key];
+      return `<button class="libB" onclick="driveOpen(${i})"><div class="libC">${c ? `<img src="${c}" alt="">` : `<span class="jp">${esc(b.title.slice(0, 14))}</span>`}${b.audio.length ? `<i class="libA" aria-label="음원 있음">${ic('spk', 12, '#fff')}</i>` : ''}${b.cached ? '<i class="libS">저장됨</i>' : ''}${p ? `<i class="libP" style="width:${Math.round(p.p / p.n * 100)}%"></i>` : ''}</div><div class="libN jp">${esc(b.title)}</div><div class="libM">${p ? `${p.p} / ${p.n}쪽` : (b.size / 1048576).toFixed(1) + 'MB'}</div></button>`;
+    }).join('') + `</div>`;
+  });
+  return h;
+}
+async function driveOpen(i){
+  const b = DRVB[i]; show('s-reader'); RVIEW = 'read'; $('rdTabs').innerHTML = rdTabsHtml();
+  $('readerBody').innerHTML = `<div class="rdNote" style="margin-top:50px"><b>${esc(b.title)}</b><br><span id="rzPct">${b.cached ? '여는 중이에요…' : '책을 받는 중이에요… 0%'}</span><br><small>${(b.size / 1048576).toFixed(1)}MB · 한 번 받은 책은 다음부터 바로 열려요</small></div>`;
+  try {
+    const path = await rzFetch(b.i, pct => { const el = $('rzPct'); if (el) el.textContent = `책을 받는 중이에요… ${pct}%`; });
+    const f = DRVL.find(x => x.i === b.i); if (f) { f.c = true; ls.set('kw_drivelist', DRVL); }
+    await openBookObj({key: b.key, title: b.title, url: 'file://' + path.split('/').map(encodeURIComponent).join('/').replace(/^file:\/\/%2F/, 'file:///'), audio: b.audio});
+  } catch (m) { toast(typeof m === 'string' ? m : '책을 받지 못했어요'); goTab('lib'); }
+}
+function driveMenu(){
+  $('sheetTitle').textContent = '드라이브 원서 설정';
+  $('sheetBody').innerHTML = `<div class="v3lbl" style="margin:0 0 6px">공유 링크</div><input id="drvLink" class="v3in" value="https://drive.google.com/file/d/${esc(DRV.id)}/view"><div style="height:8px"></div><button class="btn" onclick="closeSheet();driveConnect()">이 링크로 바꾸기</button>
+    <div class="v3lbl" style="margin:16px 0 6px">구글 API 키 (선택)</div><input id="drvKey" class="v3in" placeholder="열리지 않을 때만 넣어요" value="${esc(DRV.key || '')}"><div style="height:8px"></div><button class="btn ghost" onclick="DRV.key=$('drvKey').value.trim();ls.set('kw_drive',DRV);closeSheet();driveLoad()">키 저장하고 다시 불러오기</button>
+    <div style="height:14px"></div><button class="li" onclick="driveClear()"><div class="bd"><div class="t1">받아 둔 책 지우기</div><div style="font-size:12.5px;color:var(--mute);margin-top:2px">폰 공간을 비워요. 다시 열면 또 받아요</div></div></button>
+    <button class="li" onclick="DRV={};DRVL=null;ls.set('kw_drive',DRV);ls.set('kw_drivelist',null);closeSheet();renderLib()"><div class="bd"><div class="t1" style="color:#E5484D">연결 해제</div></div></button>`;
+  $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
+}
+function driveClear(){ try { AndroidTTS.rzClear(DRV.id); } catch(e){} (DRVL || []).forEach(f => f.c = false); ls.set('kw_drivelist', DRVL); closeSheet(); toast('받아 둔 책을 지웠어요'); renderLib(); }
+const _renderLib1 = renderLib;
+renderLib = function(){
+  _renderLib1();
+  const head = $('libBody').querySelector('.libHead'); if (head) head.insertAdjacentHTML('beforebegin', driveHtml());
+  const h2 = $('libBody').querySelectorAll('.libHead'); const own = [...h2].find(x => x.textContent.includes('내 책장')); if (own) own.querySelector('.v3lbl').innerHTML = own.querySelector('.v3lbl').innerHTML.replace('내 책장', '폰에 저장한 책');
+};
 
 if (!ls.get('kw_reset231', false)) { SRS = {}; GST = {}; DONE = {}; UNLOCK = false; ['kw_srs', 'kw_gram', 'kw_done'].forEach(k => ls.set(k, {})); ls.set('kw_unlock', false); ls.set('kw_reset231', true); }
 goTab('home');
