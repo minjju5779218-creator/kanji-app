@@ -357,6 +357,22 @@ html.sumi .rdCi,html.sumi .rdHi{background:#B5322A;border-radius:4px}html.sumi #
 .rdPg{display:flex;align-items:center;gap:6px;margin-bottom:12px}.rdPgN{flex:1;display:flex;flex-direction:column;align-items:center;background:none;border:none;font-size:14px;color:var(--ink)}.rdPgN small{font-size:11.5px;color:var(--mute);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rdNext svg{transform:rotate(180deg)}.rdPg .ib:disabled{opacity:.3}
 html.sumi .rdOut{background:var(--card);border-radius:3px}
 .rdLog{display:block!important;padding:12px 8px 6px 14px}.rdLogF{display:flex;align-items:center;justify-content:space-between;margin-top:2px}.rdLogF .rdLogM{margin-top:0}.rdLogF .ib{width:38px;height:38px}
+.libTools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.libT{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;color:var(--ink);cursor:pointer;text-align:center}.libT b{width:38px;height:38px;border-radius:12px;background:#F1F1EE;display:flex;align-items:center;justify-content:center}.libT small{font-size:11px;color:var(--mute);font-weight:700;margin-top:-4px}
+.libHead{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}
+.libEmpty{padding:16px 18px;font-size:14px;line-height:1.7}.libEmpty ol{margin:8px 0 8px 18px;padding:0}.libEmpty small{color:var(--mute);font-size:12.5px}
+.libBusy{padding:14px 16px;margin-bottom:14px;font-size:14px}.libBusy .v3bar{height:6px;border-radius:3px;background:#E6E6E3;overflow:hidden}.libBusy .v3bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.libLv{font-size:17px;font-weight:900;margin:18px 2px 10px}.libLv small{font-size:12.5px;color:var(--mute);font-weight:700;margin-left:4px}
+.libGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.libB{background:none;border:none;padding:0;text-align:left;min-width:0}
+.libC{position:relative;aspect-ratio:3/4;border-radius:10px;background:#EDEDEA;border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}.libC img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.libC span{font-size:13px;font-weight:800;text-align:center;line-height:1.4;color:var(--sub)}
+.libA{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:11px;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+.libP{position:absolute;left:0;bottom:0;height:4px;background:var(--ink)}
+.libN{font-size:12.5px;font-weight:800;margin-top:6px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.libM{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mute);margin-top:2px}.libDots{padding:2px 6px;font-size:16px;line-height:1;color:var(--ink)}
+.rdAud{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px;margin-bottom:12px}.rdAudT{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;margin-bottom:6px}.rdAudT span{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rdAud audio{width:100%;height:40px}
+#nav button{font-size:10.5px}
+html.sumi .libT,html.sumi .rdAud{background:var(--card);border-radius:3px}html.sumi .libT b{background:#EDE5D5;border-radius:3px}html.sumi .libC{border-radius:2px;background:#EDE5D5}html.sumi .libA{background:#B5322A;border-radius:2px}html.sumi .libLv{font-family:SumiKo,Batang,serif;font-weight:400;font-size:24px}
 
 /* ===== 서예 테마 ===== */
 @font-face{font-family:Sumi;src:url(fonts/yuji.woff2) format("woff2");font-display:swap}
@@ -448,10 +464,11 @@ html.sumi .btn.bad{background:#B5322A}html.sumi .btn.ok{background:var(--ink)}
 
 <div id="s-print" class="scr tab"><div class="scroll" id="printBody" style="padding-top:0"></div><div class="bottom" id="printBottom"></div></div>
 <div id="s-book" class="scr"><div class="top"><button class="ib" onclick="goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="bkTitle"></div></div><div class="v3seg" id="bkSeg"></div><div style="padding:0 18px 8px"><input id="bkQ" class="v3in" placeholder="검색" oninput="BK.q=this.value;renderBook()"></div><div class="scroll" id="bkBody"></div></div>
-<div id="s-reader" class="scr"><div class="top"><button class="ib" onclick="goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">원서 읽기</div></div><div id="rdTabs"></div><div class="scroll" id="readerBody"></div></div>
+<div id="s-lib" class="scr tab"><div class="top"><div class="ttl" style="font-size:22px;padding-left:6px">원서</div></div><div class="scroll" id="libBody"></div></div>
+<div id="s-reader" class="scr"><div class="top"><button class="ib" onclick="goTab('lib')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">원서 읽기</div></div><div id="rdTabs"></div><div class="scroll" id="readerBody"></div></div>
 <div id="s-vq" class="scr"><div class="top"><button class="ib" onclick="goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="vqTitle"></div><button class="v3allb" onclick="startVQAll()">전체 연습하기</button></div><div class="scroll" id="vqList"></div><div class="bottom"><button class="btn" onclick="startVQLearned()">배운 단어 퀴즈</button></div></div>
 <div id="s-mock" class="scr"><div class="top" id="mkTop"></div><div class="scroll" id="mkBody"></div><div class="bottom" id="mkBottom"></div></div>
-<nav id="nav"><button data-t="home" onclick="goTab('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button><button data-t="gram" onclick="goTab('gram')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>공부방</button><button data-t="wrong" onclick="goTab('wrong')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12l2 2 4-4"/></svg>오답</button><button data-t="stats" onclick="goTab('stats')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>기록</button><button data-t="print" onclick="goTab('print')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>학습지</button></nav>
+<nav id="nav"><button data-t="home" onclick="goTab('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button><button data-t="gram" onclick="goTab('gram')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>공부방</button><button data-t="lib" onclick="goTab('lib')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>원서</button><button data-t="wrong" onclick="goTab('wrong')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12l2 2 4-4"/></svg>오답</button><button data-t="stats" onclick="goTab('stats')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>기록</button><button data-t="print" onclick="goTab('print')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>학습지</button></nav>
 
 <div id="sheetDim" class="dim hide" onclick="closeSheet()"></div>
 <div id="sheet" class="sheet hide"><div class="top"><div class="ttl" id="sheetTitle" style="padding-left:8px"></div><button class="ib" onclick="closeSheet()" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scroll" id="sheetBody"></div></div>
@@ -703,12 +720,12 @@ function animateOrder(cv, ch){
 
 
 /* ---------- navigation ---------- */
-const ALL = ['s-reader','s-vq','s-print','s-book','s-mock','s-vlist','s-home','s-gram','s-wrong','s-stats','s-front','s-back','s-write','s-sdone','s-review','s-rq','s-gdetail','s-gq','level','intro','quiz','done'];
+const ALL = ['s-lib','s-reader','s-vq','s-print','s-book','s-mock','s-vlist','s-home','s-gram','s-wrong','s-stats','s-front','s-back','s-write','s-sdone','s-review','s-rq','s-gdetail','s-gq','level','intro','quiz','done'];
 let SCREEN = 's-home', TAB = 'home';
 function show(id){ ALL.forEach(s => $(s).classList.toggle('hide', s !== id)); SCREEN = id; $('nav').classList.toggle('hide', !$(id).classList.contains('tab')); stopSpeak(true); }
 function goTab(t){
   TAB = t; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  if (t === 'home') renderHome(); if (t === 'gram') renderGram(); if (t === 'wrong') renderWrong(); if (t === 'stats') renderStats(); if (t === 'print') renderPrint();
+  if (t === 'home') renderHome(); if (t === 'gram') renderGram(); if (t === 'wrong') renderWrong(); if (t === 'stats') renderStats(); if (t === 'print') renderPrint(); if (t === 'lib') renderLib();
   show('s-' + t); const sc = $('s-' + t).querySelector('.scroll'); if (sc) sc.scrollTop = 0;
 }
 
@@ -1245,7 +1262,9 @@ function exitLesson(){ stopSpeak(true); playing = false; if (animTok) { animTok.
 window.onBack = function(){
   if (!$('sheet').classList.contains('hide')) { closeSheet(); return 'in'; }
   if (SCREEN === 's-home') return 'out';
-  if (SCREEN === 's-book' || SCREEN === 's-vq' || SCREEN === 's-reader') { goTab('gram'); return 'in'; }
+  if (SCREEN === 's-book' || SCREEN === 's-vq') { goTab('gram'); return 'in'; }
+  if (SCREEN === 's-reader') { const a = $('rdAudio'); if (a) a.pause(); goTab('lib'); return 'in'; }
+  if (SCREEN === 's-lib') { goTab('home'); return 'in'; }
   if (SCREEN === 's-mock') { if (MK && MK.wrong) { MK = null; goTab('home'); } else mockExit(); return 'in'; }
   if (SCREEN === 's-print') { goTab('home'); return 'in'; }
   if (['s-gram', 's-wrong', 's-stats', 's-review', 'level', 's-gdetail', 's-vlist'].includes(SCREEN)) { if (SCREEN === 's-gdetail') { if (UNIT) exitUnit(); else goTab('gram'); } else goTab('home'); return 'in'; }
@@ -2040,6 +2059,7 @@ function renderReader(){
   }
   // 읽는 중
   let h = '';
+  if (RSRC.audio && RSRC.audio.length) h += rdAudioBar();
   if (RSRC.doc) h += `<div class="rdPg"><button class="ib" aria-label="이전 쪽" onclick="rdGo(-1)"${RSRC.page <= 1 ? ' disabled' : ''}>${ic('back', 20, 'currentColor')}</button><button class="rdPgN" onclick="rdJump()"><span><b>${RSRC.page}</b> / ${RSRC.pages}쪽</span><small>${esc(RSRC.name)}</small></button><button class="ib rdNext" aria-label="다음 쪽" onclick="rdGo(1)"${RSRC.page >= RSRC.pages ? ' disabled' : ''}>${ic('back', 20, 'currentColor')}</button></div>`;
   if (RSRC.scan && !OCR) {
     h += `<div class="rdImg"><img src="${RSRC.scan}" alt="PDF ${RSRC.page}쪽"></div><div class="rdNote">이 쪽은 글자가 아니라 그림으로 들어 있어요.</div>${window.AndroidTTS && AndroidTTS.ocrImage ? `<button class="btn" onclick="rdScanOcr()">글자 인식하기</button>` : '<div class="rdNote">스캔한 PDF의 글자 인식은 앱에서만 돼요.</div>'}`;
@@ -2158,9 +2178,12 @@ async function rdOpenPdf(f){
 async function rdPdfPage(n){
   const d = RSRC.doc; if (!d) return; n = Math.max(1, Math.min(RSRC.pages, n)); RSRC.page = n; RSRC.scan = null; OCR = null; RSEL = null; RTR = {};
   const pos = ls.get('kw_pdfpos', {}); pos[RSRC.fname + ':' + RSRC.pages] = n; ls.set('kw_pdfpos', pos);
+  if (RSRC.key) { const bp = ls.get('kw_bookpos', {}); bp[RSRC.key] = {p: n, n: RSRC.pages, d: today()}; ls.set('kw_bookpos', bp); }
   $('readerBody').innerHTML = `<div class="rdNote" style="margin-top:40px">${n}쪽을 읽는 중이에요…</div>`;
   const pg = await d.getPage(n), tc = await pg.getTextContent();
-  let t = tc.items.map(it => (it.str || '') + (it.hasEOL ? '\n' : '')).join('');
+  const hs = tc.items.filter(it => it.str && it.str.trim()).map(it => it.height || Math.hypot(it.transform[2], it.transform[3]));
+  const mh = median(hs), keep = it => !it.str || !it.str.trim() || !mh || (it.height || Math.hypot(it.transform[2], it.transform[3])) >= mh * 0.68;
+  let t = tc.items.filter(keep).map(it => (it.str || '') + (it.hasEOL ? '\n' : '')).join('');
   t = t.replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n(?![　「『（\n])/g, '').replace(/\n{3,}/g, '\n\n').trim();
   RTXT = t;
   if (t.replace(/\s/g, '').length < 4) {
@@ -2227,13 +2250,104 @@ function rdBindSel(){
   el.addEventListener('mousedown', down); el.addEventListener('mousemove', move); el.addEventListener('mouseup', up);
 }
 
-/* 공부방에 '원서 읽기' 카드 */
-const _renderGram2 = renderGram;
-renderGram = function(){
-  _renderGram2();
-  const mini = $('gramBody').querySelector('.v3mini.c'); if (!mini) return;
-  mini.parentElement.insertAdjacentHTML('beforebegin', `<button class="v3card rdCard" onclick="openReader()"><span class="rdCi">${ic('book', 22, 'currentColor')}</span><span style="flex:1;text-align:left"><b>원서 읽기 · 해석</b><small>PDF나 문장을 넣으면 단어 뜻과 해석을 보여줘요</small></span><span class="v3chev">›</span></button>`);
-};
+
+/* ================= v3.6 : 원서 탭 (책장 · 가져오기 · 음원) ================= */
+const HAS_LIB = !!(window.AndroidTTS && AndroidTTS.importBooks);
+let BOOKS = [], LIBBUSY = null, AUD = {i: 0};
+const LVRE = /(level|lv|レベル|ﾚﾍﾞﾙ)[\s._-]*(\d)/i;
+function libScan(){
+  BOOKS = [];
+  if (!HAS_LIB) return;
+  let files = []; try { files = JSON.parse(AndroidTTS.listBooks() || '[]'); } catch(e){}
+  const base = AndroidTTS.booksBase();
+  const pdfs = files.filter(f => /\.pdf$/i.test(f.p)), auds = files.filter(f => /\.(mp3|m4a|wav|ogg|aac)$/i.test(f.p));
+  const dir = p => p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';
+  pdfs.forEach(f => {
+    const d = dir(f.p), name = f.p.split('/').pop().replace(/\.pdf$/i, ''), same = pdfs.filter(x => dir(x.p) === d).length;
+    let au = auds.filter(a => dir(a.p) === d || dir(a.p).startsWith(d + '/'));
+    if (same > 1) { const k = name.replace(/[\s_-]*(本文|pdf|book)$/i, '').slice(0, 6); const m = au.filter(a => a.p.split('/').pop().startsWith(k)); au = m.length ? m : (d ? [] : []); }
+    au.sort((a, b) => a.p.localeCompare(b.p, 'ja', {numeric: true}));
+    const m = f.p.match(LVRE), top = f.p.split('/')[0];
+    BOOKS.push({key: f.p, title: name, lv: m ? 'Level ' + m[2] : (f.p.includes('/') ? top : '가져온 책'), url: 'file://' + base + '/' + f.p.split('/').map(encodeURIComponent).join('/'), size: f.s,
+      audio: au.map(a => ({name: a.p.split('/').pop().replace(/\.[^.]+$/, ''), url: 'file://' + base + '/' + a.p.split('/').map(encodeURIComponent).join('/')}))});
+  });
+  BOOKS.sort((a, b) => a.lv.localeCompare(b.lv, 'ja', {numeric: true}) || a.key.localeCompare(b.key, 'ja', {numeric: true}));
+}
+function renderLib(){
+  libScan();
+  const bp = ls.get('kw_bookpos', {}), cov = ls.get('kw_covers', {});
+  let h = `<div class="libTools">
+    <button class="libT" onclick="openReaderAt('home')"><b>${ic('pen', 20, 'currentColor')}</b>문장 해석</button>
+    <label class="libT"><input type="file" accept="application/pdf,.pdf" hidden onchange="openReaderAt('read');rdOpenPdf(this.files[0]);this.value=''"><b>${ic('book', 20, 'currentColor')}</b>PDF 열기</label>
+    <button class="libT" onclick="openReaderAt('log')"><b>${ic('note', 20, 'currentColor')}</b>해석 기록<small>${TRLOG.length}</small></button>
+    <button class="libT" onclick="openReaderAt('words')"><b>${ic('chart', 20, 'currentColor')}</b>단어장<small>${BOOKW.length}</small></button></div>`;
+  if (LIBBUSY) h += `<div class="v3card libBusy"><b>${esc(LIBBUSY.msg)}</b><div class="v3bar" style="margin-top:10px"><i style="width:${LIBBUSY.pct || 0}%"></i></div></div>`;
+  h += `<div class="libHead"><span class="v3lbl" style="margin:0">내 책장 ${BOOKS.length ? '· ' + BOOKS.length + '권' : ''}</span>${HAS_LIB ? `<button class="v3allb" onclick="libImport()">책 가져오기</button>` : ''}</div>`;
+  if (!HAS_LIB) h += `<div class="rdNote">책장은 앱에서만 쓸 수 있어요. 웹에서는 'PDF 열기'로 읽어 주세요.</div>`;
+  else if (!BOOKS.length) h += `<div class="v3card libEmpty"><b>책장이 비어 있어요</b>
+    <ol><li>구글 드라이브 앱에서 원서 zip 파일(또는 PDF)을 폰에 <b>다운로드</b>해요.</li><li>위의 <b>책 가져오기</b>를 누르고 그 파일을 골라요.</li><li>zip은 앱 안으로 풀어서 레벨별로 책장에 꽂아 둬요. PDF와 음원(mp3)을 같이 찾아요.</li></ol>
+    <small>압축 파일 크기만큼 폰에 빈 공간이 더 필요해요. 다 가져오면 다운로드한 zip은 지워도 돼요.</small></div>`;
+  else {
+    const g = {}; BOOKS.forEach((b, i) => (g[b.lv] = g[b.lv] || []).push(i));
+    Object.keys(g).forEach(lv => {
+      h += `<div class="libLv">${esc(lv)} <small>${g[lv].length}권</small></div><div class="libGrid">` + g[lv].map(i => {
+        const b = BOOKS[i], p = bp[b.key], c = cov[b.key];
+        return `<button class="libB" onclick="openBook(${i})" oncontextmenu="libMenu(${i});return false"><div class="libC">${c ? `<img src="${c}" alt="">` : `<span class="jp">${esc(b.title.slice(0, 14))}</span>`}${b.audio.length ? `<i class="libA" aria-label="음원 있음">${ic('spk', 12, '#fff')}</i>` : ''}${p ? `<i class="libP" style="width:${Math.round(p.p / p.n * 100)}%"></i>` : ''}</div><div class="libN jp">${esc(b.title)}</div><div class="libM">${p ? `${p.p} / ${p.n}쪽` : '안 읽음'}<span class="libDots" onclick="event.stopPropagation();libMenu(${i})" aria-label="메뉴">⋯</span></div></button>`;
+      }).join('') + `</div>`;
+    });
+  }
+  h += `<div style="height:24px"></div>`;
+  $('libBody').innerHTML = h;
+}
+function openReaderAt(v){ show('s-reader'); RVIEW = v; renderReader(); loadRD().catch(() => {}); }
+function libImport(){ if (LIBBUSY) { toast('가져오는 중이에요'); return; } AndroidTTS.importBooks(); }
+window.libProgress = function(msg, pct){ LIBBUSY = {msg, pct}; if (SCREEN === 's-lib') { const el = document.querySelector('.libBusy'); if (el) { el.querySelector('b').textContent = msg; el.querySelector('i').style.width = (pct || 0) + '%'; } else renderLib(); } };
+window.libDone = function(ok, msg){ LIBBUSY = null; toast(msg || (ok ? '책을 가져왔어요' : '가져오지 못했어요')); if (SCREEN === 's-lib') renderLib(); };
+function libMenu(i){
+  const b = BOOKS[i];
+  $('sheetTitle').textContent = b.title;
+  $('sheetBody').innerHTML = `<div style="font-size:13px;color:var(--mute);margin-bottom:12px">${esc(b.lv)} · ${(b.size / 1048576).toFixed(1)}MB${b.audio.length ? ' · 음원 ' + b.audio.length + '개' : ''}</div>
+    <button class="li" onclick="closeSheet();openBook(${i})"><div class="bd"><div class="t1">읽기</div></div></button>
+    <button class="li" onclick="libResetPos(${i})"><div class="bd"><div class="t1">처음부터 읽기</div></div></button>
+    <button class="li" onclick="libDel(${i})"><div class="bd"><div class="t1" style="color:#E5484D">책장에서 지우기</div><div style="font-size:12.5px;color:var(--mute);margin-top:2px">앱에 저장된 파일을 지워요</div></div></button>`;
+  $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
+}
+function libResetPos(i){ const bp = ls.get('kw_bookpos', {}); delete bp[BOOKS[i].key]; ls.set('kw_bookpos', bp); closeSheet(); openBook(i, 1); }
+function libDel(i){
+  const b = BOOKS[i];
+  $('sheetBody').innerHTML = `<div style="font-size:15px;line-height:1.7;margin-bottom:16px"><b>${esc(b.title)}</b>을(를) 책장에서 지울까요?<br><span style="font-size:13px;color:var(--mute)">음원 파일도 같이 지워져요.</span></div><button class="btn" style="background:#E5484D" onclick="libDelGo(${i})">지우기</button><div style="height:8px"></div><button class="btn ghost" onclick="closeSheet()">취소</button>`;
+}
+function libDelGo(i){
+  const b = BOOKS[i]; const ps = [b.key, ...b.audio.map(a => decodeURIComponent(a.url.split('/books/')[1] || ''))].filter(Boolean);
+  try { AndroidTTS.deleteBooks(JSON.stringify(ps)); } catch(e){}
+  const bp = ls.get('kw_bookpos', {}), cv = ls.get('kw_covers', {}); delete bp[b.key]; delete cv[b.key]; ls.set('kw_bookpos', bp); ls.set('kw_covers', cv);
+  closeSheet(); toast('지웠어요'); renderLib();
+}
+async function openBook(i, start){
+  const b = BOOKS[i]; show('s-reader'); RVIEW = 'read'; $('rdTabs').innerHTML = rdTabsHtml(); $('readerBody').innerHTML = `<div class="rdNote" style="margin-top:60px">책을 여는 중이에요…</div>`;
+  loadRD().catch(() => {});
+  try {
+    await loadPdfjs();
+    const doc = await pdfjsLib.getDocument({url: b.url, cMapUrl: 'pdfjs/cmaps/', cMapPacked: true, isEvalSupported: false, useSystemFonts: true, disableRange: true, disableStream: true}).promise;
+    const p = (ls.get('kw_bookpos', {}))[b.key];
+    RSRC = {kind: 'pdf', doc, name: b.title, fname: b.key, key: b.key, page: start || (p ? Math.min(p.p, doc.numPages) : 1), pages: doc.numPages, audio: b.audio};
+    AUD = {i: 0};
+    await rdPdfPage(RSRC.page);
+    const cv = ls.get('kw_covers', {}); if (!cv[b.key]) { try { const pg = await doc.getPage(1), v = pg.getViewport({scale: 1}), sc = 180 / v.width, v2 = pg.getViewport({scale: sc}); const c = document.createElement('canvas'); c.width = v2.width; c.height = v2.height; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); await pg.render({canvasContext: x, viewport: v2}).promise; cv[b.key] = c.toDataURL('image/jpeg', 0.7); ls.set('kw_covers', cv); } catch(e){} }
+  } catch (e) { toast('책을 열지 못했어요'); console.log(e); goTab('lib'); }
+}
+/* 음원 */
+function rdAudioBar(){
+  const a = RSRC.audio, i = Math.min(AUD.i || 0, a.length - 1);
+  return `<div class="rdAud"><div class="rdAudT"><span>${ic('spk', 16, 'currentColor')} ${esc(a[i].name)}</span>${a.length > 1 ? `<button class="rdLink" onclick="rdAudList()">${i + 1} / ${a.length} 트랙</button>` : ''}</div><audio id="rdAudio" controls preload="none" src="${a[i].url}" onended="rdAudNext()"></audio></div>`;
+}
+function rdAudList(){
+  $('sheetTitle').textContent = '음원';
+  $('sheetBody').innerHTML = RSRC.audio.map((a, i) => `<button class="li" onclick="rdAudPick(${i})"><div class="bd"><div class="t1">${i === AUD.i ? '▶ ' : ''}${esc(a.name)}</div></div></button>`).join('');
+  $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
+}
+function rdAudPick(i){ AUD.i = i; closeSheet(); const el = $('rdAudio'); if (el) { el.src = RSRC.audio[i].url; el.play().catch(() => {}); const t = document.querySelector('.rdAudT span'); if (t) t.innerHTML = ic('spk', 16, 'currentColor') + ' ' + esc(RSRC.audio[i].name); const n = document.querySelector('.rdAudT .rdLink'); if (n) n.textContent = `${i + 1} / ${RSRC.audio.length} 트랙`; } }
+function rdAudNext(){ if (AUD.i + 1 < RSRC.audio.length) rdAudPick(AUD.i + 1); }
 
 if (!ls.get('kw_reset231', false)) { SRS = {}; GST = {}; DONE = {}; UNLOCK = false; ['kw_srs', 'kw_gram', 'kw_done'].forEach(k => ls.set(k, {})); ls.set('kw_unlock', false); ls.set('kw_reset231', true); }
 goTab('home');
