@@ -330,6 +330,25 @@ html,body{background:var(--bg)}
 .circle .chk{background:var(--ink)}
 .lss.go{background:var(--ink);font-family:inherit;font-weight:800;font-size:13px}
 .v3mini.c{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:12px 8px}.v3mini.c b{font-size:15px}
+.rdCard{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;margin-bottom:8px}.rdCard b{display:block;font-size:15px}.rdCard small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.rdCi{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+#rdTabs{display:flex;gap:6px;padding:0 18px 10px}#rdTabs button{flex:1;height:38px;border-radius:19px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:800;color:var(--mute)}#rdTabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}#rdTabs button:disabled{opacity:.4}
+.rdHero{text-align:center;padding:26px 10px 22px}.rdHi{width:64px;height:64px;border-radius:20px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}.rdHt{font-size:18px;font-weight:800;line-height:1.5}.rdHs{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.6}
+.rdNote{text-align:center;font-size:14px;color:var(--mute);line-height:1.7;padding:14px}
+.rdTa{width:100%;box-sizing:border-box;min-height:110px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.7;background:#fff;color:var(--ink);resize:vertical}
+.rdRecent{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:12px 14px;margin-bottom:8px;text-align:left}.rdRecent span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.rdRecent small{font-size:11.5px;color:var(--mute)}
+.rdImgWrap{margin-bottom:12px}.rdImg{position:relative;max-height:300px;overflow:hidden;border-radius:12px;border:1px solid var(--line);touch-action:none;background:#000}.rdImg img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;pointer-events:none}
+.rdSel{position:absolute;border:2px solid #E5484D;background:rgba(229,72,77,.12);border-radius:4px}
+.rdBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.rdLink{background:none;border:none;color:#E5484D;font-weight:800;font-size:12.5px;padding:6px 0}
+.rdTools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rdText{font-size:19px;line-height:2.05}.rdS{padding:4px 0 10px;border-bottom:1px solid var(--line)}.rdS p{margin:0}.rdS span{border-radius:4px;padding:1px 0}.rdS span.hl{background:#FFE58A}
+.rdSb{display:flex;gap:6px}.rdSb button{background:none;border:none;color:var(--mute);font-size:12.5px;font-weight:800;padding:4px 6px 4px 0}
+.rdTr{font-family:'Pretendard',system-ui,sans-serif;font-size:14.5px;line-height:1.6;color:var(--sub);white-space:pre-wrap}.rdTr:empty{display:none}
+.rdE{padding:10px 0;border-bottom:1px solid var(--line)}.rdLv{font-size:11px;font-weight:800;background:var(--ink);color:#fff;border-radius:6px;padding:2px 6px}
+.rdK{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.rdW{display:flex;align-items:center;gap:6px;padding:12px 10px 12px 14px;margin-bottom:8px}
+html.sumi .rdCi,html.sumi .rdHi{background:#B5322A;border-radius:4px}html.sumi #rdTabs button{background:var(--card);border-radius:3px}html.sumi #rdTabs button.on{background:var(--ink);color:#F3EDE0}html.sumi .rdTa{background:var(--card);border-radius:3px}html.sumi .rdS span.hl{background:#F2D7A6}html.sumi .rdLv{background:#B5322A;border-radius:2px}html.sumi .rdText{font-family:Klee,Sumi,serif}
+.rdCredit{font-size:11px;color:var(--mute);line-height:1.6;margin-top:24px;text-align:center}
 
 /* ===== 서예 테마 ===== */
 @font-face{font-family:Sumi;src:url(fonts/yuji.woff2) format("woff2");font-display:swap}
@@ -421,6 +440,7 @@ html.sumi .btn.bad{background:#B5322A}html.sumi .btn.ok{background:var(--ink)}
 
 <div id="s-print" class="scr tab"><div class="scroll" id="printBody" style="padding-top:0"></div><div class="bottom" id="printBottom"></div></div>
 <div id="s-book" class="scr"><div class="top"><button class="ib" onclick="goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="bkTitle"></div></div><div class="v3seg" id="bkSeg"></div><div style="padding:0 18px 8px"><input id="bkQ" class="v3in" placeholder="검색" oninput="BK.q=this.value;renderBook()"></div><div class="scroll" id="bkBody"></div></div>
+<div id="s-reader" class="scr"><div class="top"><button class="ib" onclick="goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">원서 읽기</div></div><div id="rdTabs"></div><div class="scroll" id="readerBody"></div></div>
 <div id="s-vq" class="scr"><div class="top"><button class="ib" onclick="goTab('gram')" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="vqTitle"></div><button class="v3allb" onclick="startVQAll()">전체 연습하기</button></div><div class="scroll" id="vqList"></div><div class="bottom"><button class="btn" onclick="startVQLearned()">배운 단어 퀴즈</button></div></div>
 <div id="s-mock" class="scr"><div class="top" id="mkTop"></div><div class="scroll" id="mkBody"></div><div class="bottom" id="mkBottom"></div></div>
 <nav id="nav"><button data-t="home" onclick="goTab('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button><button data-t="gram" onclick="goTab('gram')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>공부방</button><button data-t="wrong" onclick="goTab('wrong')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12l2 2 4-4"/></svg>오답</button><button data-t="stats" onclick="goTab('stats')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>기록</button><button data-t="print" onclick="goTab('print')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>학습지</button></nav>
@@ -675,7 +695,7 @@ function animateOrder(cv, ch){
 
 
 /* ---------- navigation ---------- */
-const ALL = ['s-vq','s-print','s-book','s-mock','s-vlist','s-home','s-gram','s-wrong','s-stats','s-front','s-back','s-write','s-sdone','s-review','s-rq','s-gdetail','s-gq','level','intro','quiz','done'];
+const ALL = ['s-reader','s-vq','s-print','s-book','s-mock','s-vlist','s-home','s-gram','s-wrong','s-stats','s-front','s-back','s-write','s-sdone','s-review','s-rq','s-gdetail','s-gq','level','intro','quiz','done'];
 let SCREEN = 's-home', TAB = 'home';
 function show(id){ ALL.forEach(s => $(s).classList.toggle('hide', s !== id)); SCREEN = id; $('nav').classList.toggle('hide', !$(id).classList.contains('tab')); stopSpeak(true); }
 function goTab(t){
@@ -1217,7 +1237,7 @@ function exitLesson(){ stopSpeak(true); playing = false; if (animTok) { animTok.
 window.onBack = function(){
   if (!$('sheet').classList.contains('hide')) { closeSheet(); return 'in'; }
   if (SCREEN === 's-home') return 'out';
-  if (SCREEN === 's-book' || SCREEN === 's-vq') { goTab('gram'); return 'in'; }
+  if (SCREEN === 's-book' || SCREEN === 's-vq' || SCREEN === 's-reader') { goTab('gram'); return 'in'; }
   if (SCREEN === 's-mock') { if (MK && MK.wrong) { MK = null; goTab('home'); } else mockExit(); return 'in'; }
   if (SCREEN === 's-print') { goTab('home'); return 'in'; }
   if (['s-gram', 's-wrong', 's-stats', 's-review', 'level', 's-gdetail', 's-vlist'].includes(SCREEN)) { if (SCREEN === 's-gdetail') { if (UNIT) exitUnit(); else goTab('gram'); } else goTab('home'); return 'in'; }
@@ -1897,6 +1917,232 @@ buildPDF = function(){
   SDEF = new Map(); const r = _buildPDF1(); const defs = SDEF; SDEF = null; if (!r) return r;
   if (defs.size) r.html = r.html.replace('<body>', `<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${[...defs.values()].join('')}</defs></svg>`);
   return r;
+};
+
+/* ================= v3.4 : 원서 읽기 (사진 → 글자 인식 → 단어 뜻 · 문장 해석) ================= */
+const IS_APP = !!(window.AndroidTTS && AndroidTTS.pickImage);
+let RDP = null, OCR = null, RTXT = '', RMODE = 'v', RSEL = null, RTR = {}, RTRN = 0, RVIEW = 'read';
+let BOOKW = ls.get('kw_bookw', []), READS = ls.get('kw_reads', []);
+function loadRD(){
+  if (window.RD) return Promise.resolve();
+  if (RDP) return RDP;
+  RDP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'rdict.js'; s.onload = res; s.onerror = () => { RDP = null; rej(); }; document.head.appendChild(s); });
+  return RDP;
+}
+/* 앱 단어(급수 · 한국어 뜻) */
+let AVMAP = null;
+function avmap(){ if (AVMAP) return AVMAP; AVMAP = {}; [5, 4, 3, 2, 1].forEach(lv => (V[lv] || []).forEach((w, i) => { if (!AVMAP[w[0]]) AVMAP[w[0]] = {lv, i, r: w[1], m: w[2]}; })); return AVMAP; }
+
+/* ---- 활용형 되돌리기 ---- */
+const DR = [];
+function dr(inf, base, rin, rout){ DR.push([inf, base, rin, rout]); }
+(() => {
+  const G = [['く', 'か', 'き', 'け', 'こ', 'い'], ['ぐ', 'が', 'ぎ', 'げ', 'ご', 'い'], ['す', 'さ', 'し', 'せ', 'そ', 'し'], ['つ', 'た', 'ち', 'て', 'と', 'っ'], ['ぬ', 'な', 'に', 'ね', 'の', 'ん'], ['ぶ', 'ば', 'び', 'べ', 'ぼ', 'ん'], ['む', 'ま', 'み', 'め', 'も', 'ん'], ['る', 'ら', 'り', 'れ', 'ろ', 'っ'], ['う', 'わ', 'い', 'え', 'お', 'っ']];
+  const V1 = ['v1'], V5 = ['v5'], A = ['adj-i'], N = [];
+  // ない · ます · たい · ば · 의지 · 가능 · 수동 · 사역 · 명령
+  dr('ない', 'る', A, V1); dr('ます', 'る', ['masu'], V1); dr('たい', 'る', A, V1); dr('れば', 'る', N, V1); dr('よう', 'る', N, V1);
+  dr('られる', 'る', V1, V1); dr('させる', 'る', V1, V1); dr('ろ', 'る', N, V1); dr('よ', 'る', N, V1); dr('ず', 'る', N, V1); dr('ぬ', 'る', N, V1);
+  dr('た', 'る', N, V1); dr('て', 'る', ['te'], V1); dr('たら', 'る', N, V1); dr('たり', 'る', N, V1); dr('ながら', 'る', N, V1); dr('なさい', 'る', N, V1); dr('そう', 'る', N, V1); dr('すぎる', 'る', V1, V1); dr('やすい', 'る', A, V1); dr('にくい', 'る', A, V1); dr('', 'る', ['stem'], V1);
+  G.forEach(([u, a, i, e, o, t]) => {
+    dr(a + 'ない', u, A, V5); dr(i + 'ます', u, ['masu'], V5); dr(i + 'たい', u, A, V5); dr(e + 'ば', u, N, V5); dr(o + 'う', u, N, V5);
+    dr(e + 'る', u, V1, V5); dr(a + 'れる', u, V1, V5); dr(a + 'せる', u, V1, V5); dr(a + 'す', u, V5, V5); dr(e, u, N, V5); dr(a + 'ず', u, N, V5); dr(a + 'ぬ', u, N, V5);
+    dr(i + 'ながら', u, N, V5); dr(i + 'なさい', u, N, V5); dr(i + 'そう', u, N, V5); dr(i + 'すぎる', u, V1, V5); dr(i + 'やすい', u, A, V5); dr(i + 'にくい', u, A, V5); dr(i, u, ['stem'], V5);
+    const ta = u === 'く' ? 'いた' : u === 'ぐ' ? 'いだ' : u === 'す' ? 'した' : 'ぬぶむ'.includes(u) ? 'んだ' : 'った';
+    const te = ta.slice(0, -1) + (ta.endsWith('だ') ? 'で' : 'て');
+    dr(ta, u, N, V5); dr(te, u, ['te'], V5); dr(ta + 'ら', u, N, V5); dr(ta + 'り', u, N, V5);
+  });
+  dr('いった', 'いく', N, V5); dr('いって', 'いく', ['te'], V5); dr('行った', '行く', N, V5); dr('行って', '行く', ['te'], V5);
+  // する · くる
+  [['し', 'する', 'vs'], ['こ', 'くる', 'vk'], ['来', '来る', 'vk']].forEach(([s, b, t]) => {
+    const T = [t], k = t === 'vk';
+    dr((k ? s : 'し') + 'ない', b, A, T); dr((k && s !== '来' ? 'き' : s === '来' ? '来' : 'し') + 'ます', b, ['masu'], T); dr((k && s !== '来' ? 'き' : s === '来' ? '来' : 'し') + 'た', b, N, T);
+    dr((k && s !== '来' ? 'き' : s === '来' ? '来' : 'し') + 'て', b, ['te'], T); dr((k && s !== '来' ? 'き' : s === '来' ? '来' : 'し') + 'たい', b, A, T);
+    dr(b.slice(0, -1) + 'れば', b, N, T); dr((k ? s : 'し') + 'よう', b, N, T); dr((k ? s : 'さ') + 'れる', b, V1, T); dr((k ? s : 'さ') + 'せる', b, V1, T); dr((k ? s + 'られる' : 'できる'), b, V1, T);
+  });
+  dr('せず', 'する', N, ['vs']); dr('すれば', 'する', N, ['vs']);
+  // ます · て 이어지는 꼴
+  ['ません', 'ました', 'ましょう', 'まして', 'ませんでした'].forEach(x => dr(x, 'ます', N, ['masu']));
+  [['いる', V1], ['る', V1], ['いた', N], ['た', N], ['おく', V5], ['しまう', V5], ['しまった', N], ['ある', V5], ['くる', ['vk']], ['いく', V5], ['みる', V1], ['ください', N], ['くれる', V1], ['もらう', V5], ['あげる', V1], ['は', N], ['も', N]].forEach(([x, r]) => { dr('て' + x, 'て', r, ['te']); dr('で' + x, 'で', r, ['te']); });
+  dr('ちゃう', 'て', V5, ['te']); dr('ちゃった', 'て', N, ['te']); dr('じゃう', 'で', V5, ['te']); dr('じゃった', 'で', N, ['te']); dr('とく', 'て', V5, ['te']);
+  // い형용사
+  dr('くない', 'い', A, A); dr('かった', 'い', N, A); dr('くて', 'い', ['te'], A); dr('く', 'い', N, A); dr('さ', 'い', N, A); dr('ければ', 'い', N, A); dr('そう', 'い', N, A); dr('すぎる', 'い', V1, A); dr('かろう', 'い', N, A); dr('き', 'い', N, A); dr('げ', 'い', N, A); dr('くなる', 'い', V5, A); dr('くなかった', 'い', N, A);
+  DR.sort((a, b) => b[0].length - a[0].length);
+})();
+const PCLS = {'1': 'v1', '5': 'v5', 's': 'vs', 'k': 'vk', 'i': 'adj-i'};
+function deinflect(s){
+  const out = [{t: s, r: [], ch: []}], seen = new Set([s + '|']);
+  for (let q = 0; q < out.length && out.length < 120; q++) {
+    const c = out[q]; if (c.ch.length >= 5) continue;
+    for (const [inf, base, rin, rout] of DR) {
+      if (!c.t.endsWith(inf) || c.t.length - inf.length + base.length < 1) continue;
+      if (c.r.length && !c.r.some(x => rin.includes(x))) continue;
+      if (inf === '' && !c.r.includes('stem')) continue;
+      const t = c.t.slice(0, c.t.length - inf.length) + base; if (!t || t === base && inf === '') continue;
+      const key = t + '|' + rout.join(); if (seen.has(key)) continue; seen.add(key);
+      out.push({t, r: rout, ch: [...c.ch, inf]});
+    }
+  }
+  return out;
+}
+function rdGet(k){ const v = RD.k[k]; return v == null ? [] : Array.isArray(v) ? v : [v]; }
+function okPos(w, r){ if (!r.length) return true; const p = (w[2] || '').split('').map(x => PCLS[x]); if (r.includes('vs') && (p.includes('vs'))) return true; return r.some(x => p.includes(x)); }
+/* 위치 i에서 가장 긴 단어 찾기 */
+function lookupAt(text, i){
+  const res = [], got = new Set(); let best = 0;
+  for (let L = Math.min(12, text.length - i); L >= 1; L--) {
+    const s = text.substr(i, L); if (/[\s。、！？「」『』（）・…―─\n]/.test(s[s.length - 1])) continue;
+    for (const d of deinflect(s)) {
+      let ids = rdGet(d.t);
+      if (!ids.length && d.r.includes('vs') && d.t.endsWith('する')) ids = rdGet(d.t.slice(0, -2)).filter(j => (RD.w[j][2] || '').includes('s'));
+      for (const j of ids) { const w = RD.w[j]; if (got.has(j) || !okPos(w, d.r) && !(d.r.includes('vs') && d.t.endsWith('する'))) continue; got.add(j); res.push({j, L, base: d.t, inf: d.ch.length > 0}); if (!best) best = L; }
+    }
+    if (res.length >= 4) break;
+  }
+  return {best, res: res.slice(0, 5)};
+}
+
+/* ---- 화면 ---- */
+function openReader(){ show('s-reader'); RVIEW = OCR || RTXT ? 'read' : 'home'; renderReader(); loadRD().catch(() => toast('사전을 불러오지 못했어요')); }
+function renderReader(){
+  const b = $('readerBody');
+  $('rdTabs').innerHTML = [['home', '새로 읽기'], ['read', '읽는 중'], ['words', `단어장 ${BOOKW.length}`]].map(([k, n]) => `<button class="${RVIEW === k ? 'on' : ''}" onclick="RVIEW='${k}';renderReader()"${k === 'read' && !RTXT ? ' disabled' : ''}>${n}</button>`).join('');
+  if (RVIEW === 'home') {
+    b.innerHTML = `<div class="rdHero"><div class="rdHi">${ic('book', 30, 'currentColor')}</div><div class="rdHt">원서 사진을 넣으면<br>한자 · 단어 뜻과 문장 해석을 보여줘요</div><div class="rdHs">세로쓰기 · 가로쓰기 모두 돼요. 페이지를 반듯하게, 밝은 곳에서 찍으면 잘 읽어요.</div></div>
+    ${IS_APP ? `<div style="display:flex;gap:8px"><button class="btn" onclick="rdPick('camera')">사진 찍기</button><button class="btn ghost" onclick="rdPick('gallery')">사진 고르기</button></div>` : `<div class="rdNote">사진 인식은 앱에서만 돼요. 웹에서는 글을 붙여 넣어 읽을 수 있어요.</div>`}
+    <div class="v3lbl" style="margin:22px 2px 8px">글 붙여넣기</div>
+    <textarea id="rdPaste" class="rdTa jp" placeholder="일본어 문장을 붙여 넣으세요"></textarea><button class="btn ghost" style="margin-top:8px" onclick="rdUsePaste()">이 글 읽기</button>
+    ${READS.length ? `<div class="v3lbl" style="margin:22px 2px 8px">최근 읽은 글</div>${READS.map((r, i) => `<button class="v3card rdRecent" onclick="rdOpenRecent(${i})"><span class="jp">${esc(r.t.slice(0, 60))}</span><small>${r.d}</small></button>`).join('')}` : ''}<div class="rdCredit">사전 자료: JMdict(EDRDG), 위키낱말사전 · 위키낱말사전 영어판(kaikki.org), FrequencyWords 등 — CC BY-SA 4.0 (Langle 사전 데이터 가공본). 일부 뜻은 AI가 작성했어요.</div><div style="height:20px"></div>`;
+    return;
+  }
+  if (RVIEW === 'words') {
+    b.innerHTML = BOOKW.length ? BOOKW.map((w, i) => `<div class="v3card rdW"><div style="flex:1;min-width:0"><div><b class="jp" style="font-size:20px">${esc(w.w)}</b> <span class="jp" style="color:var(--mute);font-size:14px">${esc(w.r || '')}</span>${w.lv ? ` <span class="rdLv">N${w.lv}</span>` : ''}</div><div style="font-size:14px;margin-top:3px">${esc(w.m)}</div>${w.s ? `<div class="jp" style="font-size:12.5px;color:var(--mute);margin-top:4px">${esc(w.s)}</div>` : ''}</div><button class="ib" aria-label="소리 듣기" onclick="speak(BOOKW[${i}].r||BOOKW[${i}].w)">${ic('spk', 18, 'currentColor')}</button><button class="ib" aria-label="지우기" onclick="rdDelW(${i})">${ic('x', 18, 'currentColor')}</button></div>`).join('') + '<div style="height:20px"></div>'
+      : `<div class="rdNote" style="margin-top:30px">아직 모은 단어가 없어요.<br>읽는 중에 단어를 누르고 '단어장에 넣기'를 누르세요.</div>`;
+    return;
+  }
+  // 읽는 중
+  let h = '';
+  if (OCR) h += `<div class="rdImgWrap"><div class="rdImg" id="rdImg"><img src="${OCR.img}" alt="찍은 페이지" draggable="false">${RSEL ? `<i class="rdSel" style="left:${RSEL[0] * 100}%;top:${RSEL[1] * 100}%;width:${(RSEL[2] - RSEL[0]) * 100}%;height:${(RSEL[3] - RSEL[1]) * 100}%"></i>` : ''}</div>
+    <div class="rdBar"><div class="v3opt">${[['v', '세로쓰기'], ['h', '가로쓰기']].map(([k, n]) => `<button class="${RMODE === k ? 'on' : ''}" onclick="rdMode('${k}')">${n}</button>`).join('')}</div><span style="font-size:12px;color:var(--mute)">${RSEL ? '<button class="rdLink" onclick="rdSelClear()">영역 해제</button>' : '사진을 끌어서 읽을 부분만 고를 수 있어요'}</span></div></div>`;
+  const ss = rdSentences(RTXT);
+  h += `<div class="rdTools"><button class="chip" onclick="rdEdit()">글자 고치기</button><button class="chip" onclick="rdTrAll()">전체 해석</button><button class="chip" onclick="speak(RTXT.slice(0,400))">읽어 주기</button></div>`;
+  h += `<div class="rdText jp" id="rdText">${ss.map((s, k) => `<div class="rdS"><p>${[...s.t].map((c, j) => `<span data-i="${s.o + j}">${c === '\n' ? '<br>' : esc(c)}</span>`).join('')}</p><div class="rdSb"><button onclick="rdTr(${k})" id="rdTb${k}">해석</button><button onclick="speak(${JSON.stringify(s.t).replace(/"/g, '&quot;')})">듣기</button></div><div class="rdTr" id="rdT${k}">${RTR[s.t] ? esc(RTR[s.t]) : ''}</div></div>`).join('')}</div><div style="height:30px"></div>`;
+  b.innerHTML = h;
+  if (OCR) rdBindSel();
+}
+function rdSentences(t){ const out = []; let o = 0; const re = /[^。！？!?\n]*[。！？!?」』]*\n?|\n/g; let m; while ((m = re.exec(t)) && m[0]) { const s = m[0]; if (s.trim()) out.push({t: s, o: m.index}); if (re.lastIndex >= t.length) break; } return out.length ? out : [{t, o: 0}]; }
+
+/* 단어 누르기 */
+document.addEventListener('click', e => {
+  const sp = e.target.closest && e.target.closest('#rdText span[data-i]'); if (!sp) return;
+  const i = +sp.dataset.i; if (!window.RD) { loadRD().then(() => rdShowWord(i)); toast('사전을 불러오는 중이에요'); return; }
+  rdShowWord(i);
+});
+function rdShowWord(i){
+  const r = lookupAt(RTXT, i), ch = RTXT[i];
+  document.querySelectorAll('#rdText span.hl').forEach(x => x.classList.remove('hl'));
+  for (let k = i; k < i + Math.max(1, r.best); k++) { const s = document.querySelector(`#rdText span[data-i="${k}"]`); s && s.classList.add('hl'); }
+  const AV = avmap(), sent = (rdSentences(RTXT).find(s => i >= s.o && i < s.o + s.t.length) || {}).t || '';
+  let h = r.res.map(x => {
+    const w = RD.w[x.j], av = AV[w[0]] || AV[w[5] && w[5].split('・')[0]];
+    return `<div class="rdE"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b class="jp" style="font-size:24px">${esc(w[0])}</b><span class="jp" style="color:var(--mute)">${esc(w[1])}</span>${av ? `<span class="rdLv">N${av.lv}</span>` : ''}${x.inf ? `<span style="font-size:12px;color:var(--mute)">← ${esc(RTXT.substr(i, x.L))}</span>` : ''}</div>
+      <div style="font-size:15px;margin-top:4px;line-height:1.55">${esc(av ? av.m : w[3])}</div>${av && av.m !== w[3] ? `<div style="font-size:12.5px;color:var(--mute);margin-top:2px">${esc(w[3].slice(0, 80))}</div>` : ''}
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="chip" onclick="rdAddW(${x.j},${JSON.stringify(sent.trim()).replace(/"/g, '&quot;')})">단어장에 넣기</button><button class="chip" onclick="speak('${esc((w[1] || w[0]).split('・')[0])}')">소리</button></div></div>`;
+  }).join('');
+  if (!h) h = `<div class="rdNote">사전에서 찾지 못했어요.</div>`;
+  const ks = [...new Set([...RTXT.substr(i, Math.max(1, r.best))].filter(c => D.kanji[c]))];
+  if (ks.length) h += `<div class="v3lbl" style="margin:14px 0 6px">한자</div>` + ks.map(c => { const k = D.kanji[c]; return `<button class="li" onclick="closeSheet();openKanjiInfo&&openKanjiInfo('${c}')"><div class="rdK jp">${c}</div><div class="bd"><div class="t1">${esc(k.m)}</div><div class="jp" style="font-size:12.5px;color:var(--mute)">${esc([...(k.on || []), ...(k.kun || [])].join('、'))}</div></div></button>`; }).join('');
+  $('sheetTitle').textContent = r.best ? RTXT.substr(i, r.best) : ch; $('sheetBody').innerHTML = h;
+  $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
+}
+function rdAddW(j, s){
+  const w = RD.w[j], av = avmap()[w[0]];
+  if (BOOKW.some(x => x.w === w[0])) { toast('이미 단어장에 있어요'); return; }
+  BOOKW.unshift({w: w[0], r: w[1].split('・')[0], m: av ? av.m : w[3].split(' / ').slice(0, 2).join(' / '), s: s.slice(0, 80), lv: av ? av.lv : 0, d: today()}); ls.set('kw_bookw', BOOKW);
+  if (av) { const key = 'v:' + av.lv + '-' + av.i; touch(key); saveSRS(); }
+  toast(av ? '단어장에 넣었어요 · 복습에도 나와요' : '단어장에 넣었어요'); renderReaderTabs();
+}
+function renderReaderTabs(){ const t = $('rdTabs'); if (t) t.lastChild.textContent = `단어장 ${BOOKW.length}`; }
+function rdDelW(i){ BOOKW.splice(i, 1); ls.set('kw_bookw', BOOKW); renderReader(); }
+
+/* 해석 */
+function rdTr(k){
+  const s = rdSentences(RTXT)[k]; if (!s) return; const box = $('rdT' + k);
+  if (RTR[s.t]) { box.textContent = RTR[s.t]; return; }
+  if (!(window.AndroidTTS && AndroidTTS.translate)) { box.textContent = '문장 해석은 앱에서만 돼요'; return; }
+  box.textContent = '해석하는 중…'; const id = ++RTRN; RTRCB[id] = t => { RTR[s.t] = t; const b2 = $('rdT' + k); if (b2) b2.textContent = t; };
+  AndroidTTS.translate(String(id), s.t.replace(/\n/g, ''));
+}
+const RTRCB = {};
+window.trDone = function(id, ok, text){ const cb = RTRCB[id]; delete RTRCB[id]; if (!cb) return; if (ok) cb(text); else { cb(''); toast(text || '해석하지 못했어요'); } };
+window.trStatus = function(msg){ toast(msg); };
+function rdTrAll(){ rdSentences(RTXT).forEach((_, k) => rdTr(k)); }
+
+/* 글자 고치기 · 붙여넣기 · 최근 */
+function rdEdit(){
+  $('sheetTitle').textContent = '글자 고치기';
+  $('sheetBody').innerHTML = `<textarea id="rdEditTa" class="rdTa jp" style="min-height:220px">${esc(RTXT)}</textarea><div style="height:8px"></div><button class="btn" onclick="RTXT=$('rdEditTa').value;rdSaveRecent();closeSheet();renderReader()">저장</button>`;
+  $('sheetDim').classList.remove('hide'); $('sheet').classList.remove('hide');
+}
+function rdUsePaste(){ const t = ($('rdPaste').value || '').trim(); if (!t) { toast('글을 붙여 넣어 주세요'); return; } OCR = null; RSEL = null; RTXT = t; rdSaveRecent(); RVIEW = 'read'; renderReader(); }
+function rdSaveRecent(){ if (!RTXT.trim()) return; READS = READS.filter(r => r.t !== RTXT); READS.unshift({t: RTXT.slice(0, 3000), d: today()}); READS = READS.slice(0, 15); ls.set('kw_reads', READS); }
+function rdOpenRecent(i){ OCR = null; RSEL = null; RTXT = READS[i].t; RVIEW = 'read'; renderReader(); }
+
+/* ---- 사진 · 글자 인식 ---- */
+function rdPick(src){ toast(src === 'camera' ? '카메라를 여는 중이에요' : '사진을 고르세요'); AndroidTTS.pickImage(src); }
+window.ocrStart = function(){ show('s-reader'); RVIEW = 'read'; $('readerBody').innerHTML = `<div class="rdNote" style="margin-top:60px">글자를 읽는 중이에요…</div>`; };
+window.ocrDone = function(res){
+  if (!res || res.err) { toast(res && res.err ? res.err : '글자를 읽지 못했어요'); RVIEW = 'home'; renderReader(); return; }
+  OCR = res; RSEL = null; RMODE = rdGuessMode(res); RTXT = rdAssemble(); rdSaveRecent(); RTR = {}; RVIEW = 'read'; renderReader();
+  if (!RTXT.trim()) toast('글자를 찾지 못했어요. 더 가까이, 반듯하게 찍어 보세요');
+};
+function rdSyms(){
+  const S = []; OCR.blocks.forEach(b => b.lines.forEach(l => (l.s && l.s.length ? l.s : [[l.t, ...l.b]]).forEach(s => S.push({c: s[0], l: s[1], t: s[2], r: s[3], b: s[4], cx: (s[1] + s[3]) / 2, cy: (s[2] + s[4]) / 2, w: s[3] - s[1], h: s[4] - s[2]}))));
+  let out = S;
+  if (RSEL) { const [x0, y0, x1, y1] = RSEL.map((v, i) => v * (i % 2 ? OCR.h : OCR.w)); out = S.filter(s => s.cx >= x0 && s.cx <= x1 && s.cy >= y0 && s.cy <= y1); }
+  return out;
+}
+function rdGuessMode(res){ let v = 0, h = 0; res.blocks.forEach(b => b.lines.forEach(l => { const w = l.b[2] - l.b[0], hh = l.b[3] - l.b[1]; if (l.t.length > 2) { if (hh > w * 1.3) v += l.t.length; else h += l.t.length; } })); return v >= h ? 'v' : 'h'; }
+function median(a){ if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; }
+function rdAssemble(){
+  const S = rdSyms().filter(s => s.c && s.c.trim()); if (!S.length) return '';
+  const ms = median(S.map(s => Math.max(s.w, s.h)));
+  const big = S.filter(s => Math.max(s.w, s.h) >= ms * 0.62 || /[。、]/.test(s.c));  // 작은 후리가나 빼기
+  if (RMODE === 'v') {
+    const cols = [];
+    big.sort((a, b) => b.cx - a.cx).forEach(s => { const c = cols.find(c => Math.abs(c.cx - s.cx) < ms * 0.55); if (c) { c.s.push(s); c.cx = (c.cx * (c.s.length - 1) + s.cx) / c.s.length; } else cols.push({cx: s.cx, s: [s]}); });
+    cols.forEach(c => { c.s.sort((a, b) => a.cy - b.cy); c.top = c.s[0].t; c.bot = c.s[c.s.length - 1].b; });
+    // 위아래 단 나누기(상단/하단 단이 따로 있으면 위 단부터)
+    const tops = median(cols.map(c => c.top));
+    cols.sort((a, b) => b.cx - a.cx);
+    let txt = '', prevBot = null;
+    cols.forEach(c => { const indent = c.top - tops > ms * 0.7; if (txt && (indent || /^[「『（]/.test(c.s[0].c))) txt += '\n'; txt += c.s.map(s => s.c).join(''); prevBot = c.bot; });
+    return txt.replace(/[︙︰]/g, '…').replace(/[︵]/g, '（').replace(/[︶]/g, '）').replace(/[﹁]/g, '「').replace(/[﹂]/g, '」').replace(/[﹃]/g, '『').replace(/[﹄]/g, '』').replace(/[ー｜]/g, m => m);
+  }
+  const rows = [];
+  big.sort((a, b) => a.cy - b.cy).forEach(s => { const r = rows.find(r => Math.abs(r.cy - s.cy) < ms * 0.55); if (r) { r.s.push(s); r.cy = (r.cy * (r.s.length - 1) + s.cy) / r.s.length; } else rows.push({cy: s.cy, s: [s]}); });
+  rows.forEach(r => r.s.sort((a, b) => a.cx - b.cx)); rows.sort((a, b) => a.cy - b.cy);
+  const lefts = median(rows.map(r => r.s[0].l)); let txt = '';
+  rows.forEach(r => { if (txt && r.s[0].l - lefts > ms * 0.7) txt += '\n'; txt += r.s.map(s => s.c).join(''); });
+  return txt;
+}
+function rdMode(m){ RMODE = m; RTXT = rdAssemble(); RTR = {}; rdSaveRecent(); renderReader(); }
+function rdSelClear(){ RSEL = null; RTXT = rdAssemble(); RTR = {}; renderReader(); }
+function rdBindSel(){
+  const el = $('rdImg'); if (!el) return; let st = null, box = null;
+  const pos = e => { const r = el.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return [Math.min(1, Math.max(0, (p.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (p.clientY - r.top) / r.height))]; };
+  const down = e => { st = pos(e); box = document.createElement('i'); box.className = 'rdSel'; el.querySelectorAll('.rdSel').forEach(x => x.remove()); el.appendChild(box); e.preventDefault(); };
+  const move = e => { if (!st) return; const p = pos(e), x0 = Math.min(st[0], p[0]), y0 = Math.min(st[1], p[1]); Object.assign(box.style, {left: x0 * 100 + '%', top: y0 * 100 + '%', width: Math.abs(p[0] - st[0]) * 100 + '%', height: Math.abs(p[1] - st[1]) * 100 + '%'}); box._r = [x0, y0, Math.max(st[0], p[0]), Math.max(st[1], p[1])]; e.preventDefault(); };
+  const up = () => { if (!st) return; st = null; if (box && box._r && box._r[2] - box._r[0] > 0.04 && box._r[3] - box._r[1] > 0.04) { RSEL = box._r; RTXT = rdAssemble(); RTR = {}; rdSaveRecent(); renderReader(); } else if (box) box.remove(); };
+  el.addEventListener('touchstart', down, {passive: false}); el.addEventListener('touchmove', move, {passive: false}); el.addEventListener('touchend', up);
+  el.addEventListener('mousedown', down); el.addEventListener('mousemove', move); el.addEventListener('mouseup', up);
+}
+
+/* 공부방에 '원서 읽기' 카드 */
+const _renderGram2 = renderGram;
+renderGram = function(){
+  _renderGram2();
+  const mini = $('gramBody').querySelector('.v3mini.c'); if (!mini) return;
+  mini.parentElement.insertAdjacentHTML('beforebegin', `<button class="v3card rdCard" onclick="openReader()"><span class="rdCi">${ic('book', 22, 'currentColor')}</span><span style="flex:1;text-align:left"><b>원서 읽기</b><small>사진을 넣으면 한자 · 단어 뜻과 해석을 보여줘요</small></span><span class="v3chev">›</span></button>`);
 };
 
 if (!ls.get('kw_reset231', false)) { SRS = {}; GST = {}; DONE = {}; UNLOCK = false; ['kw_srs', 'kw_gram', 'kw_done'].forEach(k => ls.set(k, {})); ls.set('kw_unlock', false); ls.set('kw_reset231', true); }
