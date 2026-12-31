@@ -384,6 +384,8 @@ html.sumi .libS{background:#B5322A;border-radius:2px}
 #readerBody{overflow-x:auto}
 .pvWrap{min-width:100%;display:flex;flex-direction:column;gap:10px}.pvPg{position:relative;width:100%;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}.pvPg span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C7C7CC;font-size:13px}.pvPg canvas{position:relative;display:block;width:100%;height:100%}
 html.sumi .libTag{background:#B5322A;border-radius:3px}html.sumi .libTag.text{background:var(--ink)}html.sumi .rdPlain span.hl{background:#F2D7A6}html.sumi .rdPlain{font-family:Klee,Sumi,serif}
+.libSort{display:flex;gap:4px;justify-content:flex-end;margin:-4px 0 8px}.libSort button{background:none;border:none;font-size:12.5px;font-weight:700;color:var(--mute);padding:6px 8px;border-radius:8px}.libSort button.on{color:var(--ink);background:#EDEDEA}
+html.sumi .libSort button.on{background:#EDE5D5;border-radius:2px}
 
 /* ===== 서예 테마 ===== */
 @font-face{font-family:Sumi;src:url(fonts/yuji.woff2) format("woff2");font-display:swap}
@@ -2264,7 +2266,7 @@ function rdBindSel(){
 
 /* ================= v3.8 : 원서 탭 — PDF 가져오기 · 글 쓰기 목록 ================= */
 const HAS_LIB = !!(window.AndroidTTS && AndroidTTS.importBooks);
-let LIBF = 'all', LIBMETA = ls.get('kw_libmeta', {}), TEXTS = ls.get('kw_texts', []), PV = null, LIBBUSY = null;
+let LIBSORT = ls.get('kw_libsort', 'title'), LIBF = 'all', LIBMETA = ls.get('kw_libmeta', {}), TEXTS = ls.get('kw_texts', []), PV = null, LIBBUSY = null;
 const saveMeta = () => ls.set('kw_libmeta', LIBMETA), saveTexts = () => ls.set('kw_texts', TEXTS);
 
 /* 웹: PDF를 브라우저 저장소(IndexedDB)에 보관 */
@@ -2281,7 +2283,9 @@ function libItems(){
     files.filter(f => /\.pdf$/i.test(f.p)).forEach(f => { const m = LIBMETA[f.p] || {}; out.push({type: 'pdf', key: f.p, title: m.title || f.p.split('/').pop().replace(/\.pdf$/i, ''), d: m.d || '', size: f.s}); });
   } else WEBPDFS.forEach(k => { const m = LIBMETA[k] || {}; out.push({type: 'pdf', key: k, title: m.title || k.replace(/^w\d+_/, '').replace(/\.pdf$/i, ''), d: m.d || ''}); });
   TEXTS.forEach(t => out.push({type: 'text', key: 't:' + t.id, id: t.id, title: t.title || '제목 없음', d: t.d, body: t.body}));
-  out.sort((a, b) => ((LIBMETA[b.key] || {}).o || b.d || '').localeCompare((LIBMETA[a.key] || {}).o || a.d || ''));
+  if (LIBSORT === 'title') out.sort((a, b) => a.title.localeCompare(b.title, 'ko', {numeric: true, sensitivity: 'base'}));
+  else if (LIBSORT === 'title-r') out.sort((a, b) => b.title.localeCompare(a.title, 'ko', {numeric: true, sensitivity: 'base'}));
+  else out.sort((a, b) => ((LIBMETA[b.key] || {}).o || b.d || '').localeCompare((LIBMETA[a.key] || {}).o || a.d || ''));
   return out;
 }
 let LIBL = [];
@@ -2294,6 +2298,7 @@ async function renderLib(){
   if (!HAS_LIB) h += `<input type="file" id="libPdfIn" accept="application/pdf,.pdf" multiple hidden onchange="libWebImport(this.files);this.value=''">`;
   if (LIBBUSY) h += `<div class="v3card libBusy"><b>${esc(LIBBUSY)}</b></div>`;
   h += `<div class="v3opt libSeg">${[['all', '전체', LIBL.length], ['pdf', 'PDF', nP], ['text', '작성한 글', nT]].map(([k, n, c]) => `<button class="${LIBF === k ? 'on' : ''}" onclick="LIBF='${k}';renderLib()">${n} ${c}</button>`).join('')}</div>`;
+  h += `<div class="libSort">${[['title', '제목순'], ['title-r', '제목 역순'], ['recent', '최근 연 순']].map(([k, n]) => `<button class="${LIBSORT === k ? 'on' : ''}" onclick="LIBSORT='${k}';ls.set('kw_libsort',LIBSORT);renderLib()">${n}</button>`).join('')}</div>`;
   h += L.length ? L.map(([x, i]) => {
     const p = bp[x.key], sub = x.type === 'pdf' ? (p ? `${p.p} / ${p.n}쪽 읽는 중` : '안 읽음') + (x.size ? ` · ${(x.size / 1048576).toFixed(1)}MB` : '') : (x.body || '').replace(/\s+/g, ' ').slice(0, 40);
     return `<div class="v3card libRow"><button class="libOpen" onclick="libOpen(${i})"><span class="libTag ${x.type}">${x.type === 'pdf' ? 'PDF' : '글'}</span><span class="libTx"><b>${esc(x.title)}</b><small class="${x.type === 'text' ? 'jp' : ''}">${esc(sub)}</small></span></button><button class="ib" aria-label="메뉴" onclick="libMenu(${i})">⋯</button></div>`;
